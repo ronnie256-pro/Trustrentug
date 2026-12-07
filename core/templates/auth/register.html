@@ -696,18 +696,37 @@
           </div>
           <div class="tp-auth-field">
             <div class="tp-auth-label-row">
-              <label class="tp-auth-label" for="phone">Phone number *</label>
+              <label class="tp-auth-label" for="phone">Telephone number *</label>
             </div>
             <input type="tel" id="phone" name="phone" class="tp-auth-input" placeholder="07XX XXX XXX" required>
           </div>
         </div>
 
-        <!-- Agent Extended Details & Documents -->
+        <!-- Agent Lighter Onboarding Details -->
         <div id="agent-details-group" style="display: none;">
 
-          <!-- 4. Location (District, Division, Village from system location structure) -->
+          <!-- 2. National ID (NIN + National ID Copy) -->
           <div class="tp-agent-section-box">
-            <div class="tp-agent-section-title">Location</div>
+            <div class="tp-agent-section-title">National ID</div>
+            <div class="tp-grid-2">
+              <div class="tp-auth-field">
+                <div class="tp-auth-label-row">
+                  <label class="tp-auth-label" for="nin">NIN number *</label>
+                </div>
+                <input type="text" id="nin" name="nin" class="tp-auth-input" placeholder="CM1234567890...">
+              </div>
+              <div class="tp-auth-field">
+                <div class="tp-auth-label-row">
+                  <label class="tp-auth-label" for="national_id_doc">National ID copy (Photo / PDF) *</label>
+                </div>
+                <input type="file" id="national_id_doc" name="national_id_doc" class="tp-auth-input" accept="image/*,.pdf" style="padding: 0.56rem 0.7rem; font-size: 0.84rem;">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Physical Address / Residence -->
+          <div class="tp-agent-section-box">
+            <div class="tp-agent-section-title">Physical Address / Residence</div>
             <div class="tp-grid-3">
               <div class="tp-auth-field">
                 <div class="tp-auth-label-row">
@@ -737,105 +756,45 @@
                 </select>
               </div>
             </div>
-          </div>
-
-          <!-- 5 & 6. NIN Number & Education Level -->
-          <div class="tp-grid-2">
             <div class="tp-auth-field">
               <div class="tp-auth-label-row">
-                <label class="tp-auth-label" for="nin">NIN number *</label>
+                <label class="tp-auth-label" for="physical_address">Street / Plot / Residence Details *</label>
               </div>
-              <input type="text" id="nin" name="nin" class="tp-auth-input" placeholder="CM1234567890...">
-            </div>
-            <div class="tp-auth-field">
-              <div class="tp-auth-label-row">
-                <label class="tp-auth-label" for="education_level">Education level *</label>
-              </div>
-              <select id="education_level" name="education_level" class="tp-auth-input">
-                <option value="">-- Select Education Level --</option>
-                <option value="Primary">Primary</option>
-                <option value="Secondary O-level">Secondary O-level</option>
-                <option value="A-Level">A-Level</option>
-                <option value="Diploma">Diploma</option>
-                <option value="University">University</option>
-              </select>
+              <input type="text" id="physical_address" name="physical_address" class="tp-auth-input" placeholder="e.g. Plot 14, Ntinda Stage, near Shell">
             </div>
           </div>
 
-          <!-- 7. Languages -->
+          <!-- 5. Educational Background (Optional / Self-Declared) -->
           <div class="tp-auth-field">
             <div class="tp-auth-label-row">
-              <label class="tp-auth-label">Languages *</label>
+              <label class="tp-auth-label" for="education_level">Educational background <span style="font-weight: 500; color: var(--tp-plum-muted);">(Optional)</span></label>
+            </div>
+            <select id="education_level" name="education_level" class="tp-auth-input">
+              <option value="">-- Select Education Level (Optional) --</option>
+              <option value="Primary">Primary</option>
+              <option value="Secondary O-level">Secondary O-level</option>
+              <option value="A-Level">A-Level</option>
+              <option value="Diploma">Diploma</option>
+              <option value="University">University</option>
+            </select>
+          </div>
+
+          <!-- 6. Skills & Areas of Expertise (Optional) -->
+          <div class="tp-auth-field">
+            <div class="tp-auth-label-row">
+              <label class="tp-auth-label">Skills & areas of expertise <span style="font-weight: 500; color: var(--tp-plum-muted);">(Optional)</span></label>
             </div>
             <div class="tp-checkbox-grid">
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="English"> English</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="Luganda"> Luganda</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="Lusoga"> Lusoga</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="Lunyakole"> Lunyakole</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="Acholi"> Acholi</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="languages" value="Kiswahili"> Kiswahili</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="Property Scouting & Brokerage"> Property Scouting</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I build houses"> Building Houses</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do water plumbing"> Water Plumbing</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do electrical Installations"> Electrical Installations</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do painting"> Painting</label>
+              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do wood work"> Wood Work</label>
             </div>
+            <input type="text" id="other_skills" name="other_skills" class="tp-auth-input" placeholder="Other skills or areas of expertise (Optional)" style="margin-top: 0.55rem;">
           </div>
 
-          <!-- 8. What do you do? -->
-          <div class="tp-auth-field">
-            <div class="tp-auth-label-row">
-              <label class="tp-auth-label">What do you do? *</label>
-            </div>
-            <div class="tp-checkbox-grid" style="grid-template-columns: 1fr;">
-              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I build houses"> I build houses</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do water plumbing"> I do water plumbing</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do electrical Installations"> I do electrical Installations</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do painting"> I do painting</label>
-              <label class="tp-checkbox-pill"><input type="checkbox" name="what_do_you_do" value="I do wood work"> I do wood work</label>
-            </div>
-          </div>
-
-          <!-- 9. Agent Document Uploads -->
-          <div class="tp-agent-section-box">
-            <div class="tp-agent-section-title">Upload Verification Documents</div>
-
-            <div class="tp-grid-2">
-              <div class="tp-auth-field">
-                <div class="tp-auth-label-row">
-                  <label class="tp-auth-label" for="national_id_doc">National ID *</label>
-                </div>
-                <input type="file" id="national_id_doc" name="national_id_doc" class="tp-auth-input" accept="image/*,.pdf" style="padding: 0.48rem 0.65rem; font-size: 0.82rem;">
-              </div>
-              <div class="tp-auth-field">
-                <div class="tp-auth-label-row">
-                  <label class="tp-auth-label" for="education_documents">Education documents *</label>
-                </div>
-                <input type="file" id="education_documents" name="education_documents" class="tp-auth-input" accept="image/*,.pdf" style="padding: 0.48rem 0.65rem; font-size: 0.82rem;">
-              </div>
-            </div>
-
-            <div class="tp-grid-2">
-              <div class="tp-auth-field">
-                <div class="tp-auth-label-row">
-                  <label class="tp-auth-label" for="lc1_letter">LC 1 Letter of residency (Approved by Police) *</label>
-                </div>
-                <input type="file" id="lc1_letter" name="lc1_letter" class="tp-auth-input" accept="image/*,.pdf" style="padding: 0.48rem 0.65rem; font-size: 0.82rem;">
-              </div>
-              <div class="tp-auth-field">
-                <div class="tp-auth-label-row">
-                  <label class="tp-auth-label" for="image">Profile picture *</label>
-                </div>
-                <input type="file" id="image" name="image" class="tp-auth-input" accept="image/*" style="padding: 0.48rem 0.65rem; font-size: 0.82rem;">
-              </div>
-            </div>
-
-            <div class="tp-auth-field">
-              <div class="tp-auth-label-row">
-                <label class="tp-auth-label">3 Pictures of proof of work *</label>
-              </div>
-              <div class="tp-grid-3">
-                <input type="file" id="proof_of_work_1" name="proof_of_work_1" class="tp-auth-input" accept="image/*" title="Proof of work picture 1" style="padding: 0.45rem 0.5rem; font-size: 0.78rem;">
-                <input type="file" id="proof_of_work_2" name="proof_of_work_2" class="tp-auth-input" accept="image/*" title="Proof of work picture 2" style="padding: 0.45rem 0.5rem; font-size: 0.78rem;">
-                <input type="file" id="proof_of_work_3" name="proof_of_work_3" class="tp-auth-input" accept="image/*" title="Proof of work picture 3" style="padding: 0.45rem 0.5rem; font-size: 0.78rem;">
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Universal Security Fields (Password, Confirm Password) -->
@@ -927,9 +886,8 @@
     const detailsGroup = document.getElementById('agent-details-group');
 
     const requiredIds = [
-      'first_name', 'last_name', 'agent_district', 'agent_division', 'agent_village',
-      'nin', 'education_level', 'national_id_doc', 'education_documents',
-      'lc1_letter', 'image', 'proof_of_work_1', 'proof_of_work_2', 'proof_of_work_3'
+      'first_name', 'last_name', 'nin', 'national_id_doc',
+      'agent_district', 'agent_division', 'agent_village', 'physical_address'
     ];
 
     if (role === 'agent') {

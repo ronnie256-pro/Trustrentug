@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
@@ -250,61 +250,133 @@
                 flex-wrap: wrap;
             }
         }
-        .footer-grid {
+        /* ─── INSTITUTIONAL 4-COLUMN DEEP PLUM FOOTER ─── */
+        footer.tp-footer {
+            background-color: #2B1129 !important;
+            color: rgba(251, 245, 230, 0.82) !important;
+            border-top: 1px solid rgba(255, 253, 248, 0.12);
+            padding: 3.25rem 0 1.75rem 0 !important;
+            font-family: 'Plus Jakarta Sans', var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .tp-footer .footer-grid {
             display: grid;
-            grid-template-columns: 2fr repeat(3, 1fr);
-            gap: 4rem;
-            margin-bottom: 4rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            align-items: start;
         }
 
-        @media (max-width: 992px) {
-            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; }
+        .tp-footer .footer-col h4 {
+            font-family: 'Space Grotesk', var(--font-heading), sans-serif !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            color: #FFFDF8 !important;
+            margin: 0 0 1.1rem 0 !important;
+            letter-spacing: 0.01em;
         }
 
-        @media (max-width: 768px) {
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 2.25rem 1.25rem !important;
-                text-align: left !important;
-                align-items: start !important;
-            }
-            .footer-grid > div {
-                min-width: 0;
-            }
-            .footer-grid p {
-                font-size: 0.92rem !important;
-                line-height: 1.5 !important;
-            }
-            .footer-grid h4 {
-                font-size: 1.15rem !important;
-                margin-bottom: 0.85rem !important;
-            }
-            .footer-links li a {
-                font-size: 0.92rem !important;
-            }
-            .footer-links { padding: 0; }
-            .footer-bottom { text-align: center; }
+        .tp-footer .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.78rem;
         }
-        .footer-social-link {
-            width: 38px;
-            height: 38px;
+
+        .tp-footer .footer-links li {
+            margin: 0;
+            padding: 0;
+        }
+
+        .tp-footer .footer-links a {
+            color: rgba(251, 245, 230, 0.8) !important;
+            font-size: 0.93rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.18s ease;
+        }
+
+        .tp-footer .footer-links a:hover {
+            color: #00D67F !important;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .tp-footer .footer-bottom-bar {
+            border-top: 1px solid rgba(255, 253, 248, 0.12);
+            padding-top: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tp-footer .footer-brand-strip {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            font-size: 0.86rem;
+            color: rgba(251, 245, 230, 0.68);
+        }
+
+        .tp-footer .footer-brand-strip img {
+            max-height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .tp-footer .footer-social-link {
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 253, 248, 0.06);
+            border: 1px solid rgba(255, 253, 248, 0.14);
+            color: rgba(251, 245, 230, 0.82);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
             text-decoration: none;
         }
-        .footer-social-link:hover {
-            background: rgba(203, 163, 88, 0.15);
-            border-color: var(--color-gold);
-            color: var(--color-gold);
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(203, 163, 88, 0.2);
+
+        .tp-footer .footer-social-link:hover {
+            background: rgba(0, 214, 127, 0.15);
+            border-color: #00D67F;
+            color: #00D67F;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .tp-footer .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 2rem 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            footer.tp-footer {
+                padding: 2.5rem 0 1.5rem 0 !important;
+            }
+            .tp-footer .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1.75rem 1.25rem !important;
+                text-align: left !important;
+            }
+            .tp-footer .footer-links a {
+                font-size: 0.88rem !important;
+            }
+            .tp-footer .footer-bottom-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
@@ -509,64 +581,66 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="tp-footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <h4 style="font-family: var(--font-heading); font-size: 1.5rem;">
-                        {% if site_settings.site_logo %}
-                            <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name }}" style="max-height: 36px; width: auto; object-fit: contain; vertical-align: middle;">
-                        {% else %}
-                            <i class="fa-solid fa-shield-halved"></i> {{ site_settings.site_name|default:"TRUST" }}
-                        {% endif %}
-                    </h4>
-                    <p style="margin-top: 1rem; margin-bottom: 0.75rem;">Experience secure, verified, and premium rental transactions controlled
-                        through an automated pipeline.</p>
-                    <button type="button" onclick="openAdminAuthModal()" class="admin-discreet-btn" title="" style="background: transparent; border: none; padding: 4px 8px; cursor: pointer; color: #f59e0b; font-size: 1.2rem; transition: all 0.2s ease; display: inline-block; opacity: 0.85;">
-                        <i class="fa-solid fa-circle-dot"></i>
-                    </button>
-                    <div style="display: flex; gap: 0.75rem; align-items: center; margin-top: 0.75rem;">
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Discover</h4>
-                    <ul class="footer-links" style="list-style: none;">
-                        <li><a href="/search/">Search Properties</a></li>
-                        <li><a href="/offices/">Commercial & Shared Offices</a></li>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="/search/">Search Houses</a></li>
+                        <li><a href="/offices/">Commercial &amp; Offices</a></li>
                         <li><a href="/nearby/">Nearby Map Search</a></li>
                         <li><a href="/projects/">Construction Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
                         <li><a href="/how-it-works/">How Escrow Works</a></li>
+                        <li><a href="/register/">Agent Registration</a></li>
+                        <li><a href="/login/">Agent &amp; Tenant Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Standards &amp; Policies</h4>
+                    <ul class="footer-links">
                         <li><a href="/verification/">Verification Process</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Partners</h4>
-                    <ul class="footer-links" style="list-style: none;">
-                        <li><a href="/login/">Agent Sign In</a></li>
                         <li><a href="/legal/">Contract Standards</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Support</h4>
-                    <ul class="footer-links" style="list-style: none;">
-                        <li><a href="/about-us/">About Us & Contact</a></li>
-                        <li><a href="/faq/">FAQ</a></li>
                         <li><a href="/disputes/">Dispute Resolution</a></li>
                     </ul>
                 </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about-us/">About Us &amp; Contact</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer-bottom">
-                &copy; 2026 TRUST PROTOCOL LIMITED. All rights reserved.
+
+            <div class="footer-bottom-bar">
+                <div class="footer-brand-strip">
+                    {% if site_settings.site_logo %}
+                        <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}">
+                    {% else %}
+                        <i class="fa-solid fa-shield-halved" style="color: #00D67F; font-size: 1.15rem;"></i>
+                    {% endif %}
+                    <span>&copy; 2026 TRUST PROTOCOL LIMITED. All rights reserved.</span>
+                    <button type="button" onclick="openAdminAuthModal()" class="admin-discreet-btn" title="" style="background: transparent; border: none; padding: 2px 6px; cursor: pointer; color: #00D67F; font-size: 0.95rem; transition: opacity 0.2s ease; display: inline-flex; align-items: center; opacity: 0.7;">
+                        <i class="fa-solid fa-circle-dot"></i>
+                    </button>
+                </div>
+                <div style="display: flex; gap: 0.55rem; align-items: center;">
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
+                </div>
             </div>
         </div>
     </footer>
 
-    {% include "chat/widget.html" %}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const toggleBtn = document.getElementById('navbar-toggle');

@@ -15,7 +15,7 @@ from core.models import (
     ProximityItem, PropertyProximity, TenantBooking, TenantRental,
     ViewingRequest, MaintenanceRequest, FavoriteProperty, CommitteeExecutive,
     ServiceDistrict, ServiceDivision, ServiceVillage, PopupLogic,
-    SiteSetting, ChatThread, ChatMessage, HeroVideo, PropertyPanorama,
+    SiteSetting, HeroVideo, PropertyPanorama,
     DiasporaClientApplication, ConstructionProject, ConstructionSliderImage,
     OfficeApplication, ShowcaseSliderImage, HouseLocateRequest
 )
@@ -390,32 +390,30 @@ def register_view(request):
             return render(request, 'auth/register.html', reg_context)
 
         if role == 'agent':
+            physical_address = request.POST.get('physical_address', '').strip()
+            national_id_doc = request.FILES.get('national_id_doc')
+
             if not first_name or not last_name or not email or not phone or not nin:
-                messages.error(request, 'First name, Second name, Phone number, Email address, and NIN number are required for agents.')
+                messages.error(request, 'First name, Second name, Email address, Telephone number, and NIN number are required for agents.')
+                return render(request, 'auth/register.html', reg_context)
+
+            if not national_id_doc:
+                messages.error(request, 'Please upload a copy of your National ID.')
                 return render(request, 'auth/register.html', reg_context)
 
             district_id = request.POST.get('district', '').strip()
             division_id = request.POST.get('division', '').strip()
             village_id = request.POST.get('village', '').strip()
             education_level = request.POST.get('education_level', '').strip()
-            languages_list = request.POST.getlist('languages')
             skills_list = request.POST.getlist('what_do_you_do')
+            other_skills = request.POST.get('other_skills', '').strip()
+            if other_skills:
+                skills_list.append(other_skills)
 
             district_obj = ServiceDistrict.objects.filter(id=district_id).first() if (district_id and district_id.isdigit()) else None
             division_obj = ServiceDivision.objects.filter(id=division_id).first() if (division_id and division_id.isdigit()) else None
             village_obj = ServiceVillage.objects.filter(id=village_id).first() if (village_id and village_id.isdigit()) else None
 
-            national_id_doc = request.FILES.get('national_id_doc')
-            education_documents = request.FILES.get('education_documents')
-            lc1_letter = request.FILES.get('lc1_letter')
-            profile_image = request.FILES.get('image')
-
-            proof_files = request.FILES.getlist('proof_of_work_photos')
-            proof_1 = proof_files[0] if len(proof_files) > 0 else request.FILES.get('proof_of_work_1')
-            proof_2 = proof_files[1] if len(proof_files) > 1 else request.FILES.get('proof_of_work_2')
-            proof_3 = proof_files[2] if len(proof_files) > 2 else request.FILES.get('proof_of_work_3')
-
-            languages_str = ", ".join(languages_list)
             skills_str = ", ".join(skills_list)
 
             user = User.objects.create_user(
@@ -435,16 +433,10 @@ def register_view(request):
                 district=district_obj,
                 division=division_obj,
                 village=village_obj,
+                physical_address=physical_address,
                 education_level=education_level,
-                languages=languages_str,
                 what_do_you_do=skills_str,
                 national_id_or_passport=national_id_doc,
-                education_documents=education_documents,
-                lc1_letter=lc1_letter,
-                proof_of_work_1=proof_1,
-                proof_of_work_2=proof_2,
-                proof_of_work_3=proof_3,
-                image=profile_image,
             )
 
             InspectionAgent.objects.create(
@@ -456,16 +448,10 @@ def register_view(request):
                 district=district_obj,
                 division=division_obj,
                 village=village_obj,
+                physical_address=physical_address,
                 education_level=education_level,
-                languages=languages_str,
                 what_do_you_do=skills_str,
                 national_id_doc=national_id_doc,
-                education_documents=education_documents,
-                lc1_letter=lc1_letter,
-                proof_of_work_1=proof_1,
-                proof_of_work_2=proof_2,
-                proof_of_work_3=proof_3,
-                image=profile_image,
             )
 
             messages.success(request, 'Agent registration successful! You can now sign in to your Agent Dashboard.')
@@ -702,18 +688,28 @@ def admin_dashboard(request):
             return redirect('/admin-dashboard/?tab=agents')
             
         elif action == 'add_agent':
-            agent_name = request.POST.get('agent_name', '').strip()
+            first_name = request.POST.get('agent_first_name', '').strip()
+            second_name = request.POST.get('agent_second_name', '').strip()
+            agent_name = request.POST.get('agent_name', '').strip() or f"{first_name} {second_name}".strip()
             agent_email = request.POST.get('agent_email', '').strip()
             agent_phone = request.POST.get('agent_phone', '').strip()
             agent_username = request.POST.get('agent_username', '').strip()
             agent_password = request.POST.get('agent_password', '').strip()
             agent_nin = request.POST.get('agent_nin', '').strip()
-            agent_id_input = request.POST.get('agent_id', '').strip()
-            agent_district_id = request.POST.get('agent_district')
-            agent_division_id = request.POST.get('agent_division')
+            agent_national_id_doc = request.FILES.get('agent_national_id_doc')
+            agent_district_id = request.POST.get('agent_district', '').strip()
+            agent_division_id = request.POST.get('agent_division', '').strip()
+            agent_village_id = request.POST.get('agent_village', '').strip()
+            agent_physical_address = request.POST.get('agent_physical_address', '').strip()
+            agent_education_level = request.POST.get('agent_education_level', '').strip()
+            agent_skills_list = request.POST.getlist('agent_skills')
+            agent_other_skills = request.POST.get('agent_other_skills', '').strip()
+            if agent_other_skills:
+                agent_skills_list.append(agent_other_skills)
+            agent_skills_str = ", ".join(agent_skills_list)
             agent_image = request.FILES.get('agent_image')
             
-            if agent_name and agent_email and agent_phone and agent_username and agent_password:
+            if agent_name and agent_email and agent_phone and agent_username and agent_password and agent_nin:
                 if User.objects.filter(username__iexact=agent_username).exists():
                     messages.error(request, f"Username '{agent_username}' is already taken. Please choose a different username.")
                     return redirect('/admin-dashboard/?tab=agents')
@@ -722,25 +718,34 @@ def admin_dashboard(request):
                     return redirect('/admin-dashboard/?tab=agents')
 
                 try:
-                    district_obj = ServiceDistrict.objects.filter(id=agent_district_id).first() if agent_district_id else None
-                    division_obj = ServiceDivision.objects.filter(id=agent_division_id).first() if agent_division_id else None
+                    district_obj = ServiceDistrict.objects.filter(id=agent_district_id).first() if (agent_district_id and agent_district_id.isdigit()) else None
+                    division_obj = ServiceDivision.objects.filter(id=agent_division_id).first() if (agent_division_id and agent_division_id.isdigit()) else None
+                    village_obj = ServiceVillage.objects.filter(id=agent_village_id).first() if (agent_village_id and agent_village_id.isdigit()) else None
 
-                    name_parts = agent_name.split(' ', 1)
-                    first_name = name_parts[0]
-                    last_name = name_parts[1] if len(name_parts) > 1 else ''
+                    if not first_name and agent_name:
+                        name_parts = agent_name.split(' ', 1)
+                        first_name = name_parts[0]
+                        second_name = name_parts[1] if len(name_parts) > 1 else ''
 
                     user_obj = User.objects.create_user(
                         username=agent_username,
                         email=agent_email,
                         password=agent_password,
                         first_name=first_name,
-                        last_name=last_name,
+                        last_name=second_name,
                     )
                     UserProfile.objects.create(
                         user=user_obj,
                         role='agent',
                         phone=agent_phone,
                         nin=agent_nin,
+                        district=district_obj,
+                        division=division_obj,
+                        village=village_obj,
+                        physical_address=agent_physical_address,
+                        education_level=agent_education_level,
+                        what_do_you_do=agent_skills_str,
+                        national_id_or_passport=agent_national_id_doc,
                         image=agent_image,
                         is_approved=True,
                     )
@@ -750,16 +755,21 @@ def admin_dashboard(request):
                         name=agent_name,
                         email=agent_email,
                         phone=agent_phone,
+                        nin=agent_nin,
                         district=district_obj,
                         division=division_obj,
+                        village=village_obj,
+                        physical_address=agent_physical_address,
+                        education_level=agent_education_level,
+                        what_do_you_do=agent_skills_str,
+                        national_id_doc=agent_national_id_doc,
                         image=agent_image,
-                        agent_id=agent_id_input if (agent_id_input and agent_id_input.isdigit()) else None
                     )
                     messages.success(request, f"Agent '{agent_name}' (@{agent_username}) has been registered and can now sign in via /login/!")
                 except Exception as e:
                     messages.error(request, f"Error registering agent: {str(e)}")
             else:
-                messages.error(request, "Full Name, Email, Username, Password, and Phone number are required to register an agent.")
+                messages.error(request, "First Name, Second Name, Email, Username, Password, Telephone Number, and NIN are required to register an agent.")
             return redirect('/admin-dashboard/?tab=agents')
 
         elif action == 'add_amenity':
@@ -1276,7 +1286,7 @@ def admin_dashboard(request):
     }
     
     # Fetch agents and roles
-    agents = InspectionAgent.objects.all().select_related('user', 'role', 'district', 'division').order_by('-joined_at')
+    agents = InspectionAgent.objects.all().select_related('user', 'user__profile', 'role', 'district', 'division', 'village').order_by('-joined_at')
     agent_roles = AgentRole.objects.all().order_by('name')
     inspections = Inspection.objects.all().select_related('property').prefetch_related('reports', 'reports__agent', 'reports__agent__role').order_by('-created_at')
     viewing_requests = ViewingRequest.objects.all().select_related('tenant', 'tenant__profile', 'property', 'property__owner', 'property__owner__profile', 'assigned_agent', 'assigned_agent__role').order_by('-created_at')
@@ -4371,258 +4381,6 @@ def admin_construction_progress(request, project_id):
         'completed_ids': completed_ids,
         'current_tab': 'construction'
     })
-
-
-# --- CHATROOM VIEWS & APIS ---
-
-def chat_agent_dashboard(request):
-    agent_id = request.session.get('verified_chat_agent_id')
-    agent = None
-    if agent_id:
-        try:
-            agent = InspectionAgent.objects.get(id=agent_id)
-        except InspectionAgent.DoesNotExist:
-            pass
-
-    if not agent:
-        if request.user.is_superuser or (hasattr(request.user, 'profile') and request.user.profile.role == 'admin'):
-            pass
-        else:
-            messages.error(request, "Please authenticate as a Chatroom Agent on the portal to access the workspace.")
-            return redirect('agent_report_auth')
-
-    open_threads = ChatThread.objects.filter(status='open').order_by('-updated_at')
-    if agent:
-        my_chats = ChatThread.objects.filter(assigned_agent=agent, status='active').order_by('-updated_at')
-    else:
-        my_chats = ChatThread.objects.filter(status='active').order_by('-updated_at')
-        
-    closed_chats = ChatThread.objects.filter(status='closed').order_by('-updated_at')[:20]
-
-    context = {
-        'agent': agent,
-        'open_threads': open_threads,
-        'my_chats': my_chats,
-        'closed_chats': closed_chats,
-    }
-    return render(request, 'chat/agent_dashboard.html', context)
-
-
-def chat_api_init(request):
-    if not request.session.session_key:
-        request.session.save()
-    session_key = request.session.session_key
-
-    thread = None
-    if request.user.is_authenticated:
-        guest_thread = ChatThread.objects.filter(session_key=session_key, status__in=['open', 'active']).first()
-        if guest_thread:
-            guest_thread.user = request.user
-            guest_thread.save()
-
-        thread = ChatThread.objects.filter(user=request.user, status__in=['open', 'active']).first()
-    else:
-        thread = ChatThread.objects.filter(session_key=session_key, status__in=['open', 'active']).first()
-
-    if not thread:
-        if request.user.is_authenticated:
-            thread = ChatThread.objects.create(user=request.user, status='open')
-        else:
-            thread = ChatThread.objects.create(session_key=session_key, status='open')
-
-    messages_qs = thread.messages.all().select_related('sender_user', 'sender_agent').order_by('timestamp')
-
-    messages_data = []
-    for msg in messages_qs:
-        sender_name = "You"
-        if msg.sender_type == 'agent':
-            sender_name = msg.sender_agent.name if msg.sender_agent else "Trust Support Agent"
-        elif msg.sender_type == 'system':
-            sender_name = "System"
-        elif msg.sender_type == 'client':
-            if msg.sender_user:
-                sender_name = msg.sender_user.username
-
-        messages_data.append({
-            'id': msg.id,
-            'sender_type': msg.sender_type,
-            'sender_name': sender_name,
-            'message': msg.message,
-            'timestamp': msg.timestamp.strftime('%H:%M'),
-        })
-
-    agent_data = None
-    if thread.assigned_agent:
-        agent_data = {
-            'name': thread.assigned_agent.name,
-            'image': thread.assigned_agent.image.url if thread.assigned_agent.image else None,
-        }
-
-    return JsonResponse({
-        'status': 'success',
-        'thread_id': thread.id,
-        'thread_status': thread.status,
-        'assigned_agent': agent_data,
-        'messages': messages_data,
-    })
-
-
-@csrf_exempt
-def chat_api_send(request):
-    if request.method != 'POST':
-        return JsonResponse({'status': 'error', 'message': 'POST method required'}, status=400)
-
-    import json
-    data = {}
-    if request.content_type == 'application/json':
-        try:
-            data = json.loads(request.body.decode('utf-8'))
-        except Exception:
-            pass
-    else:
-        data = request.POST
-
-    thread_id = data.get('thread_id')
-    message_text = data.get('message', '').strip()
-    sender_type = data.get('sender_type', 'client')
-
-    if not thread_id or not message_text:
-        return JsonResponse({'status': 'error', 'message': 'Missing thread_id or message'}, status=400)
-
-    thread = get_object_or_404(ChatThread, id=thread_id)
-
-    sender_user = None
-    sender_agent = None
-
-    if sender_type == 'agent':
-        agent_id = request.session.get('verified_chat_agent_id')
-        if agent_id:
-            try:
-                sender_agent = InspectionAgent.objects.get(id=agent_id)
-            except InspectionAgent.DoesNotExist:
-                pass
-        if not sender_agent and (request.user.is_superuser or (hasattr(request.user, 'profile') and request.user.profile.role == 'admin')):
-            sender_agent = thread.assigned_agent
-
-        if sender_agent:
-            if thread.status == 'open' or not thread.assigned_agent:
-                thread.assigned_agent = sender_agent
-                thread.status = 'active'
-                thread.save()
-    else:
-        sender_type = 'client'
-        if request.user.is_authenticated:
-            sender_user = request.user
-
-    msg = ChatMessage.objects.create(
-        thread=thread,
-        sender_type=sender_type,
-        sender_user=sender_user,
-        sender_agent=sender_agent,
-        message=message_text
-    )
-
-    thread.updated_at = msg.timestamp
-    thread.save()
-
-    sender_name = "You"
-    if sender_type == 'agent':
-        sender_name = sender_agent.name if sender_agent else "Trust Support Agent"
-    elif sender_user:
-        sender_name = sender_user.username
-
-    return JsonResponse({
-        'status': 'success',
-        'message_id': msg.id,
-        'timestamp': msg.timestamp.strftime('%H:%M'),
-        'sender_name': sender_name
-    })
-
-
-def chat_api_poll(request):
-    thread_id = request.GET.get('thread_id')
-    last_id = request.GET.get('last_id', 0)
-
-    try:
-        last_id = int(last_id)
-    except ValueError:
-        last_id = 0
-
-    if not thread_id:
-        return JsonResponse({'status': 'error', 'message': 'Missing thread_id'}, status=400)
-
-    thread = get_object_or_404(ChatThread, id=thread_id)
-    new_msgs = thread.messages.filter(id__gt=last_id).select_related('sender_user', 'sender_agent').order_by('timestamp')
-
-    messages_data = []
-    for msg in new_msgs:
-        sender_name = "You"
-        if msg.sender_type == 'agent':
-            sender_name = msg.sender_agent.name if msg.sender_agent else "Trust Support Agent"
-        elif msg.sender_type == 'system':
-            sender_name = "System"
-        elif msg.sender_type == 'client' and msg.sender_user:
-            sender_name = msg.sender_user.username
-
-        messages_data.append({
-            'id': msg.id,
-            'sender_type': msg.sender_type,
-            'sender_name': sender_name,
-            'message': msg.message,
-            'timestamp': msg.timestamp.strftime('%H:%M'),
-        })
-
-    agent_data = None
-    if thread.assigned_agent:
-        agent_data = {
-            'name': thread.assigned_agent.name,
-            'image': thread.assigned_agent.image.url if thread.assigned_agent.image else None,
-        }
-
-    return JsonResponse({
-        'status': 'success',
-        'thread_id': thread.id,
-        'thread_status': thread.status,
-        'assigned_agent': agent_data,
-        'messages': messages_data
-    })
-
-
-@csrf_exempt
-def chat_api_claim(request, thread_id):
-    agent_id = request.session.get('verified_chat_agent_id')
-    agent = None
-    if agent_id:
-        agent = InspectionAgent.objects.filter(id=agent_id).first()
-
-    thread = get_object_or_404(ChatThread, id=thread_id)
-    if agent:
-        thread.assigned_agent = agent
-        thread.status = 'active'
-        thread.save()
-
-        ChatMessage.objects.create(
-            thread=thread,
-            sender_type='system',
-            message=f"Agent {agent.name} has joined the chat."
-        )
-
-    return JsonResponse({'status': 'success', 'thread_id': thread.id, 'status_display': thread.get_status_display()})
-
-
-@csrf_exempt
-def chat_api_close(request, thread_id):
-    thread = get_object_or_404(ChatThread, id=thread_id)
-    thread.status = 'closed'
-    thread.save()
-
-    ChatMessage.objects.create(
-        thread=thread,
-        sender_type='system',
-        message="This chat session has been marked as closed."
-    )
-
-    return JsonResponse({'status': 'success', 'thread_id': thread.id})
 
 
 def download_payments_pdf(request):
