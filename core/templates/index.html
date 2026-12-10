@@ -3,15 +3,12 @@
 {% load humanize %}
 
 {% block title %}TRUST Protocol | Tenant-First Verified Homes in Uganda{% endblock %}
-{% block meta_description %}Find a safe, verified home in Uganda. Tell TRUST Protocol your budget, preferred location,
-house type, and move-in date. Every property and landlord is verified.{% endblock %}
+{% block meta_description %}Find a safe, verified home in Uganda. Tell TRUST Protocol your budget, preferred location, house type, and move-in date. Every property and landlord is verified.{% endblock %}
 
 {% block extra_css %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
-  rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -217,7 +214,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     height: 230px;
     min-height: 230px;
     max-height: 230px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
   }
 
   .tp-hero-text-slide {
@@ -313,7 +310,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
   /* ─── 2. WHY TRUST PROTOCOL ─── */
   .tp-why-header {
-    max-width: 860px;
+    max-width: 780px;
     margin: 0 auto 3rem auto;
     text-align: center;
   }
@@ -405,8 +402,8 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
   .tp-joseph-backdrop {
     position: relative;
     width: 100%;
-    max-width: 310px;
-    aspect-ratio: 1971 / 2067;
+    max-width: 290px;
+    aspect-ratio: 527 / 699;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -443,16 +440,15 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     width: 100%;
     height: 100%;
     z-index: 1;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     animation: tpJosephBreathe 5.8s ease-in-out infinite;
   }
 
   @keyframes tpJosephBreathe {
-
-    0%,
-    100% {
+    0%, 100% {
       transform: translateY(0px) scale(1);
     }
-
     50% {
       transform: translateY(-4px) scale(1.012);
     }
@@ -471,71 +467,28 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
   .tp-joseph-img.is-speaking-layer {
     opacity: 0;
+    transition: opacity 0.42s ease;
   }
 
   .tp-joseph-stage.is-speaking .tp-joseph-img.is-speaking-layer {
     opacity: 1;
   }
 
-  .tp-joseph-stage.is-speaking .tp-joseph-img.is-idle-layer {
-    opacity: 0;
+  .tp-joseph-stage-cta {
+    margin-top: 1.05rem;
+    padding: 0.78rem 1.65rem;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 22px rgba(0, 214, 127, 0.22);
   }
 
-  .tp-joseph-nameplate {
-    margin-top: 0.65rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    background: #ffffff;
-    border: 1.5px solid #E5D9C3;
-    border-radius: 50px;
-    padding: 0.42rem 0.95rem;
-    box-shadow: 0 6px 18px rgba(43, 17, 41, 0.06);
-  }
-
-  .tp-joseph-status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--tp-spring-hover);
-    box-shadow: 0 0 0 0 rgba(0, 214, 127, 0.55);
-    animation: tpJosephPulse 2.4s ease-out infinite;
-    flex-shrink: 0;
-  }
-
-  @keyframes tpJosephPulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(0, 214, 127, 0.55);
-    }
-
-    70% {
-      box-shadow: 0 0 0 8px rgba(0, 214, 127, 0);
-    }
-
-    100% {
-      box-shadow: 0 0 0 0 rgba(0, 214, 127, 0);
-    }
-  }
-
-  .tp-joseph-nameplate-text {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--tp-plum);
-  }
-
-  .tp-joseph-nameplate-text span {
-    font-weight: 500;
-    color: var(--tp-plum-muted);
-  }
-
-  /* Right Side: Stage holding the 4 Horizontal White Cards -> Full-Area Conclusion */
+  /* Right Side: Sequential 4 White Cards -> Full-Area White Conclusion */
   .tp-joseph-feed {
     position: relative;
+    min-width: 0;
+    min-height: 280px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-width: 0;
-    min-height: 295px;
   }
 
   /* Horizontal 4-Card Row (Pure White Background) */
@@ -549,7 +502,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
   .tp-joseph-cards-row.is-exiting {
     opacity: 0;
-    transform: translateY(-10px) scale(0.985);
+    transform: translateY(-10px);
     pointer-events: none;
   }
 
@@ -561,7 +514,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     background: #ffffff;
     border: 1.5px solid #E5D9C3;
     border-radius: 14px;
-    padding: 1.45rem 1.2rem;
+    padding: 1.35rem 1.15rem;
     box-shadow: 0 6px 20px rgba(43, 17, 41, 0.05);
     display: flex;
     flex-direction: column;
@@ -602,30 +555,28 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
   .tp-joseph-hcard h3 {
     font-family: var(--tp-font-heading);
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 700;
     color: var(--tp-plum);
-    margin: 0 0 0.55rem 0;
+    margin: 0 0 0.5rem 0;
     line-height: 1.25;
   }
 
   .tp-joseph-hcard p {
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     color: var(--tp-plum-muted);
-    line-height: 1.52;
+    line-height: 1.5;
     margin: 0;
   }
 
-  /* Full-Area Conclusion Wrapper (Card + Button Outside of Card) */
+  /* Full-Area White Conclusion Card */
   .tp-joseph-conclusion-wrap {
     display: none;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.35rem;
-    width: 100%;
+    gap: 1.25rem;
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(14px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .tp-joseph-conclusion-wrap.is-mounted {
@@ -634,19 +585,17 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
   .tp-joseph-conclusion-wrap.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
   .tp-joseph-conclusion-card {
     position: relative;
-    width: 100%;
     background: #ffffff;
     border: 1.5px solid #E5D9C3;
     border-radius: 18px;
     border-top-left-radius: 6px;
-    padding: 3rem 2.75rem;
-    box-shadow: 0 12px 32px rgba(43, 17, 41, 0.07);
-    box-sizing: border-box;
+    padding: 2.6rem 2.4rem;
+    box-shadow: 0 12px 32px rgba(43, 17, 41, 0.06);
   }
 
   .tp-joseph-conclusion-card::before {
@@ -690,7 +639,9 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
   }
 
   @keyframes tpJosephCursorBlink {
-    to { visibility: hidden; }
+    to {
+      visibility: hidden;
+    }
   }
 
   .tp-joseph-conclusion-card p {
@@ -699,12 +650,6 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     font-weight: 600;
     color: var(--tp-spring-hover) !important;
     line-height: 1.5;
-  }
-
-  .tp-joseph-conclusion-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
   }
 
   @media (max-width: 1120px) {
@@ -740,62 +685,210 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
   }
 
   /* ─── 3. HOW IT WORKS ─── */
-  .tp-step-card {
-    background-color: var(--tp-cream-light);
-    border-radius: 14px;
-    padding: 2rem 1.65rem;
+  .tp-hiw-section {
+    overflow-x: clip;
+  }
+
+  .tp-hiw-section .tp-container {
+    max-width: 1200px;
+  }
+
+  .tp-hiw-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 2rem auto;
+  }
+
+  .tp-hiw-header .tp-h2 {
+    margin-bottom: 0.55rem;
+  }
+
+  .tp-hiw-header .tp-lead {
+    margin: 0 auto;
+    max-width: 740px;
+  }
+
+  .tp-hiw-grid {
+    --hiw-img-h: clamp(205px, 20.5vw, 260px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 2.75rem;
+    align-items: stretch;
+  }
+
+  .tp-hiw-item {
+    position: relative;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 4px 18px rgba(43, 17, 41, 0.05);
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
   }
 
-  .tp-step-tag {
-    display: inline-block;
-    font-size: 0.78rem;
+  .tp-hiw-stage {
+    position: relative;
+    width: 100%;
+    height: calc(var(--hiw-img-h) + 3.5rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .tp-hiw-stage::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 12%;
+    right: 12%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(43, 17, 41, 0.18) 0%, rgba(43, 17, 41, 0.05) 55%, rgba(43, 17, 41, 0) 76%);
+    filter: blur(4px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tp-hiw-figure {
+    position: static;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: var(--hiw-img-h);
+  }
+
+  .tp-hiw-step-bg {
+    position: absolute;
+    bottom: calc(var(--hiw-img-h) - 1.45rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    z-index: 1;
+    font-family: var(--tp-font-heading);
+    font-size: clamp(2.65rem, 4vw, 3.6rem);
     font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.3rem 0.75rem;
-    border-radius: 6px;
-    background-color: var(--tp-plum);
-    color: var(--tp-cream-light);
-    margin-bottom: 1.15rem;
+    white-space: nowrap;
+    background: linear-gradient(
+      180deg,
+      #2B1129 0%,
+      #2B1129 44%,
+      rgba(43, 17, 41, 0.52) 70%,
+      rgba(43, 17, 41, 0) 97%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .tp-step-card.is-highlight .tp-step-tag {
-    background-color: var(--tp-spring);
+  .tp-hiw-picture {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    line-height: 0;
+  }
+
+  .tp-hiw-img {
+    display: block;
+    height: var(--hiw-img-h);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    user-select: none;
+    filter: drop-shadow(0 14px 22px rgba(43, 17, 41, 0.13));
+  }
+
+  /* Seamless border feathering for scene images (Steps 2, 3, and 4) */
+  .tp-hiw-item.is-scene-fade .tp-hiw-stage::after {
+    display: none;
+  }
+
+  .tp-hiw-item.is-scene-fade .tp-hiw-img {
+    filter: none;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.72) 88%, rgba(0, 0, 0, 0.22) 95%, transparent 100%),
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 4%, rgba(0, 0, 0, 0.8) 8%, #000 13%, #000 87%, rgba(0, 0, 0, 0.8) 92%, rgba(0, 0, 0, 0.3) 96%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.72) 88%, rgba(0, 0, 0, 0.22) 95%, transparent 100%),
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 4%, rgba(0, 0, 0, 0.8) 8%, #000 13%, #000 87%, rgba(0, 0, 0, 0.8) 92%, rgba(0, 0, 0, 0.3) 96%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Animated text on hover (images stay steady and crystal clear) */
+  .tp-hiw-item:hover .tp-hiw-step-bg,
+  .tp-hiw-item.is-active .tp-hiw-step-bg {
+    transform: translateX(-50%) translateY(-22px);
+  }
+
+  .tp-hiw-title {
+    font-family: var(--tp-font-heading);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+    margin: 1.15rem 0 0 0;
+    max-width: 340px;
+    min-height: 2.1rem;
+    transition: color 0.3s ease;
+  }
+
+  .tp-hiw-item:hover .tp-hiw-title,
+  .tp-hiw-item.is-active .tp-hiw-title {
     color: var(--tp-plum-deep);
   }
 
-  .tp-step-card h3 {
-    font-family: var(--tp-font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--tp-plum);
-    margin: 0 0 0.65rem 0;
+  .tp-hiw-cursor {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.05em;
+    background-color: var(--tp-spring-hover);
+    margin-left: 3px;
+    vertical-align: -0.14em;
+    opacity: 0;
   }
 
-  .tp-step-card p {
-    font-size: 0.94rem;
-    color: var(--tp-plum-muted);
-    margin: 0 0 1rem 0;
+  .tp-hiw-item.is-typing .tp-hiw-cursor {
+    opacity: 1;
+    animation: tpHiwCursorBlink 0.65s steps(2, start) infinite;
   }
 
-  .tp-check-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  @keyframes tpHiwCursorBlink {
+    to {
+      visibility: hidden;
+    }
   }
 
-  .tp-check-list li {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--tp-plum);
-    padding: 0.3rem 0;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
+  @media (max-width: 760px) {
+    .tp-hiw-grid {
+      --hiw-img-h: clamp(175px, 46vw, 225px);
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    .tp-hiw-title {
+      font-size: 1.12rem;
+      min-height: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tp-hiw-step-bg,
+    .tp-hiw-title {
+      transition: none !important;
+    }
   }
 
   .tp-check-dot {
@@ -892,67 +985,122 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     color: var(--tp-spring-hover);
   }
 
-  /* ─── 5. FOR PROPERTY OWNERS ─── */
-  .tp-owners-grid {
+  /* ─── 5. ARE YOU IN THE DIASPORA? ─── */
+  .tp-diaspora-section .tp-container {
+    max-width: 1280px;
+  }
+
+  .tp-diaspora-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3rem auto;
+  }
+
+  .tp-diaspora-header .tp-h2 {
+    margin-bottom: 0.65rem;
+  }
+
+  .tp-diaspora-header .tp-lead {
+    margin: 0 auto;
+    max-width: 680px;
+  }
+
+  .tp-diaspora-grid {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 3.5rem;
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
   }
 
-  .tp-owners-callout {
-    background-color: var(--tp-cream-light);
-    padding: 1.25rem 1.5rem;
-    border-radius: 12px;
-    margin: 1.5rem 0 2rem 0;
-    box-shadow: 0 4px 16px rgba(43, 17, 41, 0.05);
-  }
-
-  .tp-owners-callout p {
-    margin: 0;
-    font-weight: 800;
-    color: var(--tp-plum);
-  }
-
-  .tp-owners-callout span {
-    display: block;
-    margin-top: 0.25rem;
-    color: var(--tp-plum-muted);
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .tp-benefits-box {
-    background-color: var(--tp-cream-light);
-    border-radius: 16px;
-    padding: 2.25rem;
-    box-shadow: 0 6px 24px rgba(43, 17, 41, 0.06);
-  }
-
-  .tp-benefits-box h3 {
-    font-family: var(--tp-font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--tp-plum) !important;
-    margin: 0 0 1.35rem 0;
-  }
-
-  .tp-benefits-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.9rem;
-  }
-
-  .tp-benefit-item {
-    background-color: var(--tp-cream);
-    padding: 1rem 1.15rem;
-    border-radius: 10px;
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: var(--tp-plum);
+  .tp-diaspora-card {
+    background: #ffffff;
+    border: 1.5px solid #E5D9C3;
+    border-radius: 18px;
+    overflow: hidden;
     display: flex;
-    align-items: center;
-    gap: 0.65rem;
+    flex-direction: column;
+    box-shadow: 0 10px 28px rgba(43, 17, 41, 0.06);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
+  }
+
+  .tp-diaspora-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--tp-plum);
+    box-shadow: 0 18px 38px rgba(43, 17, 41, 0.11);
+  }
+
+  .tp-diaspora-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--tp-cream);
+  }
+
+  .tp-diaspora-media picture,
+  .tp-diaspora-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .tp-diaspora-media img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tp-diaspora-card:hover .tp-diaspora-media img {
+    transform: scale(1.045);
+  }
+
+  .tp-diaspora-body {
+    padding: 1.5rem 1.55rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .tp-diaspora-num {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--tp-font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    background: var(--tp-cream);
+    border: 1px solid #E5D9C3;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tp-diaspora-body h3 {
+    font-family: var(--tp-font-heading);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.25;
+  }
+
+  .tp-diaspora-body p {
+    font-size: 0.92rem;
+    color: var(--tp-plum-muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .tp-diaspora-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .tp-diaspora-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ─── 6. OUR FIVE PILLARS ─── */
@@ -1277,7 +1425,6 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     .tp-grid-5 {
       grid-template-columns: repeat(3, 1fr);
     }
-
     .tp-grid-4 {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -1289,32 +1436,27 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       min-height: 520px;
       max-height: 520px;
     }
-
     .tp-hero-image-stage {
       height: 520px;
       min-height: 520px;
       max-height: 520px;
     }
-
     .tp-owners-grid,
     .tp-about-grid {
       grid-template-columns: 1fr;
       gap: 2.25rem;
     }
-
     .tp-hero-text-stage {
       height: 220px;
       min-height: 220px;
       max-height: 220px;
     }
-
     .tp-section {
       padding: 4rem 0;
     }
   }
 
   @media (max-width: 640px) {
-
     .tp-grid-4,
     .tp-grid-5,
     .tp-grid-2,
@@ -1322,19 +1464,16 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     .tp-benefits-grid {
       grid-template-columns: 1fr;
     }
-
     .tp-hero {
       height: 480px;
       min-height: 480px;
       max-height: 480px;
     }
-
     .tp-hero-image-stage {
       height: 480px;
       min-height: 480px;
       max-height: 480px;
     }
-
     .tp-why-banner {
       padding: 1.5rem;
     }
@@ -1350,50 +1489,38 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
        ═══════════════════════════════════════════════════════════════════════ -->
   <section class="tp-hero" id="tpHeroStoryPlayer">
     <div class="tp-hero-inner">
-      <!-- Left Column: Synchronized Primary + Secondary Text & Stationary CTAs -->
+      <!-- Left Column: Synchronized Primary + Secondary Text -->
       <div class="tp-hero-left-col">
         <div class="tp-hero-text-stage">
           {% if showcase_slides %}
-          {% for slide in showcase_slides %}
-          <div class="tp-hero-text-slide {% if forloop.first %}is-active{% endif %}"
-            data-slide-index="{{ forloop.counter0 }}">
-            <h1 class="tp-h1">{{ slide.title|default:"Find a Safe, Verified Home" }}</h1>
-            <p class="tp-hero-sub">
-              {{ slide.secondary_text|default:"Stop chasing brokers. Stop worrying about scams. Stop wasting time
-              viewing unsuitable houses." }}
-            </p>
-          </div>
-          {% endfor %}
+            {% for slide in showcase_slides %}
+            <div class="tp-hero-text-slide {% if forloop.first %}is-active{% endif %}" data-slide-index="{{ forloop.counter0 }}">
+              <h1 class="tp-h1">{{ slide.title|default:"Find a Safe, Verified Home" }}</h1>
+              <p class="tp-hero-sub">
+                {{ slide.secondary_text|default:"Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses." }}
+              </p>
+            </div>
+            {% endfor %}
           {% else %}
-          <div class="tp-hero-text-slide is-active" data-slide-index="0">
-            <h1 class="tp-h1">Find a Safe, Verified Home</h1>
-            <p class="tp-hero-sub">
-              Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses.
-            </p>
-          </div>
-          <div class="tp-hero-text-slide" data-slide-index="1">
-            <h1 class="tp-h1">Every Landlord &amp; Property Checked</h1>
-            <p class="tp-hero-sub">
-              Our field team inspects the house, verifies ownership documentation, and confirms occupancy before you
-              commit.
-            </p>
-          </div>
-          <div class="tp-hero-text-slide" data-slide-index="2">
-            <h1 class="tp-h1">Move In With Complete Confidence</h1>
-            <p class="tp-hero-sub">
-              Tell us your budget, preferred location, and move-in date. We handle the search and verification for you.
-            </p>
-          </div>
+            <div class="tp-hero-text-slide is-active" data-slide-index="0">
+              <h1 class="tp-h1">Find a Safe, Verified Home</h1>
+              <p class="tp-hero-sub">
+                Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses.
+              </p>
+            </div>
+            <div class="tp-hero-text-slide" data-slide-index="1">
+              <h1 class="tp-h1">Every Landlord &amp; Property Checked</h1>
+              <p class="tp-hero-sub">
+                Our field team inspects the house, verifies ownership documentation, and confirms occupancy before you commit.
+              </p>
+            </div>
+            <div class="tp-hero-text-slide" data-slide-index="2">
+              <h1 class="tp-h1">Move In With Complete Confidence</h1>
+              <p class="tp-hero-sub">
+                Tell us your budget, preferred location, and move-in date. We handle the search and verification for you.
+              </p>
+            </div>
           {% endif %}
-        </div>
-
-        <div class="tp-hero-actions">
-          <button type="button" class="tp-btn-spring" onclick="openSmartHomeFinderModal()">
-            Tell Us What You Need
-          </button>
-          <a href="/search/" class="tp-btn-outline-cream">
-            Start Your Housing Search
-          </a>
         </div>
       </div>
     </div>
@@ -1401,25 +1528,21 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     <!-- Right Side: Full-Bleed Image Display Screen (Extreme Right to Midway, Full Height, Faded Into Deep Plum) -->
     <div class="tp-hero-image-stage">
       {% if showcase_slides %}
-      {% for slide in showcase_slides %}
-      <div class="tp-hero-image-slide {% if forloop.first %}is-active{% endif %}"
-        data-slide-index="{{ forloop.counter0 }}">
-        <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'Verified Home' }}">
-      </div>
-      {% endfor %}
+        {% for slide in showcase_slides %}
+        <div class="tp-hero-image-slide {% if forloop.first %}is-active{% endif %}" data-slide-index="{{ forloop.counter0 }}">
+          <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'Verified Home' }}">
+        </div>
+        {% endfor %}
       {% else %}
-      <div class="tp-hero-image-slide is-active" data-slide-index="0">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
-          alt="Find a Safe, Verified Home">
-      </div>
-      <div class="tp-hero-image-slide" data-slide-index="1">
-        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85"
-          alt="Every Landlord and Property Checked">
-      </div>
-      <div class="tp-hero-image-slide" data-slide-index="2">
-        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85"
-          alt="Move In With Complete Confidence">
-      </div>
+        <div class="tp-hero-image-slide is-active" data-slide-index="0">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" alt="Find a Safe, Verified Home">
+        </div>
+        <div class="tp-hero-image-slide" data-slide-index="1">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85" alt="Every Landlord and Property Checked">
+        </div>
+        <div class="tp-hero-image-slide" data-slide-index="2">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85" alt="Move In With Complete Confidence">
+        </div>
       {% endif %}
     </div>
   </section>
@@ -1434,7 +1557,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       </div>
 
       <div class="tp-joseph-grid">
-        <!-- LEFT COLUMN: Joseph (Speaking for 4 cards, Idle for Conclusion) -->
+        <!-- LEFT COLUMN: Joseph (Seated Executive Advisor with Gentle Breathing + CTA) -->
         <div class="tp-joseph-stage is-speaking" id="tpJosephStage">
           <div class="tp-joseph-backdrop" id="tpJosephTiltBox">
             <div class="tp-joseph-figure" id="tpJosephFigure">
@@ -1451,16 +1574,14 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
             </div>
           </div>
 
-          <div style="margin-top: 1rem;">
-            <button type="button" class="tp-btn-spring" onclick="openSmartHomeFinderModal()" style="padding: 0.78rem 1.75rem; font-size: 0.95rem;">
-              Tell Me Now
-            </button>
-          </div>
+          <button type="button" class="tp-btn-spring tp-joseph-stage-cta" onclick="openSmartHomeFinderModal()">
+            Tell Me Now
+          </button>
         </div>
 
-        <!-- RIGHT COLUMN: 4 Horizontal White Cards -> Full-Area Conclusion -->
+        <!-- RIGHT COLUMN: Horizontal 4 White Cards -> Full-Area Conclusion -->
         <div class="tp-joseph-feed" id="tpJosephFeed">
-          <!-- Stage 1: Horizontal 4 White Cards (01 to 04) -->
+          <!-- Horizontal 4 White Cards (01 to 04) -->
           <div class="tp-joseph-cards-row" id="tpJosephCardsRow">
             <div class="tp-joseph-hcard" data-joseph-card="0">
               <span class="tp-joseph-num-pill">01</span>
@@ -1487,10 +1608,11 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
             </div>
           </div>
 
-          <!-- Stage 2: Full-Area Conclusion Card -->
+          <!-- Conclusion State: Takes Over the Full Text Display Area -->
           <div class="tp-joseph-conclusion-wrap" id="tpJosephConclusionWrap">
             <div class="tp-joseph-conclusion-card">
-              <h3><span id="tpJosephConclusionTyped"></span><span class="tp-joseph-type-cursor" id="tpJosephConclusionCursor"></span></h3>
+              <h3><span id="tpJosephConclusionTyped"></span><span class="tp-joseph-type-cursor"
+                  id="tpJosephConclusionCursor"></span></h3>
               <p>Because finding a home should not be a gamble.</p>
             </div>
           </div>
@@ -1502,60 +1624,80 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
   <!-- ═══════════════════════════════════════════════════════════════════════
        3. HOW IT WORKS
        ═══════════════════════════════════════════════════════════════════════ -->
-  <section class="tp-section tp-section-cream-alt">
+  <section class="tp-section tp-section-cream-alt tp-hiw-section">
     <div class="tp-container">
-      <h2 class="tp-h2">How It Works</h2>
-      <p class="tp-lead">
-        Four structured steps designed to remove guesswork and protect your money.
-      </p>
+      <div class="tp-hiw-header">
+        <h2 class="tp-h2">How It Works</h2>
+        <p class="tp-lead">
+          Four structured steps designed to remove guesswork and protect your money.
+        </p>
+      </div>
 
-      <div class="tp-grid-4">
+      <div class="tp-hiw-grid" id="tpHiwGrid">
         <!-- Step 1 -->
-        <div class="tp-step-card">
-          <div>
-            <span class="tp-step-tag">Step 1</span>
-            <h3>Tell Us What You're Looking For</h3>
-            <p>Submit a housing request with your exact specifications and special requirements.</p>
+        <div class="tp-hiw-item" data-hiw-item>
+          <div class="tp-hiw-stage">
+            <div class="tp-hiw-figure">
+              <span class="tp-hiw-step-bg" aria-hidden="true">Step 1</span>
+              <picture class="tp-hiw-picture">
+                <source srcset="{% static 'images/joseph/joseph_step1_request.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_step1_request.png' %}"
+                  alt="Step 1: Tell Us What You're Looking For" class="tp-hiw-img" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
-          <ul class="tp-check-list">
-            <li><span class="tp-check-dot"></span> Number of bedrooms</li>
-            <li><span class="tp-check-dot"></span> Special requirements</li>
-          </ul>
+          <h3 class="tp-hiw-title" data-hiw-title="Tell Us What You're Looking For"
+            aria-label="Tell Us What You're Looking For"><span class="tp-hiw-title-text">Tell Us What You're Looking
+              For</span><span class="tp-hiw-cursor" aria-hidden="true"></span></h3>
         </div>
 
         <!-- Step 2 -->
-        <div class="tp-step-card">
-          <div>
-            <span class="tp-step-tag">Step 2</span>
-            <h3>We Search</h3>
-            <p>Our team searches our network of landlords, agents, developers, and property owners for suitable matches.
-            </p>
+        <div class="tp-hiw-item is-scene-fade" data-hiw-item>
+          <div class="tp-hiw-stage">
+            <div class="tp-hiw-figure">
+              <span class="tp-hiw-step-bg" aria-hidden="true">Step 2</span>
+              <picture class="tp-hiw-picture">
+                <source srcset="{% static 'images/joseph/joseph_step2_searching.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_step2_searching.png' %}" alt="Step 2: We Search"
+                  class="tp-hiw-img" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
+          <h3 class="tp-hiw-title" data-hiw-title="We Search" aria-label="We Search"><span
+              class="tp-hiw-title-text">We Search</span><span class="tp-hiw-cursor" aria-hidden="true"></span></h3>
         </div>
 
         <!-- Step 3 -->
-        <div class="tp-step-card is-highlight">
-          <div>
-            <span class="tp-step-tag">Step 3</span>
-            <h3>We Verify</h3>
-            <p>Before recommending any property, our field team verifies:</p>
+        <div class="tp-hiw-item is-scene-fade" data-hiw-item>
+          <div class="tp-hiw-stage">
+            <div class="tp-hiw-figure">
+              <span class="tp-hiw-step-bg" aria-hidden="true">Step 3</span>
+              <picture class="tp-hiw-picture">
+                <source srcset="{% static 'images/joseph/joseph_step3_verifying.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_step3_verifying.png' %}" alt="Step 3: We Verify"
+                  class="tp-hiw-img" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
-          <ul class="tp-check-list">
-            <li><span class="tp-check-dot"></span> The property</li>
-            <li><span class="tp-check-dot"></span> The landlord</li>
-            <li><span class="tp-check-dot"></span> The documentation</li>
-            <li><span class="tp-check-dot"></span> The occupancy status</li>
-          </ul>
+          <h3 class="tp-hiw-title" data-hiw-title="We Verify" aria-label="We Verify"><span
+              class="tp-hiw-title-text">We Verify</span><span class="tp-hiw-cursor" aria-hidden="true"></span></h3>
         </div>
 
         <!-- Step 4 -->
-        <div class="tp-step-card">
-          <div>
-            <span class="tp-step-tag">Step 4</span>
-            <h3>You Move In With Confidence</h3>
-            <p>We help facilitate a transparent and documented process so you can focus on settling into your new home.
-            </p>
+        <div class="tp-hiw-item is-scene-fade" data-hiw-item>
+          <div class="tp-hiw-stage">
+            <div class="tp-hiw-figure">
+              <span class="tp-hiw-step-bg" aria-hidden="true">Step 4</span>
+              <picture class="tp-hiw-picture">
+                <source srcset="{% static 'images/joseph/joseph_step4_handover.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_step4_handover.png' %}"
+                  alt="Step 4: You Move In With Confidence" class="tp-hiw-img" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
+          <h3 class="tp-hiw-title" data-hiw-title="You Move In With Confidence"
+            aria-label="You Move In With Confidence"><span class="tp-hiw-title-text">You Move In With
+              Confidence</span><span class="tp-hiw-cursor" aria-hidden="true"></span></h3>
         </div>
       </div>
     </div>
@@ -1576,12 +1718,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 1. Young Professionals -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-briefcase" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Young
-              Professionals</h3>
+            <h3><i class="fa-solid fa-briefcase" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Young Professionals</h3>
             <p>Starting a new job? We'll help you find a home close to where you work.</p>
           </div>
-          <button type="button" class="tp-persona-action"
-            onclick="openSmartHomeFinderWithPersona('Young Professional')">
+          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Young Professional')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1589,12 +1729,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 2. Newly Employed Graduates -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-user-graduate" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly
-              Employed Graduates</h3>
+            <h3><i class="fa-solid fa-user-graduate" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Employed Graduates</h3>
             <p>First salary. First apartment. Let us help you avoid costly mistakes.</p>
           </div>
-          <button type="button" class="tp-persona-action"
-            onclick="openSmartHomeFinderWithPersona('Newly Employed Graduate')">
+          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Newly Employed Graduate')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1602,12 +1740,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 3. Newly Married Couples -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-heart" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Married
-              Couples</h3>
+            <h3><i class="fa-solid fa-heart" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Married Couples</h3>
             <p>Building a life together starts with finding the right home.</p>
           </div>
-          <button type="button" class="tp-persona-action"
-            onclick="openSmartHomeFinderWithPersona('Newly Married Couple')">
+          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Newly Married Couple')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1615,12 +1751,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 4. Teachers and Lecturers -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-chalkboard-user"
-                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Teachers and Lecturers</h3>
+            <h3><i class="fa-solid fa-chalkboard-user" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Teachers and Lecturers</h3>
             <p>Relocating to a new school or university? We'll help you settle quickly.</p>
           </div>
-          <button type="button" class="tp-persona-action"
-            onclick="openSmartHomeFinderWithPersona('Teacher / Lecturer')">
+          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Teacher / Lecturer')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1628,8 +1762,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 5. Bank Employees -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-building-columns" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Bank
-              Employees</h3>
+            <h3><i class="fa-solid fa-building-columns" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Bank Employees</h3>
             <p>Financial professionals deserve secure and verified housing.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Bank Employee')">
@@ -1640,8 +1773,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 6. NGO Staff -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-earth-africa" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>NGO
-              Staff</h3>
+            <h3><i class="fa-solid fa-earth-africa" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>NGO Staff</h3>
             <p>Moving between projects and assignments? We'll help you find accommodation that fits your needs.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('NGO Staff')">
@@ -1652,8 +1784,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 7. Civil Servants -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-landmark" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Civil
-              Servants</h3>
+            <h3><i class="fa-solid fa-landmark" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Civil Servants</h3>
             <p>New posting? New district? Let us simplify your transition.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Civil Servant')">
@@ -1664,8 +1795,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 8. Medical Workers -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-stethoscope" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Medical
-              Workers</h3>
+            <h3><i class="fa-solid fa-stethoscope" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Medical Workers</h3>
             <p>Focus on serving others while we help you find a suitable home.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Medical Worker')">
@@ -1676,12 +1806,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 9. University Students -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-graduation-cap"
-                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>University Students</h3>
+            <h3><i class="fa-solid fa-graduation-cap" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>University Students</h3>
             <p>Don't get scammed looking for accommodation. Find verified housing options.</p>
           </div>
-          <button type="button" class="tp-persona-action"
-            onclick="openSmartHomeFinderWithPersona('University Student')">
+          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('University Student')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1689,8 +1817,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         <!-- 10. Diaspora Ugandans -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-plane-arrival"
-                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Diaspora Ugandans</h3>
+            <h3><i class="fa-solid fa-plane-arrival" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Diaspora Ugandans</h3>
             <p>Returning home, renting, buying or building? We'll help you navigate the process with confidence.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Diaspora Ugandan')">
@@ -1702,52 +1829,65 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       5. FOR PROPERTY OWNERS
+       5. ARE YOU IN THE DIASPORA?
        ═══════════════════════════════════════════════════════════════════════ -->
-  <section class="tp-section tp-section-cream-alt">
+  <section class="tp-section tp-section-cream-alt tp-diaspora-section">
     <div class="tp-container">
-      <div class="tp-owners-grid">
+      <div class="tp-diaspora-header">
+        <h2 class="tp-h2">Are You in the Diaspora?</h2>
+        <p class="tp-lead">
+          Invest, build, and renovate back home in Uganda with verified on-ground supervision you can trust.
+        </p>
+      </div>
 
-        <div>
-          <h2 class="tp-h2">Looking For Quality Tenants?</h2>
-          <p class="tp-lead" style="margin-bottom: 1.25rem;">
-            TRUST Protocol connects landlords and property developers with genuine housing demand.
-          </p>
-
-          <div class="tp-owners-callout">
-            <p>We don't just advertise properties.</p>
-            <span>We help identify tenants actively looking for homes.</span>
+      <div class="tp-diaspora-grid">
+        <!-- 1. Land Location -->
+        <article class="tp-diaspora-card">
+          <div class="tp-diaspora-media">
+            <picture>
+              <source srcset="{% static 'images/joseph/diaspora_land_location.webp' %}" type="image/webp">
+              <img src="{% static 'images/joseph/diaspora_land_location.jpg' %}"
+                alt="Land Location — Verified land scouting across Uganda" loading="lazy" decoding="async">
+            </picture>
           </div>
-
-          <a href="/register/" class="tp-btn-spring">
-            List Your Property
-          </a>
-        </div>
-
-        <div class="tp-benefits-box">
-          <h3>Benefits include:</h3>
-          <div class="tp-benefits-grid">
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Tenant matching
-            </div>
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Tenant verification
-            </div>
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Property promotion
-            </div>
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Property inspections
-            </div>
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Property management services
-            </div>
-            <div class="tp-benefit-item">
-              <span class="tp-check-dot"></span> Secure payment protection
-            </div>
+          <div class="tp-diaspora-body">
+            <span class="tp-diaspora-num">01</span>
+            <h3>Land Location</h3>
+            <p>We scout, inspect boundaries, and verify genuine titled land across Uganda before you commit a shilling.</p>
           </div>
-        </div>
+        </article>
 
+        <!-- 2. Construction -->
+        <article class="tp-diaspora-card">
+          <div class="tp-diaspora-media">
+            <picture>
+              <source srcset="{% static 'images/joseph/diaspora_construction.webp' %}" type="image/webp">
+              <img src="{% static 'images/joseph/diaspora_construction.jpg' %}"
+                alt="Construction — Supervised building projects in Uganda" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="tp-diaspora-body">
+            <span class="tp-diaspora-num">02</span>
+            <h3>Construction</h3>
+            <p>Structured on-site supervision, verified materials, and milestone-based reporting from foundation to roofing.</p>
+          </div>
+        </article>
+
+        <!-- 3. House Renovation -->
+        <article class="tp-diaspora-card">
+          <div class="tp-diaspora-media">
+            <picture>
+              <source srcset="{% static 'images/joseph/diaspora_house_renovation.webp' %}" type="image/webp">
+              <img src="{% static 'images/joseph/diaspora_house_renovation.jpg' %}"
+                alt="House Renovation — Trusted home upgrades and restoration" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="tp-diaspora-body">
+            <span class="tp-diaspora-num">03</span>
+            <h3>House Renovation</h3>
+            <p>Restore, upgrade, and modernize family homes or rental properties with vetted technicians and transparent budgets.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1757,8 +1897,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SMART HOME FINDER & TRUST PROTOCOL HOUSE-HUNTING AUTHORIZATION MODAL
      ═══════════════════════════════════════════════════════════════════════════ -->
-<div id="smartHomeFinderModal" class="shf-modal-backdrop"
-  onclick="if(event.target === this) closeSmartHomeFinderModal()">
+<div id="smartHomeFinderModal" class="shf-modal-backdrop" onclick="if(event.target === this) closeSmartHomeFinderModal()">
   <div class="shf-modal-card">
     <!-- Modal Header -->
     <div class="shf-modal-header">
@@ -1791,12 +1930,10 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
             <label class="shf-label">Budget *</label>
             <div class="shf-grid-2">
               <div>
-                <input type="number" id="shfMinBudget" class="shf-input" min="0" step="10000" placeholder="MIN"
-                  required>
+                <input type="number" id="shfMinBudget" class="shf-input" min="0" step="10000" placeholder="MIN" required>
               </div>
               <div>
-                <input type="number" id="shfMaxBudget" class="shf-input" min="10000" step="10000" placeholder="MAX"
-                  required>
+                <input type="number" id="shfMaxBudget" class="shf-input" min="10000" step="10000" placeholder="MAX" required>
               </div>
             </div>
           </div>
@@ -1840,15 +1977,13 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
           <!-- 5. When do you need this house -->
           <div class="shf-form-group">
             <label class="shf-label">When do you need this house *</label>
-            <input type="date" id="shfTimePeriod" class="shf-input" required style="cursor: pointer;"
-              onclick="if(this.showPicker) this.showPicker()">
+            <input type="date" id="shfTimePeriod" class="shf-input" required style="cursor: pointer;" onclick="if(this.showPicker) this.showPicker()">
           </div>
 
           <!-- 6. Profession of Tenant (Textarea) -->
           <div class="shf-form-group">
             <label class="shf-label">Profession *</label>
-            <textarea id="shfStep1Profession" class="shf-textarea" rows="2"
-              required>{% if user.is_authenticated and user.profile and user.profile.profession %}{{ user.profile.profession }}{% endif %}</textarea>
+            <textarea id="shfStep1Profession" class="shf-textarea" rows="2" required>{% if user.is_authenticated and user.profile and user.profile.profession %}{{ user.profile.profession }}{% endif %}</textarea>
           </div>
 
           <!-- 7. Notes -->
@@ -1857,9 +1992,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
             <textarea id="shfSpecialRequirements" class="shf-textarea" rows="2" required></textarea>
           </div>
 
-          <div id="shfStep1Error"
-            style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;">
-          </div>
+          <div id="shfStep1Error" style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;"></div>
 
           <button type="submit" id="shfSearchSubmitBtn" class="shf-btn-primary">
             Find Verified Home
@@ -1870,17 +2003,13 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       <!-- ─── STEP 2A: MATCHED DATABASE PROPERTIES ─── -->
       <div id="shfStepResults" style="display: none;">
         <div style="background: var(--tp-cream); border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1.15rem;">
-          <div style="font-weight: 800; color: var(--tp-plum); font-size: 0.98rem;">We found verified properties
-            matching your request!</div>
+          <div style="font-weight: 800; color: var(--tp-plum); font-size: 0.98rem;">We found verified properties matching your request!</div>
           <div id="shfMatchedSubtitle" style="font-size: 0.84rem; color: var(--tp-plum-muted); font-weight: 600;"></div>
         </div>
 
-        <div id="shfMatchedList"
-          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-        </div>
+        <div id="shfMatchedList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;"></div>
 
-        <div
-          style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-top: 1px solid var(--tp-cream-warm); padding-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-top: 1px solid var(--tp-cream-warm); padding-top: 1rem;">
           <button type="button" class="shf-btn-secondary" onclick="showShfStep('step1')">
             Edit Search
           </button>
@@ -1894,31 +2023,23 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       <div id="shfStepAuthorize" style="display: none; text-align: center; padding: 0.5rem 0;">
         <div style="margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center;">
           {% if site_settings and site_settings.pdf_logo %}
-          <img src="{{ site_settings.pdf_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
-            style="height: 76px; width: auto; max-width: 240px; object-fit: contain;">
+          <img src="{{ site_settings.pdf_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 76px; width: auto; max-width: 240px; object-fit: contain;">
           {% elif site_settings and site_settings.site_logo %}
-          <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
-            style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
+          <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
           {% elif site_settings and site_settings.site_icon %}
-          <img src="{{ site_settings.site_icon.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
-            style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
+          <img src="{{ site_settings.site_icon.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
           {% endif %}
         </div>
 
-        <h4
-          style="font-family: var(--tp-font-heading); font-size: 1.35rem; font-weight: 700; color: var(--tp-plum); margin: 0 0 0.65rem 0;">
+        <h4 style="font-family: var(--tp-font-heading); font-size: 1.35rem; font-weight: 700; color: var(--tp-plum); margin: 0 0 0.65rem 0;">
           Ohhh, Sorry
         </h4>
 
-        <p
-          style="font-size: 0.96rem; color: var(--tp-plum-muted); line-height: 1.6; max-width: 540px; margin: 0 auto 1.25rem auto;">
-          We currently do not have a property in our database matching your exact request. Would you like to grant
-          authority to <strong>TRUST PROTOCOL</strong> to deploy our field inspection agents to locate and verify a
-          house matching your specifications?
+        <p style="font-size: 0.96rem; color: var(--tp-plum-muted); line-height: 1.6; max-width: 540px; margin: 0 auto 1.25rem auto;">
+          We currently do not have a property in our database matching your exact request. Would you like to grant authority to <strong>TRUST PROTOCOL</strong> to deploy our field inspection agents to locate and verify a house matching your specifications?
         </p>
 
-        <div
-          style="background: var(--tp-cream); border-radius: 14px; padding: 1rem 1.2rem; text-align: left; margin-bottom: 1.35rem; font-size: 0.9rem; color: var(--tp-plum);">
+        <div style="background: var(--tp-cream); border-radius: 14px; padding: 1rem 1.2rem; text-align: left; margin-bottom: 1.35rem; font-size: 0.9rem; color: var(--tp-plum);">
           <div style="font-weight: 800; color: var(--tp-plum); margin-bottom: 0.4rem;">
             Client Search Mandate Summary:
           </div>
@@ -1934,8 +2055,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
           <button type="button" class="shf-btn-secondary" onclick="showShfStep('step1')">
             Modify Request
           </button>
-          <button type="button" class="shf-btn-primary" style="width: auto; padding: 0.85rem 1.75rem;"
-            onclick="grantTrustAuthorization()">
+          <button type="button" class="shf-btn-primary" style="width: auto; padding: 0.85rem 1.75rem;" onclick="grantTrustAuthorization()">
             Proceed
           </button>
         </div>
@@ -1943,10 +2063,8 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
       <!-- ─── STEP 3: PERSONAL INFORMATION & 20% SEARCH FEE PAYMENT ─── -->
       <div id="shfStepPersonal" style="display: none;">
-        <div
-          style="background: var(--tp-cream); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; font-size: 0.88rem; color: var(--tp-plum); font-weight: 600;">
-          Authorization granted. Please complete your personal details below to proceed with the <strong>20% Search
-            Fee</strong>.
+        <div style="background: var(--tp-cream); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; font-size: 0.88rem; color: var(--tp-plum); font-weight: 600;">
+          Authorization granted. Please complete your personal details below to proceed with the <strong>20% Search Fee</strong>.
         </div>
 
         <form id="shfPersonalForm" onsubmit="handlePersonalFormSubmit(event)">
@@ -1988,23 +2106,18 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
           </div>
 
           <!-- 20% SEARCH FEE SUMMARY BOX -->
-          <div
-            style="background: var(--tp-cream); color: var(--tp-plum); border-radius: 14px; padding: 1.15rem 1.35rem; margin: 1.15rem 0;">
-            <div
-              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--tp-plum-muted);">
+          <div style="background: var(--tp-cream); color: var(--tp-plum); border-radius: 14px; padding: 1.15rem 1.35rem; margin: 1.15rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--tp-plum-muted);">
               <span>Your Maximum Budget Range:</span>
               <strong id="shfFeeMaxBudgetDisplay" style="color: var(--tp-plum);">UGX 0</strong>
             </div>
-            <div
-              style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.55rem; border-top: 1px solid var(--tp-cream-warm); font-size: 1.1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.55rem; border-top: 1px solid var(--tp-cream-warm); font-size: 1.1rem;">
               <span style="color: var(--tp-plum); font-weight: 800;">Search Fee (20% of Maximum Range):</span>
               <strong id="shfFeeAmountDisplay" style="font-size: 1.25rem; color: var(--tp-plum);">UGX 0</strong>
             </div>
           </div>
 
-          <div id="shfStep3Error"
-            style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;">
-          </div>
+          <div id="shfStep3Error" style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;"></div>
 
           <div style="display: flex; gap: 0.75rem; align-items: center;">
             <button type="button" class="shf-btn-secondary" onclick="showShfStep('authorize')">
@@ -2095,7 +2208,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
         .then(data => {
           allVillages = data.villages || [];
         })
-        .catch(() => { });
+        .catch(() => {});
     }
 
     loadAllVillages();
@@ -2537,12 +2650,11 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
     }
 
     function showConclusion() {
-      // Fade out the 4 cards, switch Joseph cleanly to joseph_idle, and display the full-area conclusion
       cardsRow.classList.add('is-exiting');
 
       timers.push(setTimeout(() => {
         cardsRow.classList.add('is-hidden');
-        setSpeaking(false); // joseph_idle.png for the conclusion
+        setSpeaking(false); // joseph_idle for the conclusion
         if (conclusionTyped) conclusionTyped.textContent = '';
         if (conclusionCursor) conclusionCursor.classList.remove('is-done');
         conclusionWrap.classList.add('is-mounted');
@@ -2552,7 +2664,6 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
           });
         });
 
-        // Type out "Then I will help you find a Home", then hold for 5 seconds before looping
         timers.push(setTimeout(() => {
           typeConclusion(() => {
             timers.push(setTimeout(() => {
@@ -2568,7 +2679,6 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
 
     function revealCard(idx) {
       if (idx >= cards.length) {
-        // 3-second reading delay after the 4th card before showing the conclusion
         timers.push(setTimeout(showConclusion, 3000));
         return;
       }
@@ -2582,7 +2692,7 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       cards.forEach(c => c.classList.remove('is-visible'));
       conclusionWrap.classList.remove('is-visible', 'is-mounted');
       cardsRow.classList.remove('is-exiting', 'is-hidden');
-      setSpeaking(true); // joseph_speaking.png steadily throughout all 4 cards (no back-and-forth)
+      setSpeaking(true); // joseph_speaking steadily across all 4 cards
 
       timers.push(setTimeout(() => revealCard(0), 280));
     }
@@ -2602,6 +2712,92 @@ house type, and move-in date. Every property and landlord is verified.{% endbloc
       hasStarted = true;
       runCycle();
     }
+  })();
+
+  /* ─── HOW IT WORKS: HOVER EXPAND + RISING STEP + TITLE TYPING ─── */
+  (function () {
+    const grid = document.getElementById('tpHiwGrid');
+    if (!grid) return;
+
+    const items = Array.from(grid.querySelectorAll('[data-hiw-item]'));
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const itemTimers = new WeakMap();
+
+    function stopTyping(item, restoreFull) {
+      const timers = itemTimers.get(item);
+      if (timers) {
+        timers.forEach(t => clearTimeout(t));
+        itemTimers.delete(item);
+      }
+      item.classList.remove('is-typing');
+      if (restoreFull) {
+        const titleEl = item.querySelector('[data-hiw-title]');
+        const textEl = item.querySelector('.tp-hiw-title-text');
+        if (titleEl && textEl) {
+          textEl.textContent = titleEl.getAttribute('data-hiw-title') || '';
+        }
+      }
+    }
+
+    function startTyping(item) {
+      const titleEl = item.querySelector('[data-hiw-title]');
+      const textEl = item.querySelector('.tp-hiw-title-text');
+      if (!titleEl || !textEl) return;
+
+      const fullText = titleEl.getAttribute('data-hiw-title') || '';
+      stopTyping(item, false);
+
+      if (reduceMotion) {
+        textEl.textContent = fullText;
+        return;
+      }
+
+      const timers = [];
+      itemTimers.set(item, timers);
+      textEl.textContent = '';
+      item.classList.add('is-typing');
+
+      // Slight lead-in so card expand + upward STEP glide starts right before typing
+      timers.push(setTimeout(() => {
+        let idx = 0;
+        function typeNext() {
+          if (idx < fullText.length) {
+            textEl.textContent += fullText.charAt(idx);
+            idx++;
+            timers.push(setTimeout(typeNext, 34));
+          } else {
+            timers.push(setTimeout(() => {
+              item.classList.remove('is-typing');
+            }, 400));
+          }
+        }
+        typeNext();
+      }, 160));
+    }
+
+    items.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        startTyping(item);
+      });
+
+      item.addEventListener('mouseleave', () => {
+        item.classList.remove('is-active');
+        stopTyping(item, true);
+      });
+
+      item.addEventListener('click', () => {
+        if (window.innerWidth <= 1040) {
+          items.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('is-active');
+              stopTyping(other, true);
+            }
+          });
+          item.classList.add('is-active');
+          startTyping(item);
+        }
+      });
+    });
   })();
 </script>
 {% endblock %}
