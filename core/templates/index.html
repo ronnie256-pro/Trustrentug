@@ -3,12 +3,15 @@
 {% load humanize %}
 
 {% block title %}TRUST Protocol | Tenant-First Verified Homes in Uganda{% endblock %}
-{% block meta_description %}Find a safe, verified home in Uganda. Tell TRUST Protocol your budget, preferred location, house type, and move-in date. Every property and landlord is verified.{% endblock %}
+{% block meta_description %}Find a safe, verified home in Uganda. Tell TRUST Protocol your budget, preferred location,
+house type, and move-in date. Every property and landlord is verified.{% endblock %}
 
 {% block extra_css %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+  rel="stylesheet">
 
 <style>
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -310,8 +313,9 @@
 
   /* ─── 2. WHY TRUST PROTOCOL ─── */
   .tp-why-header {
-    max-width: 720px;
-    margin-bottom: 3rem;
+    max-width: 860px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
   }
 
   .tp-grid-4 {
@@ -379,6 +383,360 @@
     font-size: 1rem;
     font-weight: 600;
     color: var(--tp-spring);
+  }
+
+  /* ─── JOSEPH INTERACTIVE ADVISOR STAGE (SECTION 2) ─── */
+  .tp-joseph-grid {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .tp-joseph-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .tp-joseph-backdrop {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 1971 / 2067;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    perspective: 1000px;
+  }
+
+  .tp-joseph-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 10% 8% 12% 8%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 214, 127, 0.13) 0%, rgba(43, 17, 41, 0.05) 55%, rgba(251, 245, 230, 0) 76%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tp-joseph-backdrop::after {
+    content: "";
+    position: absolute;
+    bottom: 2%;
+    left: 14%;
+    right: 14%;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(43, 17, 41, 0.24) 0%, rgba(43, 17, 41, 0.08) 52%, rgba(43, 17, 41, 0) 75%);
+    filter: blur(4px);
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.35s ease;
+  }
+
+  .tp-joseph-figure {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    animation: tpJosephBreathe 5.8s ease-in-out infinite;
+  }
+
+  @keyframes tpJosephBreathe {
+
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+    }
+
+    50% {
+      transform: translateY(-4px) scale(1.012);
+    }
+  }
+
+  .tp-joseph-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 24px rgba(43, 17, 41, 0.14));
+  }
+
+  .tp-joseph-img.is-speaking-layer {
+    opacity: 0;
+  }
+
+  .tp-joseph-stage.is-speaking .tp-joseph-img.is-speaking-layer {
+    opacity: 1;
+  }
+
+  .tp-joseph-stage.is-speaking .tp-joseph-img.is-idle-layer {
+    opacity: 0;
+  }
+
+  .tp-joseph-nameplate {
+    margin-top: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: #ffffff;
+    border: 1.5px solid #E5D9C3;
+    border-radius: 50px;
+    padding: 0.42rem 0.95rem;
+    box-shadow: 0 6px 18px rgba(43, 17, 41, 0.06);
+  }
+
+  .tp-joseph-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tp-spring-hover);
+    box-shadow: 0 0 0 0 rgba(0, 214, 127, 0.55);
+    animation: tpJosephPulse 2.4s ease-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes tpJosephPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(0, 214, 127, 0.55);
+    }
+
+    70% {
+      box-shadow: 0 0 0 8px rgba(0, 214, 127, 0);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 214, 127, 0);
+    }
+  }
+
+  .tp-joseph-nameplate-text {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+  }
+
+  .tp-joseph-nameplate-text span {
+    font-weight: 500;
+    color: var(--tp-plum-muted);
+  }
+
+  /* Right Side: Stage holding the 4 Horizontal White Cards -> Full-Area Conclusion */
+  .tp-joseph-feed {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 295px;
+  }
+
+  /* Horizontal 4-Card Row (Pure White Background) */
+  .tp-joseph-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .tp-joseph-cards-row.is-exiting {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+    pointer-events: none;
+  }
+
+  .tp-joseph-cards-row.is-hidden {
+    display: none;
+  }
+
+  .tp-joseph-hcard {
+    background: #ffffff;
+    border: 1.5px solid #E5D9C3;
+    border-radius: 14px;
+    padding: 1.45rem 1.2rem;
+    box-shadow: 0 6px 20px rgba(43, 17, 41, 0.05);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    pointer-events: none;
+    transition:
+      opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .tp-joseph-hcard.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .tp-joseph-hcard.is-visible:hover {
+    border-color: var(--tp-plum);
+    box-shadow: 0 10px 26px rgba(43, 17, 41, 0.09);
+  }
+
+  .tp-joseph-num-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--tp-font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    background: var(--tp-cream);
+    border: 1px solid #E5D9C3;
+    padding: 0.22rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.85rem;
+  }
+
+  .tp-joseph-hcard h3 {
+    font-family: var(--tp-font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    margin: 0 0 0.55rem 0;
+    line-height: 1.25;
+  }
+
+  .tp-joseph-hcard p {
+    font-size: 0.87rem;
+    color: var(--tp-plum-muted);
+    line-height: 1.52;
+    margin: 0;
+  }
+
+  /* Full-Area Conclusion Wrapper (Card + Button Outside of Card) */
+  .tp-joseph-conclusion-wrap {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tp-joseph-conclusion-wrap.is-mounted {
+    display: flex;
+  }
+
+  .tp-joseph-conclusion-wrap.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .tp-joseph-conclusion-card {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid #E5D9C3;
+    border-radius: 18px;
+    border-top-left-radius: 6px;
+    padding: 3rem 2.75rem;
+    box-shadow: 0 12px 32px rgba(43, 17, 41, 0.07);
+    box-sizing: border-box;
+  }
+
+  .tp-joseph-conclusion-card::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 34px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-left: 1.5px solid #E5D9C3;
+    border-bottom: 1.5px solid #E5D9C3;
+    transform: rotate(45deg);
+    border-bottom-left-radius: 3px;
+  }
+
+  .tp-joseph-conclusion-card h3 {
+    font-family: var(--tp-font-heading);
+    font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem 0;
+    min-height: 2.8rem;
+  }
+
+  .tp-joseph-type-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.85rem;
+    background: var(--tp-spring-hover);
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    animation: tpJosephCursorBlink 0.75s steps(2, start) infinite;
+  }
+
+  .tp-joseph-type-cursor.is-done {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes tpJosephCursorBlink {
+    to { visibility: hidden; }
+  }
+
+  .tp-joseph-conclusion-card p {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--tp-spring-hover) !important;
+    line-height: 1.5;
+  }
+
+  .tp-joseph-conclusion-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1120px) {
+    .tp-joseph-cards-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 880px) {
+    .tp-joseph-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .tp-joseph-backdrop {
+      max-width: 240px;
+    }
+
+    .tp-joseph-conclusion-card::before {
+      display: none;
+    }
+
+    .tp-joseph-conclusion-card {
+      border-top-left-radius: 18px;
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .tp-joseph-cards-row {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ─── 3. HOW IT WORKS ─── */
@@ -919,6 +1277,7 @@
     .tp-grid-5 {
       grid-template-columns: repeat(3, 1fr);
     }
+
     .tp-grid-4 {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -930,27 +1289,32 @@
       min-height: 520px;
       max-height: 520px;
     }
+
     .tp-hero-image-stage {
       height: 520px;
       min-height: 520px;
       max-height: 520px;
     }
+
     .tp-owners-grid,
     .tp-about-grid {
       grid-template-columns: 1fr;
       gap: 2.25rem;
     }
+
     .tp-hero-text-stage {
       height: 220px;
       min-height: 220px;
       max-height: 220px;
     }
+
     .tp-section {
       padding: 4rem 0;
     }
   }
 
   @media (max-width: 640px) {
+
     .tp-grid-4,
     .tp-grid-5,
     .tp-grid-2,
@@ -958,16 +1322,19 @@
     .tp-benefits-grid {
       grid-template-columns: 1fr;
     }
+
     .tp-hero {
       height: 480px;
       min-height: 480px;
       max-height: 480px;
     }
+
     .tp-hero-image-stage {
       height: 480px;
       min-height: 480px;
       max-height: 480px;
     }
+
     .tp-why-banner {
       padding: 1.5rem;
     }
@@ -987,33 +1354,36 @@
       <div class="tp-hero-left-col">
         <div class="tp-hero-text-stage">
           {% if showcase_slides %}
-            {% for slide in showcase_slides %}
-            <div class="tp-hero-text-slide {% if forloop.first %}is-active{% endif %}" data-slide-index="{{ forloop.counter0 }}">
-              <h1 class="tp-h1">{{ slide.title|default:"Find a Safe, Verified Home" }}</h1>
-              <p class="tp-hero-sub">
-                {{ slide.secondary_text|default:"Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses." }}
-              </p>
-            </div>
-            {% endfor %}
+          {% for slide in showcase_slides %}
+          <div class="tp-hero-text-slide {% if forloop.first %}is-active{% endif %}"
+            data-slide-index="{{ forloop.counter0 }}">
+            <h1 class="tp-h1">{{ slide.title|default:"Find a Safe, Verified Home" }}</h1>
+            <p class="tp-hero-sub">
+              {{ slide.secondary_text|default:"Stop chasing brokers. Stop worrying about scams. Stop wasting time
+              viewing unsuitable houses." }}
+            </p>
+          </div>
+          {% endfor %}
           {% else %}
-            <div class="tp-hero-text-slide is-active" data-slide-index="0">
-              <h1 class="tp-h1">Find a Safe, Verified Home</h1>
-              <p class="tp-hero-sub">
-                Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses.
-              </p>
-            </div>
-            <div class="tp-hero-text-slide" data-slide-index="1">
-              <h1 class="tp-h1">Every Landlord &amp; Property Checked</h1>
-              <p class="tp-hero-sub">
-                Our field team inspects the house, verifies ownership documentation, and confirms occupancy before you commit.
-              </p>
-            </div>
-            <div class="tp-hero-text-slide" data-slide-index="2">
-              <h1 class="tp-h1">Move In With Complete Confidence</h1>
-              <p class="tp-hero-sub">
-                Tell us your budget, preferred location, and move-in date. We handle the search and verification for you.
-              </p>
-            </div>
+          <div class="tp-hero-text-slide is-active" data-slide-index="0">
+            <h1 class="tp-h1">Find a Safe, Verified Home</h1>
+            <p class="tp-hero-sub">
+              Stop chasing brokers. Stop worrying about scams. Stop wasting time viewing unsuitable houses.
+            </p>
+          </div>
+          <div class="tp-hero-text-slide" data-slide-index="1">
+            <h1 class="tp-h1">Every Landlord &amp; Property Checked</h1>
+            <p class="tp-hero-sub">
+              Our field team inspects the house, verifies ownership documentation, and confirms occupancy before you
+              commit.
+            </p>
+          </div>
+          <div class="tp-hero-text-slide" data-slide-index="2">
+            <h1 class="tp-h1">Move In With Complete Confidence</h1>
+            <p class="tp-hero-sub">
+              Tell us your budget, preferred location, and move-in date. We handle the search and verification for you.
+            </p>
+          </div>
           {% endif %}
         </div>
 
@@ -1031,68 +1401,100 @@
     <!-- Right Side: Full-Bleed Image Display Screen (Extreme Right to Midway, Full Height, Faded Into Deep Plum) -->
     <div class="tp-hero-image-stage">
       {% if showcase_slides %}
-        {% for slide in showcase_slides %}
-        <div class="tp-hero-image-slide {% if forloop.first %}is-active{% endif %}" data-slide-index="{{ forloop.counter0 }}">
-          <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'Verified Home' }}">
-        </div>
-        {% endfor %}
+      {% for slide in showcase_slides %}
+      <div class="tp-hero-image-slide {% if forloop.first %}is-active{% endif %}"
+        data-slide-index="{{ forloop.counter0 }}">
+        <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'Verified Home' }}">
+      </div>
+      {% endfor %}
       {% else %}
-        <div class="tp-hero-image-slide is-active" data-slide-index="0">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" alt="Find a Safe, Verified Home">
-        </div>
-        <div class="tp-hero-image-slide" data-slide-index="1">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85" alt="Every Landlord and Property Checked">
-        </div>
-        <div class="tp-hero-image-slide" data-slide-index="2">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85" alt="Move In With Complete Confidence">
-        </div>
+      <div class="tp-hero-image-slide is-active" data-slide-index="0">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+          alt="Find a Safe, Verified Home">
+      </div>
+      <div class="tp-hero-image-slide" data-slide-index="1">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85"
+          alt="Every Landlord and Property Checked">
+      </div>
+      <div class="tp-hero-image-slide" data-slide-index="2">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85"
+          alt="Move In With Complete Confidence">
+      </div>
       {% endif %}
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       2. WHY TRUST PROTOCOL?
+       2. WHY TRUST PROTOCOL? (WITH JOSEPH INTERACTIVE ADVISOR)
        ═══════════════════════════════════════════════════════════════════════ -->
-  <section class="tp-section tp-section-cream">
+  <section class="tp-section tp-section-cream" id="tpJosephSection">
     <div class="tp-container">
       <div class="tp-why-header">
         <h2 class="tp-h2" style="margin-bottom: 0;">We Don't Start With Properties. We Start With You.</h2>
       </div>
 
-      <div class="tp-grid-4">
-        <div class="tp-clean-card">
-          <span class="tp-card-num">01</span>
-          <h3>What you need</h3>
-          <p>Bedroom count, compound security, parking space, and daily living requirements.</p>
+      <div class="tp-joseph-grid">
+        <!-- LEFT COLUMN: Joseph (Speaking for 4 cards, Idle for Conclusion) -->
+        <div class="tp-joseph-stage is-speaking" id="tpJosephStage">
+          <div class="tp-joseph-backdrop" id="tpJosephTiltBox">
+            <div class="tp-joseph-figure" id="tpJosephFigure">
+              <picture>
+                <source srcset="{% static 'images/joseph/joseph_idle.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_idle.png' %}" alt="Joseph — TRUST Protocol Property Advisor"
+                  class="tp-joseph-img is-idle-layer" decoding="async">
+              </picture>
+              <picture>
+                <source srcset="{% static 'images/joseph/joseph_speaking.webp' %}" type="image/webp">
+                <img src="{% static 'images/joseph/joseph_speaking.png' %}" alt="Joseph speaking"
+                  class="tp-joseph-img is-speaking-layer" decoding="async">
+              </picture>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <button type="button" class="tp-btn-spring" onclick="openSmartHomeFinderModal()" style="padding: 0.78rem 1.75rem; font-size: 0.95rem;">
+              Tell Me Now
+            </button>
+          </div>
         </div>
 
-        <div class="tp-clean-card">
-          <span class="tp-card-num">02</span>
-          <h3>Where you want to live</h3>
-          <p>Your preferred neighborhoods, commute routes, schools, hospitals, and workplace hubs.</p>
-        </div>
+        <!-- RIGHT COLUMN: 4 Horizontal White Cards -> Full-Area Conclusion -->
+        <div class="tp-joseph-feed" id="tpJosephFeed">
+          <!-- Stage 1: Horizontal 4 White Cards (01 to 04) -->
+          <div class="tp-joseph-cards-row" id="tpJosephCardsRow">
+            <div class="tp-joseph-hcard" data-joseph-card="0">
+              <span class="tp-joseph-num-pill">01</span>
+              <h3>Tell me what you need</h3>
+              <p>Bedroom count, compound security, parking space, and daily living requirements.</p>
+            </div>
 
-        <div class="tp-clean-card">
-          <span class="tp-card-num">03</span>
-          <h3>What you can afford</h3>
-          <p>Clear monthly rent ranges and transparent terms with zero hidden broker fees.</p>
-        </div>
+            <div class="tp-joseph-hcard" data-joseph-card="1">
+              <span class="tp-joseph-num-pill">02</span>
+              <h3>Where you want to live</h3>
+              <p>Your preferred neighborhoods, commute routes, schools, hospitals, and workplace hubs.</p>
+            </div>
 
-        <div class="tp-clean-card">
-          <span class="tp-card-num">04</span>
-          <h3>What matters to you</h3>
-          <p>Peace of mind, verified landlords, reliable utilities, and accountable tenancy agreements.</p>
-        </div>
-      </div>
+            <div class="tp-joseph-hcard" data-joseph-card="2">
+              <span class="tp-joseph-num-pill">03</span>
+              <h3>What you can afford</h3>
+              <p>Clear monthly rent ranges and transparent terms with zero hidden broker fees.</p>
+            </div>
 
-      <div class="tp-why-banner">
-        <div>
-          <h3>Then we help you find the right property.</h3>
-          <p>Because finding a home should not be a gamble.</p>
+            <div class="tp-joseph-hcard" data-joseph-card="3">
+              <span class="tp-joseph-num-pill">04</span>
+              <h3>What matters to you</h3>
+              <p>Peace of mind, verified landlords, reliable utilities, and accountable tenancy agreements.</p>
+            </div>
+          </div>
+
+          <!-- Stage 2: Full-Area Conclusion Card -->
+          <div class="tp-joseph-conclusion-wrap" id="tpJosephConclusionWrap">
+            <div class="tp-joseph-conclusion-card">
+              <h3><span id="tpJosephConclusionTyped"></span><span class="tp-joseph-type-cursor" id="tpJosephConclusionCursor"></span></h3>
+              <p>Because finding a home should not be a gamble.</p>
+            </div>
+          </div>
         </div>
-        <button type="button" class="tp-btn-spring" onclick="openSmartHomeFinderModal()">
-          Tell Us What You Need
-        </button>
       </div>
     </div>
   </section>
@@ -1126,7 +1528,8 @@
           <div>
             <span class="tp-step-tag">Step 2</span>
             <h3>We Search</h3>
-            <p>Our team searches our network of landlords, agents, developers, and property owners for suitable matches.</p>
+            <p>Our team searches our network of landlords, agents, developers, and property owners for suitable matches.
+            </p>
           </div>
         </div>
 
@@ -1150,7 +1553,8 @@
           <div>
             <span class="tp-step-tag">Step 4</span>
             <h3>You Move In With Confidence</h3>
-            <p>We help facilitate a transparent and documented process so you can focus on settling into your new home.</p>
+            <p>We help facilitate a transparent and documented process so you can focus on settling into your new home.
+            </p>
           </div>
         </div>
       </div>
@@ -1172,10 +1576,12 @@
         <!-- 1. Young Professionals -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-briefcase" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Young Professionals</h3>
+            <h3><i class="fa-solid fa-briefcase" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Young
+              Professionals</h3>
             <p>Starting a new job? We'll help you find a home close to where you work.</p>
           </div>
-          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Young Professional')">
+          <button type="button" class="tp-persona-action"
+            onclick="openSmartHomeFinderWithPersona('Young Professional')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1183,10 +1589,12 @@
         <!-- 2. Newly Employed Graduates -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-user-graduate" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Employed Graduates</h3>
+            <h3><i class="fa-solid fa-user-graduate" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly
+              Employed Graduates</h3>
             <p>First salary. First apartment. Let us help you avoid costly mistakes.</p>
           </div>
-          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Newly Employed Graduate')">
+          <button type="button" class="tp-persona-action"
+            onclick="openSmartHomeFinderWithPersona('Newly Employed Graduate')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1194,10 +1602,12 @@
         <!-- 3. Newly Married Couples -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-heart" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Married Couples</h3>
+            <h3><i class="fa-solid fa-heart" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Newly Married
+              Couples</h3>
             <p>Building a life together starts with finding the right home.</p>
           </div>
-          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Newly Married Couple')">
+          <button type="button" class="tp-persona-action"
+            onclick="openSmartHomeFinderWithPersona('Newly Married Couple')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1205,10 +1615,12 @@
         <!-- 4. Teachers and Lecturers -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-chalkboard-user" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Teachers and Lecturers</h3>
+            <h3><i class="fa-solid fa-chalkboard-user"
+                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Teachers and Lecturers</h3>
             <p>Relocating to a new school or university? We'll help you settle quickly.</p>
           </div>
-          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Teacher / Lecturer')">
+          <button type="button" class="tp-persona-action"
+            onclick="openSmartHomeFinderWithPersona('Teacher / Lecturer')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1216,7 +1628,8 @@
         <!-- 5. Bank Employees -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-building-columns" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Bank Employees</h3>
+            <h3><i class="fa-solid fa-building-columns" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Bank
+              Employees</h3>
             <p>Financial professionals deserve secure and verified housing.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Bank Employee')">
@@ -1227,7 +1640,8 @@
         <!-- 6. NGO Staff -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-earth-africa" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>NGO Staff</h3>
+            <h3><i class="fa-solid fa-earth-africa" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>NGO
+              Staff</h3>
             <p>Moving between projects and assignments? We'll help you find accommodation that fits your needs.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('NGO Staff')">
@@ -1238,7 +1652,8 @@
         <!-- 7. Civil Servants -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-landmark" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Civil Servants</h3>
+            <h3><i class="fa-solid fa-landmark" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Civil
+              Servants</h3>
             <p>New posting? New district? Let us simplify your transition.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Civil Servant')">
@@ -1249,7 +1664,8 @@
         <!-- 8. Medical Workers -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-stethoscope" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Medical Workers</h3>
+            <h3><i class="fa-solid fa-stethoscope" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Medical
+              Workers</h3>
             <p>Focus on serving others while we help you find a suitable home.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Medical Worker')">
@@ -1260,10 +1676,12 @@
         <!-- 9. University Students -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-graduation-cap" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>University Students</h3>
+            <h3><i class="fa-solid fa-graduation-cap"
+                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>University Students</h3>
             <p>Don't get scammed looking for accommodation. Find verified housing options.</p>
           </div>
-          <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('University Student')">
+          <button type="button" class="tp-persona-action"
+            onclick="openSmartHomeFinderWithPersona('University Student')">
             <span>Request Match</span> <span>&rarr;</span>
           </button>
         </div>
@@ -1271,7 +1689,8 @@
         <!-- 10. Diaspora Ugandans -->
         <div class="tp-persona-card">
           <div>
-            <h3><i class="fa-solid fa-plane-arrival" style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Diaspora Ugandans</h3>
+            <h3><i class="fa-solid fa-plane-arrival"
+                style="color: var(--tp-spring); margin-right: 0.45rem;"></i>Diaspora Ugandans</h3>
             <p>Returning home, renting, buying or building? We'll help you navigate the process with confidence.</p>
           </div>
           <button type="button" class="tp-persona-action" onclick="openSmartHomeFinderWithPersona('Diaspora Ugandan')">
@@ -1338,7 +1757,8 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SMART HOME FINDER & TRUST PROTOCOL HOUSE-HUNTING AUTHORIZATION MODAL
      ═══════════════════════════════════════════════════════════════════════════ -->
-<div id="smartHomeFinderModal" class="shf-modal-backdrop" onclick="if(event.target === this) closeSmartHomeFinderModal()">
+<div id="smartHomeFinderModal" class="shf-modal-backdrop"
+  onclick="if(event.target === this) closeSmartHomeFinderModal()">
   <div class="shf-modal-card">
     <!-- Modal Header -->
     <div class="shf-modal-header">
@@ -1371,10 +1791,12 @@
             <label class="shf-label">Budget *</label>
             <div class="shf-grid-2">
               <div>
-                <input type="number" id="shfMinBudget" class="shf-input" min="0" step="10000" placeholder="MIN" required>
+                <input type="number" id="shfMinBudget" class="shf-input" min="0" step="10000" placeholder="MIN"
+                  required>
               </div>
               <div>
-                <input type="number" id="shfMaxBudget" class="shf-input" min="10000" step="10000" placeholder="MAX" required>
+                <input type="number" id="shfMaxBudget" class="shf-input" min="10000" step="10000" placeholder="MAX"
+                  required>
               </div>
             </div>
           </div>
@@ -1418,13 +1840,15 @@
           <!-- 5. When do you need this house -->
           <div class="shf-form-group">
             <label class="shf-label">When do you need this house *</label>
-            <input type="date" id="shfTimePeriod" class="shf-input" required style="cursor: pointer;" onclick="if(this.showPicker) this.showPicker()">
+            <input type="date" id="shfTimePeriod" class="shf-input" required style="cursor: pointer;"
+              onclick="if(this.showPicker) this.showPicker()">
           </div>
 
           <!-- 6. Profession of Tenant (Textarea) -->
           <div class="shf-form-group">
             <label class="shf-label">Profession *</label>
-            <textarea id="shfStep1Profession" class="shf-textarea" rows="2" required>{% if user.is_authenticated and user.profile and user.profile.profession %}{{ user.profile.profession }}{% endif %}</textarea>
+            <textarea id="shfStep1Profession" class="shf-textarea" rows="2"
+              required>{% if user.is_authenticated and user.profile and user.profile.profession %}{{ user.profile.profession }}{% endif %}</textarea>
           </div>
 
           <!-- 7. Notes -->
@@ -1433,7 +1857,9 @@
             <textarea id="shfSpecialRequirements" class="shf-textarea" rows="2" required></textarea>
           </div>
 
-          <div id="shfStep1Error" style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;"></div>
+          <div id="shfStep1Error"
+            style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;">
+          </div>
 
           <button type="submit" id="shfSearchSubmitBtn" class="shf-btn-primary">
             Find Verified Home
@@ -1444,13 +1870,17 @@
       <!-- ─── STEP 2A: MATCHED DATABASE PROPERTIES ─── -->
       <div id="shfStepResults" style="display: none;">
         <div style="background: var(--tp-cream); border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1.15rem;">
-          <div style="font-weight: 800; color: var(--tp-plum); font-size: 0.98rem;">We found verified properties matching your request!</div>
+          <div style="font-weight: 800; color: var(--tp-plum); font-size: 0.98rem;">We found verified properties
+            matching your request!</div>
           <div id="shfMatchedSubtitle" style="font-size: 0.84rem; color: var(--tp-plum-muted); font-weight: 600;"></div>
         </div>
 
-        <div id="shfMatchedList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;"></div>
+        <div id="shfMatchedList"
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+        </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-top: 1px solid var(--tp-cream-warm); padding-top: 1rem;">
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-top: 1px solid var(--tp-cream-warm); padding-top: 1rem;">
           <button type="button" class="shf-btn-secondary" onclick="showShfStep('step1')">
             Edit Search
           </button>
@@ -1464,23 +1894,31 @@
       <div id="shfStepAuthorize" style="display: none; text-align: center; padding: 0.5rem 0;">
         <div style="margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center;">
           {% if site_settings and site_settings.pdf_logo %}
-          <img src="{{ site_settings.pdf_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 76px; width: auto; max-width: 240px; object-fit: contain;">
+          <img src="{{ site_settings.pdf_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
+            style="height: 76px; width: auto; max-width: 240px; object-fit: contain;">
           {% elif site_settings and site_settings.site_logo %}
-          <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
+          <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
+            style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
           {% elif site_settings and site_settings.site_icon %}
-          <img src="{{ site_settings.site_icon.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}" style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
+          <img src="{{ site_settings.site_icon.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}"
+            style="height: 68px; width: auto; max-width: 140px; object-fit: contain;">
           {% endif %}
         </div>
 
-        <h4 style="font-family: var(--tp-font-heading); font-size: 1.35rem; font-weight: 700; color: var(--tp-plum); margin: 0 0 0.65rem 0;">
+        <h4
+          style="font-family: var(--tp-font-heading); font-size: 1.35rem; font-weight: 700; color: var(--tp-plum); margin: 0 0 0.65rem 0;">
           Ohhh, Sorry
         </h4>
 
-        <p style="font-size: 0.96rem; color: var(--tp-plum-muted); line-height: 1.6; max-width: 540px; margin: 0 auto 1.25rem auto;">
-          We currently do not have a property in our database matching your exact request. Would you like to grant authority to <strong>TRUST PROTOCOL</strong> to deploy our field inspection agents to locate and verify a house matching your specifications?
+        <p
+          style="font-size: 0.96rem; color: var(--tp-plum-muted); line-height: 1.6; max-width: 540px; margin: 0 auto 1.25rem auto;">
+          We currently do not have a property in our database matching your exact request. Would you like to grant
+          authority to <strong>TRUST PROTOCOL</strong> to deploy our field inspection agents to locate and verify a
+          house matching your specifications?
         </p>
 
-        <div style="background: var(--tp-cream); border-radius: 14px; padding: 1rem 1.2rem; text-align: left; margin-bottom: 1.35rem; font-size: 0.9rem; color: var(--tp-plum);">
+        <div
+          style="background: var(--tp-cream); border-radius: 14px; padding: 1rem 1.2rem; text-align: left; margin-bottom: 1.35rem; font-size: 0.9rem; color: var(--tp-plum);">
           <div style="font-weight: 800; color: var(--tp-plum); margin-bottom: 0.4rem;">
             Client Search Mandate Summary:
           </div>
@@ -1496,7 +1934,8 @@
           <button type="button" class="shf-btn-secondary" onclick="showShfStep('step1')">
             Modify Request
           </button>
-          <button type="button" class="shf-btn-primary" style="width: auto; padding: 0.85rem 1.75rem;" onclick="grantTrustAuthorization()">
+          <button type="button" class="shf-btn-primary" style="width: auto; padding: 0.85rem 1.75rem;"
+            onclick="grantTrustAuthorization()">
             Proceed
           </button>
         </div>
@@ -1504,8 +1943,10 @@
 
       <!-- ─── STEP 3: PERSONAL INFORMATION & 20% SEARCH FEE PAYMENT ─── -->
       <div id="shfStepPersonal" style="display: none;">
-        <div style="background: var(--tp-cream); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; font-size: 0.88rem; color: var(--tp-plum); font-weight: 600;">
-          Authorization granted. Please complete your personal details below to proceed with the <strong>20% Search Fee</strong>.
+        <div
+          style="background: var(--tp-cream); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; font-size: 0.88rem; color: var(--tp-plum); font-weight: 600;">
+          Authorization granted. Please complete your personal details below to proceed with the <strong>20% Search
+            Fee</strong>.
         </div>
 
         <form id="shfPersonalForm" onsubmit="handlePersonalFormSubmit(event)">
@@ -1547,18 +1988,23 @@
           </div>
 
           <!-- 20% SEARCH FEE SUMMARY BOX -->
-          <div style="background: var(--tp-cream); color: var(--tp-plum); border-radius: 14px; padding: 1.15rem 1.35rem; margin: 1.15rem 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--tp-plum-muted);">
+          <div
+            style="background: var(--tp-cream); color: var(--tp-plum); border-radius: 14px; padding: 1.15rem 1.35rem; margin: 1.15rem 0;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--tp-plum-muted);">
               <span>Your Maximum Budget Range:</span>
               <strong id="shfFeeMaxBudgetDisplay" style="color: var(--tp-plum);">UGX 0</strong>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.55rem; border-top: 1px solid var(--tp-cream-warm); font-size: 1.1rem;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.55rem; border-top: 1px solid var(--tp-cream-warm); font-size: 1.1rem;">
               <span style="color: var(--tp-plum); font-weight: 800;">Search Fee (20% of Maximum Range):</span>
               <strong id="shfFeeAmountDisplay" style="font-size: 1.25rem; color: var(--tp-plum);">UGX 0</strong>
             </div>
           </div>
 
-          <div id="shfStep3Error" style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;"></div>
+          <div id="shfStep3Error"
+            style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem;">
+          </div>
 
           <div style="display: flex; gap: 0.75rem; align-items: center;">
             <button type="button" class="shf-btn-secondary" onclick="showShfStep('authorize')">
@@ -1649,7 +2095,7 @@
         .then(data => {
           allVillages = data.villages || [];
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     loadAllVillages();
@@ -2042,6 +2488,120 @@
           }
         });
     };
+  })();
+
+  /* ─── JOSEPH SEQUENTIAL CARDS -> FULL-AREA CONCLUSION (5s CONTINUOUS LOOP) ─── */
+  (function () {
+    const section = document.getElementById('tpJosephSection');
+    const stage = document.getElementById('tpJosephStage');
+    const cardsRow = document.getElementById('tpJosephCardsRow');
+    const conclusionWrap = document.getElementById('tpJosephConclusionWrap');
+    const conclusionTyped = document.getElementById('tpJosephConclusionTyped');
+    const conclusionCursor = document.getElementById('tpJosephConclusionCursor');
+    const cards = Array.from(document.querySelectorAll('[data-joseph-card]'));
+
+    if (!section || !stage || !cards.length || !cardsRow || !conclusionWrap) return;
+
+    const conclusionPhrase = 'Then I will help you find a Home';
+    let timers = [];
+    let hasStarted = false;
+
+    function clearAllTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function setSpeaking(speaking) {
+      stage.classList.toggle('is-speaking', speaking);
+    }
+
+    function typeConclusion(onDone) {
+      if (!conclusionTyped) {
+        if (onDone) onDone();
+        return;
+      }
+      conclusionTyped.textContent = '';
+      if (conclusionCursor) conclusionCursor.classList.remove('is-done');
+      let i = 0;
+      function nextChar() {
+        if (i < conclusionPhrase.length) {
+          conclusionTyped.textContent += conclusionPhrase.charAt(i);
+          i++;
+          timers.push(setTimeout(nextChar, 55));
+        } else {
+          if (conclusionCursor) conclusionCursor.classList.add('is-done');
+          if (onDone) onDone();
+        }
+      }
+      nextChar();
+    }
+
+    function showConclusion() {
+      // Fade out the 4 cards, switch Joseph cleanly to joseph_idle, and display the full-area conclusion
+      cardsRow.classList.add('is-exiting');
+
+      timers.push(setTimeout(() => {
+        cardsRow.classList.add('is-hidden');
+        setSpeaking(false); // joseph_idle.png for the conclusion
+        if (conclusionTyped) conclusionTyped.textContent = '';
+        if (conclusionCursor) conclusionCursor.classList.remove('is-done');
+        conclusionWrap.classList.add('is-mounted');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            conclusionWrap.classList.add('is-visible');
+          });
+        });
+
+        // Type out "Then I will help you find a Home", then hold for 5 seconds before looping
+        timers.push(setTimeout(() => {
+          typeConclusion(() => {
+            timers.push(setTimeout(() => {
+              conclusionWrap.classList.remove('is-visible');
+              timers.push(setTimeout(() => {
+                runCycle();
+              }, 600));
+            }, 5000));
+          });
+        }, 250));
+      }, 550));
+    }
+
+    function revealCard(idx) {
+      if (idx >= cards.length) {
+        // 3-second reading delay after the 4th card before showing the conclusion
+        timers.push(setTimeout(showConclusion, 3000));
+        return;
+      }
+
+      cards[idx].classList.add('is-visible');
+      timers.push(setTimeout(() => revealCard(idx + 1), 3000));
+    }
+
+    function runCycle() {
+      clearAllTimers();
+      cards.forEach(c => c.classList.remove('is-visible'));
+      conclusionWrap.classList.remove('is-visible', 'is-mounted');
+      cardsRow.classList.remove('is-exiting', 'is-hidden');
+      setSpeaking(true); // joseph_speaking.png steadily throughout all 4 cards (no back-and-forth)
+
+      timers.push(setTimeout(() => revealCard(0), 280));
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !hasStarted) {
+            hasStarted = true;
+            runCycle();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(section);
+    } else {
+      hasStarted = true;
+      runCycle();
+    }
   })();
 </script>
 {% endblock %}
