@@ -109,6 +109,8 @@ urlpatterns = [
     path('admin-dashboard/construction-slider/delete/<int:image_id>/', views.admin_delete_construction_slider, name='admin_delete_construction_slider'),
     path('admin-dashboard/showcase-slider/upload/', views.admin_upload_showcase_slider, name='admin_upload_showcase_slider'),
     path('admin-dashboard/showcase-slider/delete/<int:image_id>/', views.admin_delete_showcase_slider, name='admin_delete_showcase_slider'),
+    path('admin-dashboard/landing-assets/upload/', views.admin_upload_landing_assets, name='admin_upload_landing_assets'),
+    path('admin-dashboard/landing-assets/delete/<str:slot>/', views.admin_delete_landing_asset, name='admin_delete_landing_asset'),
     path('agent/report/', views.agent_report_auth, name='agent_report_auth'),
     path('agent/submit-report/', views.agent_submit_report, name='agent_submit_report'),
     

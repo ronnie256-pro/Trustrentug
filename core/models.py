@@ -693,6 +693,60 @@ class ShowcaseSliderImage(models.Model):
         return f"Hero Slide #{self.id} ({self.title or 'Untitled'})"
 
 
+class LandingPageAsset(models.Model):
+    SLOT_CHOICES = [
+        ('joseph_idle', 'Joseph — Idle Posture (Conclusion)'),
+        ('joseph_speaking', 'Joseph — Speaking Posture (Cards)'),
+        ('how_step_1', 'How It Works — Step 1 (Tell Us What You\'re Looking For)'),
+        ('how_step_2', 'How It Works — Step 2 (We Search)'),
+        ('how_step_3', 'How It Works — Step 3 (We Verify)'),
+        ('how_step_4', 'How It Works — Step 4 (You Move In With Confidence)'),
+        ('diaspora_land', 'Diaspora — 01 Land Location'),
+        ('diaspora_construction', 'Diaspora — 02 Construction'),
+        ('diaspora_renovation', 'Diaspora — 03 House Renovation'),
+    ]
+
+    SLOT_GROUPS = [
+        {
+            'heading': 'Section 2 · Joseph Advisor Showcase',
+            'subtitle': 'Transparent PNG cutouts of Joseph shown beside the 4 tenant cards and conclusion.',
+            'slots': [
+                ('joseph_idle', 'Joseph — Idle Posture', 'Used on the final conclusion card (e.g. joseph 1.png)', True),
+                ('joseph_speaking', 'Joseph — Speaking Posture', 'Used while the 4 white cards appear (e.g. joseph 2.png)', True),
+            ],
+        },
+        {
+            'heading': 'Section 3 · How It Works (4 Steps)',
+            'subtitle': 'Transparent PNG scenes placed in front of the STEP 1–4 headers. Empty transparent margins are trimmed automatically on upload.',
+            'slots': [
+                ('how_step_1', 'Step 1 · Tell Us What You\'re Looking For', 'Joseph taking notes with client (e.g. joseph and friend.png)', True),
+                ('how_step_2', 'Step 2 · We Search', 'Joseph searching the Uganda map (e.g. joseph seraching.png)', True),
+                ('how_step_3', 'Step 3 · We Verify', 'Joseph with checklist at house (e.g. joseph verifing house.png)', True),
+                ('how_step_4', 'Step 4 · You Move In With Confidence', 'Key handover with happy family (e.g. joseph handing over to the friend.png)', True),
+            ],
+        },
+        {
+            'heading': 'Section 5 · Are You in the Diaspora?',
+            'subtitle': 'Widescreen (16:9) scenes displayed on the three Diaspora service cards.',
+            'slots': [
+                ('diaspora_land', '01 · Land Location', 'Joseph inspecting land plot (e.g. locating land.jpeg)', False),
+                ('diaspora_construction', '02 · Construction', 'Joseph supervising construction crew (e.g. construction.jpeg)', False),
+                ('diaspora_renovation', '03 · House Renovation', 'Joseph managing house renovation (e.g. house renovation.jpeg)', False),
+            ],
+        },
+    ]
+
+    slot = models.CharField(max_length=50, choices=SLOT_CHOICES, unique=True)
+    image = models.FileField(upload_to='landing_assets/')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['slot']
+
+    def __str__(self):
+        return f"Landing Asset: {self.get_slot_display()}"
+
+
 class DiasporaClientApplication(models.Model):
     STATUS_CHOICES = [
         ('pending', 'Pending Review'),

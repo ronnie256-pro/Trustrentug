@@ -1561,16 +1561,26 @@
         <div class="tp-joseph-stage is-speaking" id="tpJosephStage">
           <div class="tp-joseph-backdrop" id="tpJosephTiltBox">
             <div class="tp-joseph-figure" id="tpJosephFigure">
+              {% if landing_assets.joseph_idle and landing_assets.joseph_idle.image %}
+              <img src="{{ landing_assets.joseph_idle.image.url }}" alt="Joseph — TRUST Protocol Property Advisor"
+                class="tp-joseph-img is-idle-layer" decoding="async">
+              {% else %}
               <picture>
                 <source srcset="{% static 'images/joseph/joseph_idle.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_idle.png' %}" alt="Joseph — TRUST Protocol Property Advisor"
                   class="tp-joseph-img is-idle-layer" decoding="async">
               </picture>
+              {% endif %}
+              {% if landing_assets.joseph_speaking and landing_assets.joseph_speaking.image %}
+              <img src="{{ landing_assets.joseph_speaking.image.url }}" alt="Joseph speaking"
+                class="tp-joseph-img is-speaking-layer" decoding="async">
+              {% else %}
               <picture>
                 <source srcset="{% static 'images/joseph/joseph_speaking.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_speaking.png' %}" alt="Joseph speaking"
                   class="tp-joseph-img is-speaking-layer" decoding="async">
               </picture>
+              {% endif %}
             </div>
           </div>
 
@@ -1640,9 +1650,14 @@
             <div class="tp-hiw-figure">
               <span class="tp-hiw-step-bg" aria-hidden="true">Step 1</span>
               <picture class="tp-hiw-picture">
+                {% if landing_assets.how_step_1 and landing_assets.how_step_1.image %}
+                <img src="{{ landing_assets.how_step_1.image.url }}"
+                  alt="Step 1: Tell Us What You're Looking For" class="tp-hiw-img" loading="lazy" decoding="async">
+                {% else %}
                 <source srcset="{% static 'images/joseph/joseph_step1_request.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_step1_request.png' %}"
                   alt="Step 1: Tell Us What You're Looking For" class="tp-hiw-img" loading="lazy" decoding="async">
+                {% endif %}
               </picture>
             </div>
           </div>
@@ -1657,9 +1672,14 @@
             <div class="tp-hiw-figure">
               <span class="tp-hiw-step-bg" aria-hidden="true">Step 2</span>
               <picture class="tp-hiw-picture">
+                {% if landing_assets.how_step_2 and landing_assets.how_step_2.image %}
+                <img src="{{ landing_assets.how_step_2.image.url }}" alt="Step 2: We Search"
+                  class="tp-hiw-img" loading="lazy" decoding="async">
+                {% else %}
                 <source srcset="{% static 'images/joseph/joseph_step2_searching.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_step2_searching.png' %}" alt="Step 2: We Search"
                   class="tp-hiw-img" loading="lazy" decoding="async">
+                {% endif %}
               </picture>
             </div>
           </div>
@@ -1673,9 +1693,14 @@
             <div class="tp-hiw-figure">
               <span class="tp-hiw-step-bg" aria-hidden="true">Step 3</span>
               <picture class="tp-hiw-picture">
+                {% if landing_assets.how_step_3 and landing_assets.how_step_3.image %}
+                <img src="{{ landing_assets.how_step_3.image.url }}" alt="Step 3: We Verify"
+                  class="tp-hiw-img" loading="lazy" decoding="async">
+                {% else %}
                 <source srcset="{% static 'images/joseph/joseph_step3_verifying.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_step3_verifying.png' %}" alt="Step 3: We Verify"
                   class="tp-hiw-img" loading="lazy" decoding="async">
+                {% endif %}
               </picture>
             </div>
           </div>
@@ -1689,9 +1714,14 @@
             <div class="tp-hiw-figure">
               <span class="tp-hiw-step-bg" aria-hidden="true">Step 4</span>
               <picture class="tp-hiw-picture">
+                {% if landing_assets.how_step_4 and landing_assets.how_step_4.image %}
+                <img src="{{ landing_assets.how_step_4.image.url }}"
+                  alt="Step 4: You Move In With Confidence" class="tp-hiw-img" loading="lazy" decoding="async">
+                {% else %}
                 <source srcset="{% static 'images/joseph/joseph_step4_handover.webp' %}" type="image/webp">
                 <img src="{% static 'images/joseph/joseph_step4_handover.png' %}"
                   alt="Step 4: You Move In With Confidence" class="tp-hiw-img" loading="lazy" decoding="async">
+                {% endif %}
               </picture>
             </div>
           </div>
@@ -1845,9 +1875,14 @@
         <article class="tp-diaspora-card">
           <div class="tp-diaspora-media">
             <picture>
+              {% if landing_assets.diaspora_land and landing_assets.diaspora_land.image %}
+              <img src="{{ landing_assets.diaspora_land.image.url }}"
+                alt="Land Location — Verified land scouting across Uganda" loading="lazy" decoding="async">
+              {% else %}
               <source srcset="{% static 'images/joseph/diaspora_land_location.webp' %}" type="image/webp">
               <img src="{% static 'images/joseph/diaspora_land_location.jpg' %}"
                 alt="Land Location — Verified land scouting across Uganda" loading="lazy" decoding="async">
+              {% endif %}
             </picture>
           </div>
           <div class="tp-diaspora-body">
@@ -1861,9 +1896,14 @@
         <article class="tp-diaspora-card">
           <div class="tp-diaspora-media">
             <picture>
+              {% if landing_assets.diaspora_construction and landing_assets.diaspora_construction.image %}
+              <img src="{{ landing_assets.diaspora_construction.image.url }}"
+                alt="Construction — Supervised building projects in Uganda" loading="lazy" decoding="async">
+              {% else %}
               <source srcset="{% static 'images/joseph/diaspora_construction.webp' %}" type="image/webp">
               <img src="{% static 'images/joseph/diaspora_construction.jpg' %}"
                 alt="Construction — Supervised building projects in Uganda" loading="lazy" decoding="async">
+              {% endif %}
             </picture>
           </div>
           <div class="tp-diaspora-body">
@@ -1877,9 +1917,14 @@
         <article class="tp-diaspora-card">
           <div class="tp-diaspora-media">
             <picture>
+              {% if landing_assets.diaspora_renovation and landing_assets.diaspora_renovation.image %}
+              <img src="{{ landing_assets.diaspora_renovation.image.url }}"
+                alt="House Renovation — Trusted home upgrades and restoration" loading="lazy" decoding="async">
+              {% else %}
               <source srcset="{% static 'images/joseph/diaspora_house_renovation.webp' %}" type="image/webp">
               <img src="{% static 'images/joseph/diaspora_house_renovation.jpg' %}"
                 alt="House Renovation — Trusted home upgrades and restoration" loading="lazy" decoding="async">
+              {% endif %}
             </picture>
           </div>
           <div class="tp-diaspora-body">

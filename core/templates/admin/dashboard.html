@@ -5719,6 +5719,87 @@ function filterInspectionsTable() {
                 </div>
             </div>
         </div>
+
+        <!-- LANDING PAGE ILLUSTRATIONS & DIASPORA IMAGES MANAGEMENT CARD -->
+        <div class="col-12" style="margin-bottom: 1.5rem;">
+            <div style="background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 1.5rem;">
+                <form action="{% url 'admin_upload_landing_assets' %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.35rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9;">
+                        <div>
+                            <h4 style="margin: 0; font-family: var(--font-heading); color: #2B1129; font-size: 1.12rem; display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+                                <i class="fa-solid fa-images" style="color: #2B1129;"></i> Landing Page Illustrations &amp; Diaspora Images
+                                <span style="background: #FBF5E6; color: #2B1129; border: 1px solid #E5D9C3; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 999px;">
+                                    {{ landing_assets_uploaded_count|default:0 }} / 9 Uploaded
+                                </span>
+                            </h4>
+                            <p style="margin: 0.25rem 0 0 0; color: #64748b; font-size: 0.82rem;">
+                                Upload Joseph's advisor poses, the 4 "How It Works" step visuals, and the 3 Diaspora showcase scenes directly into media storage so they load reliably online. Select one or multiple files and click <strong>Save Uploaded Images</strong>.
+                            </p>
+                        </div>
+                        <button type="submit" style="background: #2B1129; color: #FBF5E6; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Uploaded Images
+                        </button>
+                    </div>
+
+                    {% for group in landing_asset_groups %}
+                    <div style="margin-bottom: 1.6rem;">
+                        <div style="margin-bottom: 0.85rem;">
+                            <div style="font-family: var(--font-heading); font-size: 0.96rem; font-weight: 800; color: #2B1129;">{{ group.heading }}</div>
+                            <div style="font-size: 0.78rem; color: #64748b;">{{ group.subtitle }}</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;">
+                            {% for slot in group.slots %}
+                            <div style="border: 1.5px solid {% if slot.asset %}#d8cdb8{% else %}#e2e8f0{% endif %}; border-radius: 12px; overflow: hidden; background: #fffdf8; display: flex; flex-direction: column;">
+                                <div style="position: relative; height: 155px; background: {% if slot.is_transparent %}#F2E8D5{% else %}#1e0b1d{% endif %}; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: {% if slot.is_transparent %}0.65rem{% else %}0{% endif %};">
+                                    {% if slot.asset and slot.asset.image %}
+                                    <img src="{{ slot.asset.image.url }}" alt="{{ slot.title }}" style="width: 100%; height: 100%; object-fit: {% if slot.is_transparent %}contain{% else %}cover{% endif %}; display: block;">
+                                    <span style="position: absolute; top: 8px; right: 8px; background: #2B1129; color: #FBF5E6; font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 999px;">
+                                        <i class="fa-solid fa-check" style="color: #00D67F; margin-right: 3px;"></i> Uploaded
+                                    </span>
+                                    {% else %}
+                                    <div style="text-align: center; color: {% if slot.is_transparent %}#7c677a{% else %}#cbd5e1{% endif %}; padding: 0.75rem;">
+                                        <i class="fa-regular fa-image" style="font-size: 1.8rem; opacity: 0.55; margin-bottom: 0.35rem; display: block;"></i>
+                                        <span style="font-size: 0.76rem; font-weight: 700;">Not uploaded yet</span>
+                                    </div>
+                                    <span style="position: absolute; top: 8px; right: 8px; background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 999px;">
+                                        Pending
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <div style="padding: 0.9rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;">
+                                    <div>
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: #2B1129; line-height: 1.3;">{{ slot.title }}</div>
+                                        <div style="font-size: 0.73rem; color: #64748b; margin-top: 0.2rem;">{{ slot.hint }}</div>
+                                    </div>
+                                    <div>
+                                        <input type="file" name="asset_{{ slot.key }}" accept="image/*" style="width: 100%; font-size: 0.76rem; padding: 0.35rem; background: white; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                                        <button type="submit" style="background: #2B1129; color: #FBF5E6; border: none; border-radius: 6px; padding: 0.38rem 0.75rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+                                            <i class="fa-solid fa-upload" style="margin-right: 3px;"></i> {% if slot.asset %}Replace{% else %}Upload{% endif %}
+                                        </button>
+                                        {% if slot.asset %}
+                                        <button type="submit" formaction="{% url 'admin_delete_landing_asset' slot.key %}" formnovalidate onclick="return confirm('Remove uploaded image for {{ slot.title|escapejs }}?');" style="background: #fee2e2; color: #dc2626; border: none; border-radius: 6px; padding: 0.38rem 0.65rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+                                            <i class="fa-solid fa-trash-can"></i> Remove
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div style="display: flex; justify-content: flex-end; padding-top: 0.75rem; border-top: 1px solid #f1f5f9;">
+                        <button type="submit" style="background: #2B1129; color: #FBF5E6; border: none; border-radius: 8px; padding: 0.7rem 1.6rem; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Save All Selected Images
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 

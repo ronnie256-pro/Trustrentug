@@ -17,7 +17,7 @@ from core.models import (
     ServiceDistrict, ServiceDivision, ServiceVillage, PopupLogic,
     SiteSetting, HeroVideo, PropertyPanorama,
     DiasporaClientApplication, ConstructionProject, ConstructionSliderImage,
-    OfficeApplication, ShowcaseSliderImage, HouseLocateRequest
+    OfficeApplication, ShowcaseSliderImage, LandingPageAsset, HouseLocateRequest
 )
 from core.emails import (
     send_tenant_welcome_email,
@@ -1950,6 +1950,27 @@ def admin_dashboard(request):
     construction_projects = ConstructionProject.objects.all().order_by('-created_at')
     slider_images = ConstructionSliderImage.objects.all().order_by('-created_at')
     showcase_slider_images = ShowcaseSliderImage.objects.all().order_by('order', 'created_at')
+    try:
+        landing_assets_map = {a.slot: a for a in LandingPageAsset.objects.all()}
+    except Exception:
+        landing_assets_map = {}
+    landing_asset_groups = []
+    for grp in LandingPageAsset.SLOT_GROUPS:
+        grp_slots = []
+        for slot_key, slot_title, slot_hint, is_transparent in grp['slots']:
+            grp_slots.append({
+                'key': slot_key,
+                'title': slot_title,
+                'hint': slot_hint,
+                'is_transparent': is_transparent,
+                'asset': landing_assets_map.get(slot_key),
+            })
+        landing_asset_groups.append({
+            'heading': grp['heading'],
+            'subtitle': grp['subtitle'],
+            'slots': grp_slots,
+        })
+    landing_assets_uploaded_count = len(landing_assets_map)
     office_applications = OfficeApplication.objects.all().select_related('property', 'user').order_by('-created_at')
 
     # Tenant Custom Property Locate Requests (HouseLocateRequest)
@@ -2001,6 +2022,8 @@ def admin_dashboard(request):
         'construction_projects': construction_projects,
         'slider_images': slider_images,
         'showcase_slider_images': showcase_slider_images,
+        'landing_asset_groups': landing_asset_groups,
+        'landing_assets_uploaded_count': landing_assets_uploaded_count,
         'office_applications': office_applications,
         'office_amenities': office_amenities,
         'property_categories': PropertyCategory.objects.all().order_by('group', 'name'),
@@ -2527,12 +2550,18 @@ def home_view(request):
     except Exception:
         showcase_slides = []
 
+    try:
+        landing_assets = {a.slot: a for a in LandingPageAsset.objects.all()}
+    except Exception:
+        landing_assets = {}
+
     return render(request, 'index.html', {
         'properties': properties,
         'hero_videos': hero_videos,
         'property_categories': property_categories,
         'house_type_options': house_type_options,
         'showcase_slides': showcase_slides,
+        'landing_assets': landing_assets,
     })
 
 def about_us_view(request):
@@ -4833,6 +4862,86 @@ def admin_delete_showcase_slider(request, image_id):
     slide_obj = get_object_or_404(ShowcaseSliderImage, id=image_id)
     slide_obj.delete()
     messages.success(request, "Hero Story slide deleted successfully.")
+    return redirect('/admin-dashboard/?tab=settings&section=branding')
+
+
+def admin_upload_landing_assets(request):
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        messages.error(request, 'Access denied.')
+        return redirect('login')
+
+    if request.method == 'POST':
+        from io import BytesIO
+        from django.core.files.base import ContentFile
+
+        valid_slots = [choice[0] for choice in LandingPageAsset.SLOT_CHOICES]
+        trim_slots = {'how_step_1', 'how_step_2', 'how_step_3', 'how_step_4'}
+        saved_count = 0
+
+        for slot_key in valid_slots:
+            uploaded = request.FILES.get(f'asset_{slot_key}')
+            if not uploaded:
+                continue
+
+            file_to_save = uploaded
+            if slot_key in trim_slots:
+                try:
+                    from PIL import Image
+                    im = Image.open(uploaded)
+                    if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
+                        rgba = im.convert('RGBA')
+                        alpha = rgba.split()[3].point(lambda v: 255 if v > 8 else 0)
+                        bbox = alpha.getbbox()
+                        if bbox:
+                            rgba = rgba.crop(bbox)
+                        buf = BytesIO()
+                        rgba.save(buf, format='PNG', optimize=True, compress_level=6)
+                        buf.seek(0)
+                        file_to_save = ContentFile(buf.read(), name=f'{slot_key}.png')
+                    else:
+                        uploaded.seek(0)
+                except Exception:
+                    try:
+                        uploaded.seek(0)
+                    except Exception:
+                        pass
+
+            existing = LandingPageAsset.objects.filter(slot=slot_key).first()
+            if existing:
+                old_name = existing.image.name if existing.image else None
+                existing.image = file_to_save
+                existing.save()
+                if old_name and old_name != existing.image.name:
+                    try:
+                        existing.image.storage.delete(old_name)
+                    except Exception:
+                        pass
+            else:
+                LandingPageAsset.objects.create(slot=slot_key, image=file_to_save)
+            saved_count += 1
+
+        if saved_count > 0:
+            messages.success(request, f"Successfully saved {saved_count} landing page image(s)!")
+        else:
+            messages.info(request, "No new landing page image files were selected.")
+
+    return redirect('/admin-dashboard/?tab=settings&section=branding')
+
+
+def admin_delete_landing_asset(request, slot):
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        messages.error(request, 'Access denied.')
+        return redirect('login')
+
+    if request.method == 'POST':
+        asset_obj = get_object_or_404(LandingPageAsset, slot=slot)
+        if asset_obj.image:
+            try:
+                asset_obj.image.delete(save=False)
+            except Exception:
+                pass
+        asset_obj.delete()
+        messages.success(request, f"Removed uploaded image for '{asset_obj.get_slot_display()}'.")
     return redirect('/admin-dashboard/?tab=settings&section=branding')
 
 
