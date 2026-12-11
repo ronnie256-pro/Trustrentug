@@ -60,6 +60,7 @@ urlpatterns = [
     path('api/location-cascade/', views.api_location_cascade, name='api_location_cascade'),
     path('api/smart-home-search/', views.api_smart_home_search, name='api_smart_home_search'),
     path('api/house-locate/submit/', views.submit_house_locate_request, name='submit_house_locate_request'),
+    path('api/property/<int:property_id>/reaction/', views.api_property_reaction, name='api_property_reaction'),
     path('payments/pesapal/locate/<int:req_id>/', views.pesapal_initiate_locate_payment, name='pesapal_initiate_locate_payment'),
     path('property/<int:property_id>/', views.property_detail_view, name='property_detail'),
     path('property/<slug:slug>/', views.property_detail_view, name='property_detail_slug'),

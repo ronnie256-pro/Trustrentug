@@ -17,7 +17,7 @@ from core.models import (
     ServiceDistrict, ServiceDivision, ServiceVillage, PopupLogic,
     SiteSetting, HeroVideo, PropertyPanorama,
     DiasporaClientApplication, ConstructionProject, ConstructionSliderImage,
-    OfficeApplication, ShowcaseSliderImage, LandingPageAsset, HouseLocateRequest
+    OfficeApplication, ShowcaseSliderImage, LandingPageAsset, HouseLocateRequest, PropertyReaction
 )
 from core.emails import (
     send_tenant_welcome_email,
@@ -2866,6 +2866,21 @@ def property_detail_view(request, property_id=None, slug=None):
     except Exception:
         joseph_leaning_asset = None
 
+    try:
+        likes_count = PropertyReaction.objects.filter(property=property_obj, reaction='like').count()
+        dislikes_count = PropertyReaction.objects.filter(property=property_obj, reaction='dislike').count()
+        user_reaction = None
+        if request.user.is_authenticated:
+            existing_rx = PropertyReaction.objects.filter(property=property_obj, user=request.user).first()
+            user_reaction = existing_rx.reaction if existing_rx else None
+        elif request.session.session_key:
+            existing_rx = PropertyReaction.objects.filter(property=property_obj, user__isnull=True, session_key=request.session.session_key).first()
+            user_reaction = existing_rx.reaction if existing_rx else None
+    except Exception:
+        likes_count = 0
+        dislikes_count = 0
+        user_reaction = None
+
     return render(request, 'tenant/property_detail.html', {
         'property': property_obj,
         'property_amenities': property_amenities,
@@ -2877,8 +2892,66 @@ def property_detail_view(request, property_id=None, slug=None):
         'is_office': is_office,
         'similar_properties': similar_properties,
         'joseph_leaning_asset': joseph_leaning_asset,
+        'likes_count': likes_count,
+        'dislikes_count': dislikes_count,
+        'user_reaction': user_reaction,
         'meta_title': meta_title,
         'meta_description': meta_description,
+    })
+
+
+def api_property_reaction(request, property_id):
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'POST required'}, status=405)
+
+    prop = get_object_or_404(Property, id=property_id)
+    try:
+        payload = json.loads(request.body.decode('utf-8') or '{}')
+    except Exception:
+        payload = request.POST
+
+    reaction = (payload.get('reaction') or '').strip().lower()
+    if reaction not in ('like', 'dislike'):
+        return JsonResponse({'status': 'error', 'message': 'Invalid reaction'}, status=400)
+
+    if request.user.is_authenticated:
+        existing = PropertyReaction.objects.filter(property=prop, user=request.user).first()
+        if existing:
+            if existing.reaction == reaction:
+                existing.delete()
+                active_reaction = None
+            else:
+                existing.reaction = reaction
+                existing.save(update_fields=['reaction', 'updated_at'])
+                active_reaction = reaction
+        else:
+            PropertyReaction.objects.create(property=prop, user=request.user, reaction=reaction)
+            active_reaction = reaction
+    else:
+        if not request.session.session_key:
+            request.session.create()
+        skey = request.session.session_key
+        existing = PropertyReaction.objects.filter(property=prop, user__isnull=True, session_key=skey).first()
+        if existing:
+            if existing.reaction == reaction:
+                existing.delete()
+                active_reaction = None
+            else:
+                existing.reaction = reaction
+                existing.save(update_fields=['reaction', 'updated_at'])
+                active_reaction = reaction
+        else:
+            PropertyReaction.objects.create(property=prop, session_key=skey, reaction=reaction)
+            active_reaction = reaction
+
+    likes_count = PropertyReaction.objects.filter(property=prop, reaction='like').count()
+    dislikes_count = PropertyReaction.objects.filter(property=prop, reaction='dislike').count()
+
+    return JsonResponse({
+        'status': 'ok',
+        'user_reaction': active_reaction,
+        'likes_count': likes_count,
+        'dislikes_count': dislikes_count,
     })
 
 

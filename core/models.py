@@ -990,5 +990,26 @@ class HouseLocateRequest(models.Model):
         return f"Locate Request #{self.id} - {self.full_name} ({self.house_type}, Max UGX {self.max_budget:,.0f})"
 
 
+class PropertyReaction(models.Model):
+    REACTION_CHOICES = [
+        ('like', 'Like'),
+        ('dislike', 'Dislike'),
+    ]
+
+    property = models.ForeignKey('Property', on_delete=models.CASCADE, related_name='reactions')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name='property_reactions')
+    session_key = models.CharField(max_length=64, blank=True, db_index=True)
+    reaction = models.CharField(max_length=10, choices=REACTION_CHOICES)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        actor = self.user.username if self.user else (self.session_key[:8] or 'guest')
+        return f"{actor} {self.reaction}d {self.property.title}"
+
+
 
 

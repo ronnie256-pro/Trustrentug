@@ -1,737 +1,1212 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Frequently Asked Questions | Rental Escrow & Property Help | TRUST{% endblock %}
-{% block meta_description %}Get answers to questions about booking rental properties, escrow security, landlord registration, viewing requests, and move-in guarantees.{% endblock %}
+{% block title %}Frequently Asked Questions (FAQs) | TRUST Protocol{% endblock %}
+{% block meta_description %}Answers to frequently asked questions about TRUST Protocol — tenant-first property verification, landlord partnerships, secure escrow payment protection, diaspora construction monitoring, fees, and getting started.{% endblock %}
 
 {% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
-    /* FAQ Page Specific Styles */
-    .faq-layout {
-        display: grid;
-        grid-template-columns: 280px 1fr;
-        gap: 4rem;
-        margin: 6rem auto;
-    }
-    
-    /* Category Sidebar Navigation */
-    .faq-sidebar {
-        position: sticky;
-        top: 100px;
-        align-self: start;
-    }
-    .faq-nav {
-        list-style: none;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-    .faq-nav-link {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.9rem 1.25rem;
-        color: var(--color-text-dark);
-        font-weight: 500;
-        font-size: 0.95rem;
-        border-radius: var(--radius-sm);
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        border: 1px solid transparent;
-        background: transparent;
-        cursor: pointer;
-        width: 100%;
-        text-align: left;
-    }
-    .faq-nav-link:hover {
-        background: rgba(10, 61, 40, 0.04);
-        color: var(--color-emerald-darkest);
-    }
-    .faq-nav-link.active {
-        background: rgba(203, 163, 88, 0.1);
-        border-color: var(--color-gold-hover);
-        color: var(--color-gold-hover);
-        font-weight: 600;
-    }
-    .faq-nav-link i {
-        font-size: 1rem;
-        width: 20px;
-        text-align: center;
+  :root {
+    --tp-cream: #FBF5E6;
+    --tp-cream-light: #FFFDF8;
+    --tp-cream-warm: #F2E8D5;
+    --tp-plum: #2B1129;
+    --tp-plum-deep: #1E0B1D;
+    --tp-plum-mid: #3D1A3A;
+    --tp-plum-muted: #5A4257;
+    --tp-spring: #00D67F;
+    --tp-spring-hover: #00B86B;
+    --tp-border: #E5D9C3;
+    --tp-font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --tp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--tp-cream) !important;
+    color: var(--tp-plum) !important;
+    font-family: var(--tp-font-body) !important;
+  }
+
+  .tp-faq-page {
+    background-color: var(--tp-cream);
+    color: var(--tp-plum);
+    min-height: 85vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO HEADER ─── */
+  .tp-faq-hero {
+    background: linear-gradient(135deg, var(--tp-plum-deep) 0%, var(--tp-plum) 58%, var(--tp-plum-mid) 100%);
+    color: var(--tp-cream-light);
+    padding: 3.1rem 1.5rem 2.9rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tp-faq-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 15%, rgba(0, 214, 127, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 18% 85%, rgba(251, 245, 230, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .tp-faq-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .tp-faq-hero h1 {
+    font-family: var(--tp-font-heading);
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--tp-cream-light) !important;
+    margin: 0;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .tp-faq-container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 4.5rem;
+    box-sizing: border-box;
+  }
+
+  .tp-faq-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: start;
+    width: 100%;
+  }
+
+  .tp-faq-layout > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Sidebar Category Nav */
+  .tp-faq-sidebar {
+    position: sticky;
+    top: 96px;
+    background: #ffffff;
+    border: 1.5px solid var(--tp-border);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(43, 17, 41, 0.04);
+  }
+
+  .tp-faq-sidebar-title {
+    font-family: var(--tp-font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--tp-plum-muted);
+    padding: 0.3rem 0.7rem 0.6rem;
+  }
+
+  .tp-faq-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tp-faq-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.68rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--tp-plum);
+    font-family: var(--tp-font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tp-faq-nav-btn-left {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .tp-faq-nav-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  .tp-faq-nav-btn:hover {
+    background: var(--tp-cream);
+  }
+
+  .tp-faq-nav-btn.is-active {
+    background: var(--tp-plum);
+    color: var(--tp-cream-light);
+    font-weight: 700;
+  }
+
+  .tp-faq-nav-btn.is-active .tp-faq-nav-count {
+    color: var(--tp-spring);
+    opacity: 1;
+  }
+
+  /* Content Toolbar */
+  .tp-faq-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tp-faq-status {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+  }
+
+  /* Category Sections */
+  .tp-faq-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .tp-faq-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .tp-faq-group.is-hidden {
+    display: none;
+  }
+
+  .tp-faq-group-heading {
+    display: flex;
+    align-items: center;
+    margin: 0 0 1.05rem 0;
+    padding-bottom: 0.65rem;
+    border-bottom: 1.5px solid var(--tp-border);
+    font-family: var(--tp-font-heading);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    letter-spacing: -0.015em;
+  }
+
+  /* Accordion Items */
+  .tp-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .tp-faq-item {
+    background: #ffffff;
+    border: 1.5px solid var(--tp-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(43, 17, 41, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tp-faq-item.is-hidden {
+    display: none;
+  }
+
+  .tp-faq-item:hover {
+    border-color: rgba(43, 17, 41, 0.32);
+  }
+
+  .tp-faq-item.is-open {
+    border-color: var(--tp-plum);
+    box-shadow: 0 12px 28px rgba(43, 17, 41, 0.08);
+  }
+
+  .tp-faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--tp-font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    line-height: 1.38;
+  }
+
+  .tp-faq-q-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .tp-faq-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 0.4rem;
+    border-radius: 4px;
+    background: var(--tp-cream);
+    border: 1px solid var(--tp-border);
+    font-family: var(--tp-font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tp-faq-item.is-open .tp-faq-num {
+    background: var(--tp-plum);
+    border-color: var(--tp-plum);
+    color: var(--tp-cream-light);
+  }
+
+  .tp-faq-chevron {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    color: var(--tp-plum-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  }
+
+  .tp-faq-item.is-open .tp-faq-chevron {
+    transform: rotate(180deg);
+    color: var(--tp-plum);
+  }
+
+  .tp-faq-answer-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tp-faq-item.is-open .tp-faq-answer-wrap {
+    grid-template-rows: 1fr;
+  }
+
+  .tp-faq-answer-inner {
+    overflow: hidden;
+  }
+
+  .tp-faq-answer {
+    padding: 0 1.35rem 1.35rem 4.05rem;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--tp-plum-muted);
+    font-weight: 500;
+  }
+
+  .tp-faq-answer p {
+    margin: 0 0 0.85rem 0;
+  }
+
+  .tp-faq-answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tp-faq-answer strong {
+    color: var(--tp-plum);
+    font-weight: 700;
+  }
+
+  .tp-faq-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0.65rem 0 0.95rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tp-faq-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--tp-plum);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .tp-faq-checklist li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--tp-spring-hover);
+    margin-top: 0.52rem;
+    flex-shrink: 0;
+  }
+
+  .tp-faq-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0.55rem 0 0.95rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .tp-faq-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--tp-plum);
+    font-weight: 500;
+  }
+
+  .tp-faq-bullets li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tp-plum);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .tp-faq-callout {
+    background: var(--tp-cream);
+    border: 1px solid var(--tp-border);
+    border-radius: 12px;
+    padding: 0.95rem 1.15rem;
+    margin-top: 0.95rem;
+    color: var(--tp-plum);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 960px) {
+    .tp-faq-container {
+      padding: 1.75rem 1rem 3.25rem;
     }
 
-    /* Search Bar */
-    .faq-search-container {
-        margin-bottom: 3.5rem;
-        position: relative;
-    }
-    .faq-search-input {
-        width: 100%;
-        padding: 1.2rem 1.5rem 1.2rem 3.5rem;
-        font-size: 1.05rem;
-        border-radius: 12px;
-        border: 1px solid var(--color-border);
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: var(--shadow-sm);
-        transition: all 0.3s ease;
-    }
-    .faq-search-input:focus {
-        outline: none;
-        border-color: var(--color-gold);
-        box-shadow: 0 10px 25px rgba(203, 163, 88, 0.12);
-        background: white;
-    }
-    .faq-search-icon {
-        position: absolute;
-        left: 1.5rem;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--color-gold);
-        font-size: 1.25rem;
-        pointer-events: none;
+    .tp-faq-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.35rem;
     }
 
-    /* Accordions */
-    .faq-category-section {
-        margin-bottom: 5rem;
-        scroll-margin-top: 120px; /* Offset for sticky nav */
-    }
-    .faq-category-title {
-        font-size: 1.85rem;
-        color: var(--color-emerald-darkest);
-        margin-bottom: 2rem;
-        border-bottom: 1px solid var(--color-border);
-        padding-bottom: 0.75rem;
-        font-family: var(--font-heading);
-    }
-    .faq-accordion {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-    .faq-item {
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        border-radius: 12px;
-        overflow: hidden;
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .faq-item:hover {
-        border-color: var(--color-gold-hover);
-        box-shadow: var(--shadow-sm);
-    }
-    .faq-item.active {
-        border-color: var(--color-gold);
-        box-shadow: 0 8px 24px rgba(10, 61, 40, 0.04);
-    }
-    .faq-header {
-        padding: 1.5rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        cursor: pointer;
-        user-select: none;
-        background: transparent;
-        border: none;
-        width: 100%;
-        text-align: left;
-    }
-    .faq-question {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: var(--color-emerald-darkest);
-        margin: 0;
-        padding-right: 1.5rem;
-        line-height: 1.4;
-    }
-    .faq-toggle-icon {
-        font-size: 1rem;
-        color: var(--color-gold);
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        flex-shrink: 0;
-    }
-    .faq-item.active .faq-toggle-icon {
-        transform: rotate(180deg);
-    }
-    
-    .faq-body {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .faq-content {
-        padding: 0 2rem 1.75rem 2rem;
-        font-size: 0.95rem;
-        line-height: 1.7;
-        color: var(--color-text-muted);
+    .tp-faq-sidebar {
+      position: static;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 0.55rem;
+      border-radius: 8px;
+      overflow: hidden;
     }
 
-    /* Quick action cards inside sidebar */
-    .faq-support-card {
-        background: linear-gradient(135deg, var(--color-emerald-darkest) 0%, var(--color-emerald) 100%);
-        border: 1px solid var(--color-emerald-light);
-        border-radius: 12px;
-        padding: 2rem 1.5rem;
-        color: white;
-        margin-top: 3rem;
-        text-align: center;
-    }
-    .faq-support-card h4 {
-        color: white;
-        font-size: 1.15rem;
-        margin-bottom: 0.75rem;
-        font-family: var(--font-body);
-    }
-    .faq-support-card p {
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.75);
-        margin-bottom: 1.5rem;
-        line-height: 1.5;
+    .tp-faq-sidebar-title {
+      display: none;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 992px) {
-        .faq-layout {
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin: 3rem auto;
-        }
-        .faq-sidebar {
-            position: relative;
-            top: 0;
-            z-index: 10;
-            background: transparent;
-            padding: 0;
-            margin: 0;
-            border-bottom: none;
-        }
-        .faq-nav {
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            padding-bottom: 0;
-        }
-        .faq-nav-link {
-            white-space: nowrap;
-            width: auto;
-            padding: 0.5rem 1rem;
-            font-size: 0.85rem;
-            background: rgba(10, 61, 40, 0.04);
-            border-radius: 30px;
-            border: 1px solid var(--color-border);
-        }
-        .faq-nav-link:hover {
-            background: rgba(10, 61, 40, 0.08);
-        }
-        .faq-nav-link.active {
-            background: var(--color-emerald-darkest);
-            border-color: var(--color-emerald-darkest);
-            color: white;
-        }
-        .faq-support-card {
-            display: none;
-        }
+    .tp-faq-nav {
+      flex-direction: row;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0.1rem;
+      gap: 0.45rem;
     }
 
-    @media (max-width: 600px) {
-        .faq-layout {
-            margin: 2rem auto;
-        }
-        .faq-header {
-            padding: 1.25rem 1.25rem;
-        }
-        .faq-content {
-            padding: 0 1.25rem 1.5rem 1.25rem;
-            font-size: 0.9rem;
-        }
-        .faq-question {
-            font-size: 0.98rem;
-        }
-        .faq-category-title {
-            font-size: 1.45rem;
-            margin-bottom: 1.5rem;
-        }
-        .faq-search-container {
-            margin-bottom: 2rem;
-        }
-        .faq-category-section {
-            margin-bottom: 3.5rem;
-        }
-        .faq-search-input {
-            padding: 1rem 1.25rem 1rem 3rem;
-            font-size: 0.95rem;
-        }
-        .faq-search-icon {
-            left: 1.25rem;
-            font-size: 1.1rem;
-        }
+    .tp-faq-nav::-webkit-scrollbar {
+      display: none;
     }
+
+    .tp-faq-nav li {
+      flex-shrink: 0;
+    }
+
+    .tp-faq-nav-btn {
+      width: auto;
+      white-space: nowrap;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      border-color: var(--tp-border);
+      background: var(--tp-cream-light);
+    }
+
+    .tp-faq-nav-btn.is-active {
+      border-color: var(--tp-plum);
+    }
+
+    .tp-faq-toolbar {
+      margin-bottom: 1.1rem;
+    }
+
+    .tp-faq-status {
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tp-faq-hero {
+      padding: 2rem 1rem 1.85rem;
+    }
+
+    .tp-faq-hero h1 {
+      font-size: clamp(1.6rem, 6.8vw, 2.1rem);
+    }
+
+    .tp-faq-container {
+      padding: 1.35rem 0.9rem 3rem;
+    }
+
+    .tp-faq-group {
+      margin-bottom: 1.85rem;
+    }
+
+    .tp-faq-group-heading {
+      font-size: 1.12rem;
+      gap: 0.55rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tp-faq-list {
+      gap: 0.65rem;
+    }
+
+    .tp-faq-item {
+      border-radius: 8px;
+    }
+
+    .tp-faq-question {
+      align-items: flex-start;
+      padding: 0.92rem 0.9rem;
+      font-size: 0.93rem;
+      gap: 0.65rem;
+      line-height: 1.38;
+    }
+
+    .tp-faq-q-left {
+      align-items: flex-start;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .tp-faq-num {
+      min-width: 26px;
+      height: 23px;
+      padding: 0 0.35rem;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      margin-top: 1px;
+    }
+
+    .tp-faq-chevron {
+      width: 20px;
+      height: 20px;
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+
+    .tp-faq-answer {
+      padding: 0 0.95rem 1rem 0.95rem;
+      font-size: 0.88rem;
+      line-height: 1.66;
+      overflow-wrap: break-word;
+    }
+
+    .tp-faq-callout {
+      padding: 0.8rem 0.95rem;
+      font-size: 0.86rem;
+    }
+  }
 </style>
 {% endblock %}
 
 {% block content %}
-
-<!-- 1. Premium Hero -->
-<section class="premium-hero">
-    <div class="container">
-        <div class="hero-grid">
-            <div class="hero-text reveal">
-                <span class="premium-kicker">Knowledge Base</span>
-                <h1 class="hero-title">Frequently Asked <span>Questions</span></h1>
-                <p class="hero-subtitle">
-                    Find immediate answers regarding identity checks, physical property vetting, secure escrow pipelines, and digital agreements.
-                </p>
-            </div>
-            <div></div>
-        </div>
+<div class="tp-faq-page">
+  <!-- Hero Banner -->
+  <section class="tp-faq-hero">
+    <div class="tp-faq-hero-inner">
+      <h1>Frequently Asked Questions</h1>
     </div>
-</section>
+  </section>
 
-<!-- 2. FAQ Layout -->
-<section style="padding: 6rem 0; background-color: var(--color-bg-base);">
-    <div class="container">
-        <div class="faq-layout">
-            <!-- Sidebar -->
-            <div class="faq-sidebar reveal">
-                <ul class="faq-nav">
-                    <li><button onclick="scrollToCategory('general')" class="faq-nav-link active" data-target="general"><i class="fa-solid fa-circle-info"></i> General</button></li>
-                    <li><button onclick="scrollToCategory('verification')" class="faq-nav-link" data-target="verification"><i class="fa-solid fa-id-card"></i> Verification</button></li>
-                    <li><button onclick="scrollToCategory('vetting')" class="faq-nav-link" data-target="vetting"><i class="fa-solid fa-house-circle-check"></i> Property Vetting</button></li>
-                    <li><button onclick="scrollToCategory('escrow')" class="faq-nav-link" data-target="escrow"><i class="fa-solid fa-vault"></i> Escrow & Payments</button></li>
-                    <li><button onclick="scrollToCategory('tenants')" class="faq-nav-link" data-target="tenants"><i class="fa-solid fa-user-tag"></i> For Tenants</button></li>
-                    <li><button onclick="scrollToCategory('landlords')" class="faq-nav-link" data-target="landlords"><i class="fa-solid fa-user-tie"></i> For Landlords</button></li>
-                    <li><button onclick="scrollToCategory('legal')" class="faq-nav-link" data-target="legal"><i class="fa-solid fa-file-contract"></i> Contracts & Legal</button></li>
-                    <li><button onclick="scrollToCategory('support')" class="faq-nav-link" data-target="support"><i class="fa-solid fa-headset"></i> Support</button></li>
+  <!-- Main Content -->
+  <div class="tp-faq-container">
+    <div class="tp-faq-layout">
+      <!-- Left Category Sidebar -->
+      <aside class="tp-faq-sidebar" aria-label="FAQ Categories">
+        <div class="tp-faq-sidebar-title">Categories</div>
+        <ul class="tp-faq-nav" id="tpFaqCategoryNav">
+          <li>
+            <button type="button" class="tp-faq-nav-btn is-active" data-faq-cat="all">
+              <span class="tp-faq-nav-btn-left">All Questions</span>
+              <span class="tp-faq-nav-count">26</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="general">
+              <span class="tp-faq-nav-btn-left">General Questions</span>
+              <span class="tp-faq-nav-count">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="tenants">
+              <span class="tp-faq-nav-btn-left">For Tenants</span>
+              <span class="tp-faq-nav-count">5</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="landlords">
+              <span class="tp-faq-nav-btn-left">For Landlords</span>
+              <span class="tp-faq-nav-count">4</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="verification">
+              <span class="tp-faq-nav-btn-left">Property Verification</span>
+              <span class="tp-faq-nav-count">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="payments">
+              <span class="tp-faq-nav-btn-left">Secure Payment Protection</span>
+              <span class="tp-faq-nav-count">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="diaspora">
+              <span class="tp-faq-nav-btn-left">Diaspora Services</span>
+              <span class="tp-faq-nav-count">2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="fees">
+              <span class="tp-faq-nav-btn-left">Fees and Pricing</span>
+              <span class="tp-faq-nav-count">2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tp-faq-nav-btn" data-faq-cat="started">
+              <span class="tp-faq-nav-btn-left">Getting Started</span>
+              <span class="tp-faq-nav-count">4</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Right FAQ Accordions -->
+      <div>
+        <div class="tp-faq-toolbar">
+          <div class="tp-faq-status" id="tpFaqStatus">Showing all 26 questions</div>
+        </div>
+
+        <!-- ═══ 1. GENERAL QUESTIONS ═══ -->
+        <section class="tp-faq-group" data-group="general">
+          <h2 class="tp-faq-group-heading">General Questions</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item is-open" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="true">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">01</span> What is TRUST Protocol?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>TRUST Protocol is a tenant-first property verification and protection platform that helps people find safe, verified properties while protecting them from fraud, misrepresentation, and risky transactions. We also support landlords, buyers, sellers, and diaspora property owners through verification, inspections, transparent contracts, and property management services.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">02</span> What makes TRUST Protocol different from other property websites?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p><strong>Other property websites start with houses. We start with you.</strong></p>
+                <p>Before showing you a property, we first understand:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>What you need</span></li>
+                  <li><span>Where you want to live</span></li>
+                  <li><span>What you can afford</span></li>
+                  <li><span>What matters most to you</span></li>
                 </ul>
-
-                <div class="faq-support-card">
-                    <h4>Need Personal Help?</h4>
-                    <p>Our verification board and support counselors are available 24/7 to assist you.</p>
-                    <a href="/contact/" class="btn btn-gold btn-sm" style="display:block; font-size:0.85rem; padding:0.6rem;">Contact Support</a>
+                <p>Tell us your budget, preferred location, and housing requirements, and we'll help you find a suitable home, not just another listing.</p>
+                <div class="tp-faq-callout">
+                  Other property websites make you search for houses.<br>
+                  TRUST Protocol searches for the right home for you, verifies it, protects your money, and stands with you until the keys are in your hands.
                 </div>
-            </div>
+              </div></div></div>
+            </article>
 
-            <!-- Content Area -->
-            <div class="faq-content-area reveal delay-1">
-                <!-- Search bar -->
-                <div class="faq-search-container">
-                    <i class="fa-solid fa-magnifying-glass faq-search-icon"></i>
-                    <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Search questions, keywords, or topics..." onkeyup="filterFAQ()">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">03</span> Why was TRUST Protocol created?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>TRUST Protocol was founded after our founder lost money to a fraudulent property transaction. The experience revealed how vulnerable tenants and property seekers can be when dealing with unverified listings, landlords, and intermediaries. The company was created to make property transactions safer and more transparent.</p>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ 2. FOR TENANTS ═══ -->
+        <section class="tp-faq-group" data-group="tenants">
+          <h2 class="tp-faq-group-heading">For Tenants</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">04</span> How does TRUST Protocol help tenants?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>We work on your behalf from the moment you start looking for a home until you move in. We help you:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Find properties that match your budget and needs</span></li>
+                  <li><span>Verify landlords and properties</span></li>
+                  <li><span>Understand tenancy terms before you commit</span></li>
+                  <li><span>Access transparent contracts</span></li>
+                  <li><span>Protect your payments through secure processes</span></li>
+                  <li><span>Reduce the risk of fraud and costly mistakes</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  Other property websites make you search.<br>
+                  TRUST Protocol searches for you, verifies for you, protects your money, and stands with you until you move in.
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- Categories -->
-                
-                <!-- General -->
-                <div class="faq-category-section" id="general">
-                    <h3 class="faq-category-title">General Questions</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">What is TRUST Protocol?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    TRUST Protocol is a verification‑driven rental platform that protects tenants and landlords through identity checks, property vetting, and secure escrow payments.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Why should I use TRUST Protocol?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    It eliminates fake landlords, scam listings, cash‑loss risks, and undocumented agreements by ensuring every step is verified and transparent.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">05</span> Can TRUST Protocol find a house for me?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Yes. Simply tell us:</p>
+                <ul class="tp-faq-bullets">
+                  <li>Your budget</li>
+                  <li>Preferred location</li>
+                  <li>House type</li>
+                  <li>Number of bedrooms</li>
+                  <li>Desired move-in date</li>
+                </ul>
+                <p>Our team will assist you in finding suitable verified properties.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">06</span> Do I have to search through hundreds of listings myself?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>No. Our goal is to understand your needs and help identify properties that match your requirements.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">07</span> How do I know a property is genuine?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>TRUST Protocol conducts property inspections, ownership verification, and landlord verification before recommending a property.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">08</span> Does TRUST Protocol own the properties?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>No. TRUST Protocol is not a landlord. We verify, facilitate, manage, and support transactions between property owners and clients.</p>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ 3. FOR LANDLORDS ═══ -->
+        <section class="tp-faq-group" data-group="landlords">
+          <h2 class="tp-faq-group-heading">For Landlords</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">09</span> Why should I list my property with TRUST Protocol?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>TRUST Protocol helps you do more than advertise your property. We help you connect with genuine housing demand. We help landlords:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Access verified prospective tenants actively looking for homes</span></li>
+                  <li><span>Reduce time spent searching for suitable tenants</span></li>
+                  <li><span>Screen and verify prospective tenants</span></li>
+                  <li><span>Build trust and credibility through property verification</span></li>
+                  <li><span>Reduce disputes through transparent processes and contracts</span></li>
+                  <li><span>Access property management and maintenance services</span></li>
+                  <li><span>Improve occupancy rates and tenant retention</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  Most agents help you find tenants and disappear after the deal is done.<br>
+                  TRUST Protocol helps you find verified tenants, protect your property, and manage it with confidence.<br>
+                  <strong>TRUST Protocol is not just an agent, but a long-term partner.</strong>
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- Verification -->
-                <div class="faq-category-section" id="verification">
-                    <h3 class="faq-category-title">Verification</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How does landlord verification work?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Landlords are verified using National ID + face match + ownership confirmation. This prevents impersonation and protects property owners from fraud.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How does tenant verification work?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Tenants complete National ID + selfie verification to ensure bookings come from real, traceable individuals.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Why is verification mandatory?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Mandatory verification protects both sides from fraud, fake identities, and disputes.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">10</span> Do I have to sign an exclusive agreement?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Not necessarily. TRUST Protocol understands that different landlords have different preferences. The terms of engagement are discussed on a case-by-case basis.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">11</span> Can TRUST Protocol manage my property?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Yes. We offer property management services that may include tenant sourcing, rent collection, inspections, reporting, and maintenance coordination.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">12</span> How does the Property Management Increment Model work?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>The landlord specifies the amount of rent they wish to receive for a particular unit or property. TRUST Protocol then adds a management and maintenance increment on top of that amount when marketing the property to prospective tenants.</p>
+                <p>The additional amount helps fund:</p>
+                <ul class="tp-faq-bullets">
+                  <li>Property management</li>
+                  <li>Maintenance and repairs</li>
+                  <li>Property inspections</li>
+                  <li>Tenant support services</li>
+                  <li>Verification and administration</li>
+                </ul>
+                <p>Unlike many traditional agents, TRUST Protocol does not charge landlords a commission equivalent to one month's rent every time a tenant is found. Instead, our income is generated through the agreed increment built into the rent, allowing us to continue serving both landlords and tenants throughout the tenancy, not just at the point of placement.</p>
+                <div class="tp-faq-callout">
+                  Most agents earn a commission and move on. TRUST Protocol earns by continuously adding value through management, maintenance, verification, and tenant support.
                 </div>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
 
-                <!-- Property Vetting -->
-                <div class="faq-category-section" id="vetting">
-                    <h3 class="faq-category-title">Property Vetting</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">What is physical property vetting?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    A TRUST‑certified inspector visits the property to confirm ownership, condition, accuracy of photos, and listing truthfulness.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Why must my property be vetted before listing?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Vetting prevents fake listings and ensures tenants only see verified, real homes.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How long does vetting take?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Typically 24–72 hours depending on location and agent availability.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ═══ 4. PROPERTY VERIFICATION ═══ -->
+        <section class="tp-faq-group" data-group="verification">
+          <h2 class="tp-faq-group-heading">Property Verification</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">13</span> What does property verification involve?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Property verification is the process of confirming that a property, its owner, and its documentation are genuine and accurately represented. Depending on the circumstances, verification may include:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Ownership verification</span></li>
+                  <li><span>Landlord identification and verification</span></li>
+                  <li><span>Physical inspection of the property</span></li>
+                  <li><span>Occupancy and availability checks</span></li>
+                  <li><span>Documentation and title review</span></li>
+                  <li><span>Confirmation that the property matches its description and advertised condition</span></li>
+                </ul>
+                <p>Where necessary and with the landlord's consent, TRUST Protocol may also recommend, coordinate, or supervise minor repairs, maintenance, cleaning, or upgrades before a tenant moves in. This helps ensure that the property is ready for occupancy and meets the tenant's expectations.</p>
+                <div class="tp-faq-callout">
+                  Our goal is simple: to ensure that tenants see what they get and get what they were promised.
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- Escrow & Payments -->
-                <div class="faq-category-section" id="escrow">
-                    <h3 class="faq-category-title">Escrow & Payments</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How does escrow work?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Tenants pay the required rent period (1, 3, 6, or 12 months) plus deposit into escrow. Funds are released to the landlord only after verification and confirmed move‑in.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Why is escrow mandatory?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Escrow protects tenants from fake landlords and protects landlords from tenants who disappear after booking.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">When does the landlord receive payment?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    After the tenant confirms successful move‑in on the platform.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Where is the security deposit held?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Deposits remain in escrow until the end of the tenancy to prevent disputes.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">14</span> What are the Five Pillars of TRUST Protocol?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Everything we do is built on five (5) pillars designed to make property transactions safer, more transparent, and more predictable:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span><strong>Title Verification</strong> – Confirming that property ownership documents are genuine and valid.</span></li>
+                  <li><span><strong>Registered Landlords</strong> – Verifying the identity of property owners and those authorised to rent or sell properties.</span></li>
+                  <li><span><strong>Urban Inspection</strong> – Physically inspecting properties to ensure they exist, are available, and match their description.</span></li>
+                  <li><span><strong>Secure Payment Protection</strong> – Helping protect clients' money by ensuring payments are handled according to agreed and documented conditions.</span></li>
+                  <li><span><strong>Transparent Contracts</strong> – Promoting clear, fair, and documented agreements that protect all parties.</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  The Five Pillars are the foundation of our promise: <strong>Verify first. Transact with confidence.</strong>
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- For Tenants -->
-                <div class="faq-category-section" id="tenants">
-                    <h3 class="faq-category-title">For Tenants</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How do I book a verified property?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Complete verification → choose a vetted property → pay into escrow → move in → confirm.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">What if the property is not as advertised?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Escrow will not release funds. TRUST Protocol intervenes and resolves the issue.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Can I get a refund?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Yes — if verification fails or the property does not match the listing.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">15</span> Can TRUST Protocol verify land and property documents?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Yes. TRUST Protocol provides verification and due diligence services to help clients make informed property decisions with greater confidence. Our verification services may include:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Ownership verification</span></li>
+                  <li><span>Land title review and validation</span></li>
+                  <li><span>Property ownership confirmation</span></li>
+                  <li><span>Document authenticity checks</span></li>
+                  <li><span>Landlord or seller verification</span></li>
+                  <li><span>Property inspection and occupancy checks</span></li>
+                </ul>
+                <p>Whether you are renting, buying, investing, or developing property, our goal is to help you verify important information before you commit your money.</p>
+                <div class="tp-faq-callout">
+                  Don't rely on documents alone. TRUST Protocol helps you verify the people, the property, and the paperwork behind the transaction.
                 </div>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
 
-                <!-- For Landlords -->
-                <div class="faq-category-section" id="landlords">
-                    <h3 class="faq-category-title">For Landlords</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How do I list my property?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Complete identity verification → request property vetting → upload listing details → go live.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Why must I verify my identity?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    To protect your property from being claimed or listed by fake landlords.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Do I have to accept escrow?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Yes — escrow guarantees secure, fraud‑proof payments.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ═══ 5. SECURE PAYMENT PROTECTION ═══ -->
+        <section class="tp-faq-group" data-group="payments">
+          <h2 class="tp-faq-group-heading">Secure Payment Protection</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">16</span> What is Secure Payment Protection?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Secure Payment Protection is a service designed to reduce the risk of financial loss by ensuring that funds are handled according to clearly agreed conditions and transparent procedures.</p>
+                <p>Instead of paying money directly to a landlord, seller, contractor, or other party, clients may choose to route payments through a secure process where funds are only released after agreed requirements have been met and verified. This helps protect all parties by:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Reducing the risk of fraud and misrepresentation</span></li>
+                  <li><span>Ensuring that agreed conditions have been fulfilled before funds are released</span></li>
+                  <li><span>Creating a transparent and documented transaction process</span></li>
+                  <li><span>Providing greater confidence when making significant payments</span></li>
+                  <li><span>Supporting accountability throughout the transaction</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  Our goal is simple: protect your money until you have confidence that what was promised is what is being delivered.
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- Contracts & Legal -->
-                <div class="faq-category-section" id="legal">
-                    <h3 class="faq-category-title">Contracts & Legal</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Is the tenancy agreement legally binding?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Yes. Both parties sign a digital, tamper‑proof contract stored securely on the platform.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">Can I download my contract?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Yes — contracts are available in your dashboard at any time.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">17</span> Does TRUST Protocol hold client funds?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Yes. Through our Secure Payment Protection service, clients may choose to make payments through a secure escrow account rather than paying funds directly to a landlord, seller, contractor, or other party.</p>
+                <p>Similar to the payment protection mechanisms used by major online marketplaces, funds are held securely and released only after the agreed conditions have been met and verified. This helps:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Reduce the risk of fraud and financial loss</span></li>
+                  <li><span>Protect both parties during the transaction</span></li>
+                  <li><span>Ensure transparency and accountability</span></li>
+                  <li><span>Create confidence before money changes hands</span></li>
+                  <li><span>Support fair and documented dispute resolution</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  Simply put, your money is protected until you have confidence that what was promised is what is being delivered.
                 </div>
+              </div></div></div>
+            </article>
 
-                <!-- Support -->
-                <div class="faq-category-section" id="support">
-                    <h3 class="faq-category-title">Support</h3>
-                    <div class="faq-accordion">
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">How do I contact TRUST Protocol support?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    Support is available through in‑app chat, WhatsApp, and email for both tenants and landlords.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-header" onclick="toggleFAQ(this)">
-                                <h4 class="faq-question">What if I have a dispute?</h4>
-                                <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                            </button>
-                            <div class="faq-body">
-                                <div class="faq-content">
-                                    TRUST Protocol mediates using verified records, inspection reports, and escrow data to resolve disputes fairly.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">18</span> Can TRUST Protocol guarantee that fraud will never happen?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>No. No system can eliminate all risk. However, our verification processes significantly reduce the likelihood of fraud and provide greater transparency and accountability.</p>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ 6. DIASPORA SERVICES ═══ -->
+        <section class="tp-faq-group" data-group="diaspora">
+          <h2 class="tp-faq-group-heading">Diaspora Services</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">19</span> What services do you offer to Ugandans living abroad?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>We help Ugandans living abroad manage, monitor, and protect their property interests in Uganda without having to be physically present. Our services include:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Property inspections and verification</span></li>
+                  <li><span>Construction supervision and quality checks</span></li>
+                  <li><span>Project monitoring and progress tracking</span></li>
+                  <li><span>Regular progress reports, photographs, videos, and live virtual site inspections</span></li>
+                  <li><span>Property management and tenant coordination</span></li>
+                  <li><span>Land and property due diligence</span></li>
+                  <li><span>Transaction support for purchases, rentals, and developments</span></li>
+                  <li><span>Local representation and follow-up on your behalf</span></li>
+                </ul>
+                <div class="tp-faq-callout">
+                  Whether you are building, buying, renting, investing, or managing property from abroad, TRUST Protocol provides the eyes, ears, and accountability you need on the ground.
                 </div>
+              </div></div></div>
+            </article>
 
-            </div>
-        </div>
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">20</span> Can I monitor my construction project while abroad?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Yes. TRUST Protocol helps you stay connected to your project wherever you are in the world. We provide:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Regular progress reports</span></li>
+                  <li><span>Photographs and video updates</span></li>
+                  <li><span>Live virtual site inspections and walk-throughs</span></li>
+                  <li><span>Real-time communication from the site</span></li>
+                  <li><span>Construction supervision and quality checks</span></li>
+                  <li><span>Independent project monitoring and verification</span></li>
+                </ul>
+                <p>Our goal is to give you the confidence of being on site, even when you are thousands of miles away.</p>
+                <div class="tp-faq-callout">
+                  Think of TRUST Protocol as your eyes, ears, and representative on the ground in Uganda.
+                </div>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ 7. FEES AND PRICING ═══ -->
+        <section class="tp-faq-group" data-group="fees">
+          <h2 class="tp-faq-group-heading">Fees and Pricing</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">21</span> How much does TRUST Protocol charge?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Our fees vary depending on:</p>
+                <ul class="tp-faq-bullets">
+                  <li>The service required</li>
+                  <li>The type of property involved</li>
+                  <li>The value of the transaction</li>
+                  <li>The level of verification, inspection, or support requested</li>
+                </ul>
+                <p>Before any engagement begins, we provide a clear explanation of the applicable fees and services, so you understand what you are paying for and why.</p>
+                <p>We are committed to transparent pricing and will communicate applicable fees and charges as clearly as possible before work begins. Additional costs, where applicable, will be discussed and agreed upon in advance.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">22</span> Who pays for TRUST Protocol's services?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>As a general principle, the party that benefits from a service is usually the party that pays for it. Depending on the service involved, this may be:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>A tenant looking for a verified home</span></li>
+                  <li><span>A landlord seeking quality tenants or property management services</span></li>
+                  <li><span>A buyer conducting due diligence before a purchase</span></li>
+                  <li><span>A seller seeking transaction support</span></li>
+                  <li><span>A diaspora property owner requiring local supervision and representation</span></li>
+                  <li><span>A developer seeking visibility, verification, or tenant acquisition services</span></li>
+                </ul>
+                <p>The applicable fees depend on the nature of the service being provided and are discussed before engagement.</p>
+                <div class="tp-faq-callout">
+                  Our goal is to ensure that each party pays only for the value, protection, and support they receive.
+                </div>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═══ 8. GETTING STARTED ═══ -->
+        <section class="tp-faq-group" data-group="started">
+          <h2 class="tp-faq-group-heading">Getting Started</h2>
+          <div class="tp-faq-list">
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">23</span> How do I register my housing needs?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Getting started is simple. Just tell us:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Your preferred location</span></li>
+                  <li><span>Your budget</span></li>
+                  <li><span>The type of property you are looking for</span></li>
+                  <li><span>The number of bedrooms you need</span></li>
+                  <li><span>Your desired move-in date</span></li>
+                  <li><span>Any special requirements that matter to you</span></li>
+                </ul>
+                <p>Our team will review your requirements, search for suitable options, and help match you with verified properties that fit your needs.</p>
+                <div class="tp-faq-callout">
+                  Other property websites make you search for houses.<br>
+                  <strong>TRUST Protocol searches for the right home for you.</strong>
+                </div>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">24</span> How do I list my property?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Listing your property is simple. Provide us with basic information about your property, including its location, type, rental or selling price, and any relevant photographs or documentation. Our team will then guide you through the onboarding process, which may include:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span>Property registration</span></li>
+                  <li><span>Landlord verification</span></li>
+                  <li><span>Property inspection (where applicable)</span></li>
+                  <li><span>Property verification and documentation review</span></li>
+                  <li><span>Marketing and tenant-matching options</span></li>
+                </ul>
+                <p>Our goal is not simply to advertise your property, but to help connect it with genuine, qualified tenants or buyers while building trust and lasting partnership in the process.</p>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">25</span> Who Does TRUST Protocol Help?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>TRUST Protocol serves people and organisations looking for safe, transparent, and verified property solutions. We particularly help:</p>
+                <ul class="tp-faq-checklist">
+                  <li><span><strong>Young Professionals</strong> – Starting new jobs and looking for convenient, reliable housing close to work.</span></li>
+                  <li><span><strong>Newly Employed Graduates</strong> – Searching for their first home while beginning their professional careers.</span></li>
+                  <li><span><strong>Newly Married Couples</strong> – Looking for a comfortable and secure place to build their future together.</span></li>
+                  <li><span><strong>Families</strong> – Seeking safe, suitable homes that match their budget, lifestyle, and long-term needs.</span></li>
+                  <li><span><strong>Teachers and Lecturers</strong> – Relocating to new schools, colleges, and universities.</span></li>
+                  <li><span><strong>Bank Employees</strong> – Looking for secure and well-located accommodation that fits a professional lifestyle.</span></li>
+                  <li><span><strong>NGO Staff</strong> – Frequently relocating for projects and assignments across different locations.</span></li>
+                  <li><span><strong>Civil Servants</strong> – Transferring to new duty stations and needing housing quickly and reliably.</span></li>
+                  <li><span><strong>Medical Workers</strong> – Seeking accommodation near hospitals, clinics, and healthcare facilities.</span></li>
+                  <li><span><strong>University Students</strong> – Looking for safe, verified hostels and student accommodation.</span></li>
+                  <li><span><strong>Diaspora Ugandans</strong> – Returning home, investing, building, buying, renting, or managing property from abroad.</span></li>
+                  <li><span><strong>Property Owners and Landlords</strong> – Looking for verified tenants, property management services, inspections, maintenance support, and trustworthy representation.</span></li>
+                </ul>
+                <p>Whether you are looking for a home, managing a property, relocating, investing, or building from abroad, TRUST Protocol works to help you make informed decisions with confidence.</p>
+                <div class="tp-faq-callout">
+                  We don't start with properties. We start with people, their needs, their goals, and what matters most to them.
+                </div>
+              </div></div></div>
+            </article>
+
+            <article class="tp-faq-item" data-faq-item>
+              <button type="button" class="tp-faq-question" aria-expanded="false">
+                <span class="tp-faq-q-left"><span class="tp-faq-num">26</span> What is the future Vision of TRUST Protocol?</span>
+                <span class="tp-faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="tp-faq-answer-wrap"><div class="tp-faq-answer-inner"><div class="tp-faq-answer">
+                <p>Our vision is to become Uganda's most trusted platform for helping people find verified solutions to ALL their needs.</p>
+                <p>Today, we help people find verified homes, protect their transactions, and make informed property decisions. Tomorrow, we will expand that same trust-based approach to help people find verified solutions to a broader range of needs, while remaining guided by the principles that define TRUST Protocol: verification, transparency, accountability, and protection.</p>
+                <p>We believe that trust should not be assumed. It should be verified.</p>
+                <div class="tp-faq-callout">
+                  <strong>TRUST Protocol</strong> — Where Every Property Is Verified.<br>
+                  <strong>Future Vision:</strong> Tell us what you want. We'll help you find it.
+                </div>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
     </div>
-</section>
-
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    // Smooth reveal animations
-    document.addEventListener('DOMContentLoaded', function () {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
+  (function () {
+    const items = Array.from(document.querySelectorAll('[data-faq-item]'));
+    const groups = Array.from(document.querySelectorAll('[data-group]'));
+    const catBtns = Array.from(document.querySelectorAll('[data-faq-cat]'));
+    const statusEl = document.getElementById('tpFaqStatus');
 
-        document.querySelectorAll('.reveal').forEach(el => {
-            observer.observe(el);
-        });
+    let activeCat = 'all';
 
-        // Setup scroll spy for sidebar nav
-        window.addEventListener('scroll', scrollSpy);
+    // Accordion toggle
+    items.forEach((item) => {
+      const btn = item.querySelector('.tp-faq-question');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
     });
 
-    // Accordion Toggle
-    function toggleFAQ(button) {
-        const item = button.closest('.faq-item');
-        const body = item.querySelector('.faq-body');
-        const isActive = item.classList.contains('active');
-        
-        // Collapse all in this accordion section first (optional, let's keep it simple)
-        const allItems = item.closest('.faq-accordion').querySelectorAll('.faq-item');
-        allItems.forEach(i => {
-            i.classList.remove('active');
-            i.querySelector('.faq-body').style.maxHeight = null;
+    function applyFilter() {
+      let visibleCount = 0;
+
+      groups.forEach((group) => {
+        const groupKey = group.getAttribute('data-group');
+        const showGroup = activeCat === 'all' || groupKey === activeCat;
+        const groupItems = Array.from(group.querySelectorAll('[data-faq-item]'));
+
+        groupItems.forEach((item) => {
+          item.classList.toggle('is-hidden', !showGroup);
+          if (showGroup) visibleCount++;
         });
 
-        if (!isActive) {
-            item.classList.add('active');
-            body.style.maxHeight = body.scrollHeight + "px";
+        group.classList.toggle('is-hidden', !showGroup);
+      });
+
+      if (statusEl) {
+        if (activeCat === 'all') {
+          statusEl.textContent = `Showing all ${visibleCount} questions`;
+        } else {
+          const activeBtn = catBtns.find(b => b.getAttribute('data-faq-cat') === activeCat);
+          const label = activeBtn ? activeBtn.querySelector('.tp-faq-nav-btn-left').textContent.trim() : '';
+          statusEl.textContent = `${label} · ${visibleCount} question${visibleCount === 1 ? '' : 's'}`;
         }
+      }
     }
 
-    // Scroll to category
-    function scrollToCategory(id) {
-        const section = document.getElementById(id);
-        if (section) {
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-    }
-
-    // Scroll Spy
-    function scrollSpy() {
-        const sections = document.querySelectorAll('.faq-category-section');
-        const navLinks = document.querySelectorAll('.faq-nav-link');
-        let currentSectionId = '';
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 150; // offset
-            if (pageYOffset >= sectionTop) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('data-target') === currentSectionId) {
-                link.classList.add('active');
-            }
-        });
-    }
-
-    // Search and Filter FAQ items
-    function filterFAQ() {
-        const query = document.getElementById('faqSearchInput').value.toLowerCase().trim();
-        const sections = document.querySelectorAll('.faq-category-section');
-
-        sections.forEach(section => {
-            let sectionHasMatches = false;
-            const items = section.querySelectorAll('.faq-item');
-
-            items.forEach(item => {
-                const questionText = item.querySelector('.faq-question').textContent.toLowerCase();
-                const contentText = item.querySelector('.faq-content').textContent.toLowerCase();
-
-                if (questionText.includes(query) || contentText.includes(query)) {
-                    item.style.display = '';
-                    sectionHasMatches = true;
-                    
-                    // If searching specifically, expand matching items
-                    if (query.length > 1) {
-                        item.classList.add('active');
-                        const body = item.querySelector('.faq-body');
-                        body.style.maxHeight = body.scrollHeight + "px";
-                    }
-                } else {
-                    item.style.display = 'none';
-                    item.classList.remove('active');
-                    item.querySelector('.faq-body').style.maxHeight = null;
-                }
-            });
-
-            // Show or hide entire section based on matches
-            if (sectionHasMatches) {
-                section.style.display = '';
-            } else {
-                section.style.display = 'none';
-            }
-        });
-    }
+    // Category click
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-faq-cat') || 'all';
+        catBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        applyFilter();
+      });
+    });
+  })();
 </script>
 {% endblock %}

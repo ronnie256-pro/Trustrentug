@@ -166,6 +166,10 @@
             font-weight: 700 !important;
         }
 
+        .nav-links li a.is-active {
+            color: var(--color-gold) !important;
+        }
+
         /* Mobile Navbar Styling */
         .navbar .container {
             display: flex;
@@ -403,11 +407,11 @@
             </button>
 
             <ul class="nav-links" id="nav-links">
-                <li><a href="/search/">Houses</a></li>
-                <li><a href="{% url 'offices' %}">Offices</a></li>
-                <li><a href="/nearby/">Map</a></li>
-                <li><a href="{% url 'projects_list' %}">Projects</a></li>
-                <li><a href="/about-us/">About Us</a></li>
+                <li><a href="/search/" class="{% if '/search/' in request.path or '/rentals/' in request.path or '/property/' in request.path and not is_office %}is-active{% endif %}">Houses</a></li>
+                <li><a href="{% url 'offices' %}" class="{% if '/offices/' in request.path or is_office %}is-active{% endif %}">Offices</a></li>
+                <li><a href="/nearby/" class="{% if '/nearby/' in request.path %}is-active{% endif %}">Map</a></li>
+                <li><a href="{% url 'projects_list' %}" class="{% if '/projects/' in request.path %}is-active{% endif %}">Projects</a></li>
+                <li><a href="/about-us/" class="{% if '/about-us/' in request.path %}is-active{% endif %}">About Us</a></li>
                 <li class="mobile-only-auth" style="padding-top: 1rem; border-top: 1px solid rgba(203, 163, 88, 0.3); margin-top: 0.5rem;">
                     {% if user.is_authenticated %}
                     <a href="{% if user.is_superuser or user.username == 'admin' or user.username == 'trustadmin' %}/admin-dashboard/{% elif user.profile.role == 'agent' or user.profile.role == 'landlord' or user.username == 'owner' %}/landlord/{% else %}/tenant/dashboard/{% endif %}"
@@ -626,6 +630,7 @@
                         <li><a href="/how-it-works/">How Escrow Works</a></li>
                         <li><a href="/register/">Agent Registration</a></li>
                         <li><a href="/login/">Agent &amp; Tenant Login</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -637,11 +642,19 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Support</h4>
+                    <h4>Contact Us</h4>
                     <ul class="footer-links">
-                        <li><a href="/about-us/">About Us &amp; Contact</a></li>
-                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="tel:0201003666">0201003666</a></li>
+                        <li><a href="mailto:info@trustrentug.com">info@trustrentug.com</a></li>
+                        <li><a href="mailto:support@trustemail.com">support@trustemail.com</a></li>
                     </ul>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 1.05rem;">
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
                 </div>
             </div>
 
@@ -656,13 +669,6 @@
                     <button type="button" onclick="openAdminAuthModal()" class="admin-discreet-btn" title="" style="background: transparent; border: none; padding: 2px 6px; cursor: pointer; color: #00D67F; font-size: 0.95rem; transition: opacity 0.2s ease; display: inline-flex; align-items: center; opacity: 0.7;">
                         <i class="fa-solid fa-circle-dot"></i>
                     </button>
-                </div>
-                <div style="display: flex; gap: 0.55rem; align-items: center;">
-                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
         </div>
@@ -860,6 +866,7 @@
             }
         }
     </script>
+    {% include "partials/image_skeleton.html" %}
     {% block extra_js %}{% endblock %}
 </body>
 

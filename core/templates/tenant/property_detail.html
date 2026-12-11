@@ -303,7 +303,70 @@ Protocol escrow.{% endblock %}
         width: 100%;
     }
 
-    /* Lightbox Fullscreen Modal Styling */
+    /* Property Like & Dislike Reaction Bar */
+    .property-reaction-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        max-width: 390px;
+        width: 100%;
+    }
+
+    .property-reaction-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.72rem 1rem;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        color: #334155;
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .property-reaction-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .property-reaction-btn.is-like:hover,
+    .property-reaction-btn.is-like.is-active {
+        background: #ecfdf5;
+        border-color: #059669;
+        color: #065f46;
+    }
+
+    .property-reaction-btn.is-dislike:hover,
+    .property-reaction-btn.is-dislike.is-active {
+        background: #fef2f2;
+        border-color: #dc2626;
+        color: #991b1b;
+    }
+
+    .property-reaction-count {
+        font-size: 0.82rem;
+        font-weight: 800;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.06);
+        color: inherit;
+    }
+
+    .property-reaction-btn.is-like.is-active .property-reaction-count {
+        background: rgba(5, 150, 105, 0.16);
+    }
+
+    .property-reaction-btn.is-dislike.is-active .property-reaction-count {
+        background: rgba(220, 38, 38, 0.14);
+    }
+
+    /* Lightbox Fullscreen Modal Styling (Minimal, Colorless, Slightly Dark Overlay) */
     .lightbox-modal {
         position: fixed;
         top: 0;
@@ -314,21 +377,19 @@ Protocol escrow.{% endblock %}
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(10, 15, 25, 0.96);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        animation: fadeInModal 0.25s ease-out;
+        background: rgba(0, 0, 0, 0.56);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        animation: fadeInModal 0.2s ease-out;
     }
 
     @keyframes fadeInModal {
         from {
             opacity: 0;
-            transform: scale(0.98);
         }
 
         to {
             opacity: 1;
-            transform: scale(1);
         }
     }
 
@@ -349,7 +410,7 @@ Protocol escrow.{% endblock %}
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 2.5rem 1.5rem 1.25rem 1.5rem;
+        padding: 2rem 1.5rem 1.25rem 1.5rem;
         box-sizing: border-box;
         z-index: 2;
         pointer-events: none;
@@ -365,8 +426,8 @@ Protocol escrow.{% endblock %}
         align-items: center;
         justify-content: center;
         width: 100%;
-        max-width: 92vw;
-        max-height: 75vh;
+        max-width: 90vw;
+        max-height: 78vh;
         position: relative;
         overflow: hidden;
         margin: auto 0;
@@ -376,124 +437,121 @@ Protocol escrow.{% endblock %}
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
-        border-radius: 12px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+        border-radius: 10px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
         cursor: zoom-in;
         user-select: none;
     }
 
     .lightbox-img.zoomed {
-        transform: scale(1.65);
+        transform: scale(1.6);
         cursor: zoom-out;
     }
 
     .lightbox-close-btn {
         position: absolute;
-        top: 1.5rem;
-        right: 1.5rem;
-        width: 48px;
-        height: 48px;
+        top: 1.25rem;
+        right: 1.25rem;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         color: #ffffff;
-        font-size: 1.5rem;
+        font-size: 1.2rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.2s ease;
+        transition: background-color 0.18s ease, transform 0.18s ease;
         z-index: 100010;
     }
 
     .lightbox-close-btn:hover {
-        background: #ef4444;
+        background: rgba(0, 0, 0, 0.72);
         color: #ffffff;
-        transform: scale(1.1);
-        border-color: #f87171;
+        transform: scale(1.06);
     }
 
     .lightbox-counter {
         position: absolute;
-        top: 1.5rem;
-        left: 1.5rem;
-        background: rgba(0, 0, 0, 0.65);
+        top: 1.25rem;
+        left: 1.25rem;
+        background: rgba(0, 0, 0, 0.45);
         color: #ffffff;
-        font-weight: 800;
-        font-size: 1rem;
-        padding: 0.5rem 1.1rem;
-        border-radius: 30px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        border: none;
         z-index: 100010;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
     }
 
     .lightbox-nav-btn {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        width: 56px;
-        height: 56px;
+        width: 46px;
+        height: 46px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         color: #ffffff;
-        font-size: 1.5rem;
+        font-size: 1.15rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.25s ease;
+        transition: background-color 0.18s ease, transform 0.18s ease;
         z-index: 100010;
     }
 
     .lightbox-nav-btn:hover {
-        background: #047857;
+        background: rgba(0, 0, 0, 0.72);
         color: #ffffff;
-        transform: translateY(-50%) scale(1.12);
-        border-color: #10b981;
+        transform: translateY(-50%) scale(1.06);
     }
 
     .lightbox-nav-btn.prev {
-        left: 2rem;
+        left: 1.5rem;
     }
 
     .lightbox-nav-btn.next {
-        right: 2rem;
+        right: 1.5rem;
     }
 
     .lightbox-thumbs-bar {
         display: flex;
-        gap: 0.65rem;
+        gap: 0.5rem;
         align-items: center;
         justify-content: center;
         max-width: 90vw;
         overflow-x: auto;
-        padding: 0.6rem 0.85rem;
-        border-radius: 16px;
-        background: rgba(0, 0, 0, 0.55);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 0.45rem 0.65rem;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.42);
+        border: none;
         z-index: 100010;
     }
 
     .lightbox-thumb {
-        width: 64px;
-        height: 46px;
-        border-radius: 8px;
+        width: 58px;
+        height: 42px;
+        border-radius: 6px;
         object-fit: cover;
         cursor: pointer;
-        opacity: 0.45;
+        opacity: 0.55;
         border: 2px solid transparent;
-        transition: all 0.2s ease;
+        transition: opacity 0.18s ease, border-color 0.18s ease;
         flex-shrink: 0;
     }
 
     .lightbox-thumb.active,
     .lightbox-thumb:hover {
         opacity: 1;
-        border-color: #10b981;
-        transform: scale(1.08);
+        border-color: #ffffff;
     }
 
     .hero-zoom-badge {
@@ -1113,6 +1171,20 @@ Protocol escrow.{% endblock %}
                     </a>
                 </div>
                 {% endif %}
+
+                <!-- Property Like & Dislike Buttons -->
+                <div class="property-reaction-bar" id="propertyReactionBar" data-property-id="{{ property.id }}">
+                    <button type="button" id="btnPropertyLike" class="property-reaction-btn is-like {% if user_reaction == 'like' %}is-active{% endif %}" onclick="submitPropertyReaction('like')" aria-pressed="{% if user_reaction == 'like' %}true{% else %}false{% endif %}">
+                        <i class="fa-{% if user_reaction == 'like' %}solid{% else %}regular{% endif %} fa-thumbs-up" id="iconPropertyLike"></i>
+                        <span>Like</span>
+                        <span class="property-reaction-count" id="countPropertyLikes">{{ likes_count|default:0 }}</span>
+                    </button>
+                    <button type="button" id="btnPropertyDislike" class="property-reaction-btn is-dislike {% if user_reaction == 'dislike' %}is-active{% endif %}" onclick="submitPropertyReaction('dislike')" aria-pressed="{% if user_reaction == 'dislike' %}true{% else %}false{% endif %}">
+                        <i class="fa-{% if user_reaction == 'dislike' %}solid{% else %}regular{% endif %} fa-thumbs-down" id="iconPropertyDislike"></i>
+                        <span>Dislike</span>
+                        <span class="property-reaction-count" id="countPropertyDislikes">{{ dislikes_count|default:0 }}</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -1696,6 +1768,58 @@ Protocol escrow.{% endblock %}
             });
         }
     });
+
+    function getCookieValue(name) {
+        const match = document.cookie.match(new RegExp('(^|;\\s*)' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[2]) : '';
+    }
+
+    function submitPropertyReaction(reaction) {
+        const bar = document.getElementById('propertyReactionBar');
+        if (!bar || bar.dataset.busy === '1') return;
+        const propId = bar.getAttribute('data-property-id');
+        if (!propId) return;
+
+        bar.dataset.busy = '1';
+        fetch(`/api/property/${propId}/reaction/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookieValue('csrftoken') || '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ reaction: reaction })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                const likeBtn = document.getElementById('btnPropertyLike');
+                const dislikeBtn = document.getElementById('btnPropertyDislike');
+                const likeIcon = document.getElementById('iconPropertyLike');
+                const dislikeIcon = document.getElementById('iconPropertyDislike');
+                const likeCount = document.getElementById('countPropertyLikes');
+                const dislikeCount = document.getElementById('countPropertyDislikes');
+
+                const isLiked = data.user_reaction === 'like';
+                const isDisliked = data.user_reaction === 'dislike';
+
+                if (likeBtn) {
+                    likeBtn.classList.toggle('is-active', isLiked);
+                    likeBtn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+                }
+                if (dislikeBtn) {
+                    dislikeBtn.classList.toggle('is-active', isDisliked);
+                    dislikeBtn.setAttribute('aria-pressed', isDisliked ? 'true' : 'false');
+                }
+                if (likeIcon) likeIcon.className = `fa-${isLiked ? 'solid' : 'regular'} fa-thumbs-up`;
+                if (dislikeIcon) dislikeIcon.className = `fa-${isDisliked ? 'solid' : 'regular'} fa-thumbs-down`;
+                if (likeCount) likeCount.textContent = data.likes_count;
+                if (dislikeCount) dislikeCount.textContent = data.dislikes_count;
+            }
+        })
+        .finally(() => {
+            bar.dataset.busy = '0';
+        });
+    }
 </script>
 
 {% if is_office or property.is_office %}
