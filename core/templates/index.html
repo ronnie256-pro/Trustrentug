@@ -1730,6 +1730,12 @@
               Confidence</span><span class="tp-hiw-cursor" aria-hidden="true"></span></h3>
         </div>
       </div>
+
+      <div style="text-align: center; margin-top: 2.75rem;">
+        <button type="button" class="tp-btn-spring" onclick="openSmartHomeFinderModal()">
+          Tell Me Now
+        </button>
+      </div>
     </div>
   </section>
 
@@ -2722,24 +2728,21 @@
       }, 550));
     }
 
-    function revealCard(idx) {
-      if (idx >= cards.length) {
-        timers.push(setTimeout(showConclusion, 3000));
-        return;
-      }
-
-      cards[idx].classList.add('is-visible');
-      timers.push(setTimeout(() => revealCard(idx + 1), 3000));
-    }
-
     function runCycle() {
       clearAllTimers();
       cards.forEach(c => c.classList.remove('is-visible'));
       conclusionWrap.classList.remove('is-visible', 'is-mounted');
       cardsRow.classList.remove('is-exiting', 'is-hidden');
-      setSpeaking(true); // joseph_speaking steadily across all 4 cards
+      setSpeaking(true); // joseph_speaking while all 4 cards are shown
 
-      timers.push(setTimeout(() => revealCard(0), 280));
+      // Reveal all 4 cards together at once, then hold for 6 seconds before transitioning to conclusion + joseph_idle
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          cards.forEach(c => c.classList.add('is-visible'));
+        });
+      });
+
+      timers.push(setTimeout(showConclusion, 6000));
     }
 
     if ('IntersectionObserver' in window) {

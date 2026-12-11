@@ -454,8 +454,14 @@ def register_view(request):
                 national_id_doc=national_id_doc,
             )
 
+            next_url = (request.POST.get('next') or request.GET.get('next') or '').strip()
+            request.session['registration_celebration'] = {
+                'name': first_name or username,
+                'role': 'agent',
+                'next': next_url,
+            }
             messages.success(request, 'Agent registration successful! You can now sign in to your Agent Dashboard.')
-            return redirect('login')
+            return redirect('register_celebration')
 
         # Create tenant user
         user = User.objects.create_user(
@@ -475,10 +481,41 @@ def register_view(request):
         except Exception:
             pass
 
+        next_url = (request.POST.get('next') or request.GET.get('next') or '').strip()
+        request.session['registration_celebration'] = {
+            'name': username,
+            'role': 'tenant',
+            'next': next_url,
+        }
         messages.success(request, 'Registration successful! You can now sign in.')
-        return redirect('login')
+        return redirect('register_celebration')
 
     return render(request, 'auth/register.html', reg_context)
+
+
+def register_celebration_view(request):
+    from urllib.parse import urlencode
+    from django.urls import reverse
+    celebration = request.session.pop('registration_celebration', None)
+    if not celebration:
+        return redirect('login')
+
+    login_url = reverse('login')
+    next_url = celebration.get('next', '')
+    if next_url and next_url.startswith('/'):
+        login_url = f"{login_url}?{urlencode({'next': next_url})}"
+
+    try:
+        joseph_celebration_asset = LandingPageAsset.objects.filter(slot='joseph_celebration').first()
+    except Exception:
+        joseph_celebration_asset = None
+
+    return render(request, 'auth/register_celebration.html', {
+        'celebration_name': celebration.get('name', ''),
+        'celebration_role': celebration.get('role', 'tenant'),
+        'login_redirect_url': login_url,
+        'joseph_celebration_asset': joseph_celebration_asset,
+    })
 
 def landlord_dashboard(request):
     if not request.user.is_authenticated:
@@ -2824,6 +2861,11 @@ def property_detail_view(request, property_id=None, slug=None):
     meta_title = f"{property_obj.title} in {property_obj.location} | TRUST Protocol Uganda"
     meta_description = property_obj.description[:155] if property_obj.description else f"View verified photos, pricing in UGX, amenities, and escrow terms for {property_obj.title} in {property_obj.location}."
 
+    try:
+        joseph_leaning_asset = LandingPageAsset.objects.filter(slot='joseph_leaning').first()
+    except Exception:
+        joseph_leaning_asset = None
+
     return render(request, 'tenant/property_detail.html', {
         'property': property_obj,
         'property_amenities': property_amenities,
@@ -2834,6 +2876,7 @@ def property_detail_view(request, property_id=None, slug=None):
         'has_tour': has_tour,
         'is_office': is_office,
         'similar_properties': similar_properties,
+        'joseph_leaning_asset': joseph_leaning_asset,
         'meta_title': meta_title,
         'meta_description': meta_description,
     })
@@ -4875,7 +4918,7 @@ def admin_upload_landing_assets(request):
         from django.core.files.base import ContentFile
 
         valid_slots = [choice[0] for choice in LandingPageAsset.SLOT_CHOICES]
-        trim_slots = {'how_step_1', 'how_step_2', 'how_step_3', 'how_step_4'}
+        trim_slots = {'how_step_1', 'how_step_2', 'how_step_3', 'how_step_4', 'joseph_leaning', 'joseph_celebration'}
         saved_count = 0
 
         for slot_key in valid_slots:

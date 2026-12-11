@@ -704,6 +704,8 @@ class LandingPageAsset(models.Model):
         ('diaspora_land', 'Diaspora — 01 Land Location'),
         ('diaspora_construction', 'Diaspora — 02 Construction'),
         ('diaspora_renovation', 'Diaspora — 03 House Renovation'),
+        ('joseph_leaning', 'Property Detail — Joseph Leaning on Price Card'),
+        ('joseph_celebration', 'Registration — Joseph Jumping in Celebration'),
     ]
 
     SLOT_GROUPS = [
@@ -732,6 +734,14 @@ class LandingPageAsset(models.Model):
                 ('diaspora_land', '01 · Land Location', 'Joseph inspecting land plot (e.g. locating land.jpeg)', False),
                 ('diaspora_construction', '02 · Construction', 'Joseph supervising construction crew (e.g. construction.jpeg)', False),
                 ('diaspora_renovation', '03 · House Renovation', 'Joseph managing house renovation (e.g. house renovation.jpeg)', False),
+            ],
+        },
+        {
+            'heading': 'Property Detail & Registration Companions',
+            'subtitle': 'Transparent PNG cutouts of Joseph for the Property Price card and the Registration Success fireworks celebration. Empty transparent margins are trimmed automatically on upload.',
+            'slots': [
+                ('joseph_leaning', 'Joseph — Leaning on Price Card', 'Used on the Property Detail page right of the price card (e.g. leaning on the wall.png)', True),
+                ('joseph_celebration', 'Joseph — Jumping in Celebration', 'Shown with 4s fireworks after successful tenant/agent sign-up (e.g. jumping in celebration.png)', True),
             ],
         },
     ]

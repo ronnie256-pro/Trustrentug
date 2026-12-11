@@ -1,0 +1,394 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to TRUST Protocol</title>
+    <noscript>
+        <meta http-equiv="refresh" content="4;url={{ login_redirect_url }}">
+    </noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tp-cream-light: #FFFDF8;
+            --tp-cream: #FBF5E6;
+            --tp-cream-warm: #F2E8D5;
+            --tp-plum: #2B1129;
+            --tp-plum-muted: #5A4257;
+            --tp-spring: #00D67F;
+            --tp-font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --tp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--tp-font-body);
+            background: radial-gradient(circle at 50% 44%, var(--tp-cream-light) 0%, var(--tp-cream) 56%, var(--tp-cream-warm) 100%);
+            color: var(--tp-plum);
+        }
+
+        /* Full-screen animated fireworks layer strictly BEHIND Joseph */
+        #tpFireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .celebration-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+            text-align: center;
+        }
+
+        /* Joseph Celebration Stage (In Front of Fireworks) */
+        .joseph-jump-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: min(320px, 70vw);
+            height: min(48vh, 390px);
+            margin-bottom: 1.5rem;
+        }
+
+        .joseph-jump-halo {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 214, 127, 0.16) 0%, rgba(217, 155, 22, 0.08) 48%, rgba(251, 245, 230, 0) 74%);
+            filter: blur(8px);
+            z-index: 1;
+            animation: tpHaloBreathe 5.2s ease-in-out infinite;
+        }
+
+        @keyframes tpHaloBreathe {
+            0%, 100% { transform: scale(0.96); opacity: 0.78; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        .joseph-jump-figure {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: tpJosephSlowFloat 5.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes tpJosephSlowFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-11px) scale(1.012);
+            }
+        }
+
+        .joseph-jump-figure picture {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .joseph-jump-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            user-select: none;
+            filter: drop-shadow(0 18px 28px rgba(43, 17, 41, 0.16));
+        }
+
+        /* Clean Celebration Message */
+        .celebration-copy {
+            position: relative;
+            z-index: 3;
+            max-width: 520px;
+            width: 100%;
+            animation: tpCopyFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        @keyframes tpCopyFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .celebration-title {
+            font-family: var(--tp-font-heading);
+            font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--tp-plum);
+            margin-bottom: 0.65rem;
+        }
+
+        .celebration-sub {
+            font-size: 1.02rem;
+            line-height: 1.55;
+            color: var(--tp-plum-muted);
+            font-weight: 600;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .joseph-jump-figure,
+            .joseph-jump-halo,
+            .celebration-copy {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tpFireworksCanvas" aria-hidden="true"></canvas>
+
+    <main class="celebration-shell">
+        <div class="joseph-jump-stage">
+            <div class="joseph-jump-halo" aria-hidden="true"></div>
+            <div class="joseph-jump-figure">
+                {% if joseph_celebration_asset and joseph_celebration_asset.image %}
+                <img src="{{ joseph_celebration_asset.image.url }}" alt="Joseph celebrating your new TRUST account" class="joseph-jump-img" decoding="async">
+                {% else %}
+                <picture>
+                    <source srcset="{% static 'images/joseph/joseph_celebration.webp' %}" type="image/webp">
+                    <img src="{% static 'images/joseph/joseph_celebration.png' %}" alt="Joseph celebrating your new TRUST account" class="joseph-jump-img" decoding="async">
+                </picture>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="celebration-copy">
+            <h1 class="celebration-title">
+                {% if celebration_name %}Welcome, {{ celebration_name }}!{% else %}Welcome to TRUST Protocol!{% endif %}
+            </h1>
+            <p class="celebration-sub">
+                {% if celebration_role == 'agent' %}
+                Your TRUST Field Agent account is ready.
+                {% else %}
+                Your TRUST Protocol account is ready.
+                {% endif %}
+            </p>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const redirectUrl = "{{ login_redirect_url|escapejs }}";
+            const durationMs = 4000;
+
+            // Silent automatic redirect to login after 4 seconds
+            setTimeout(() => {
+                window.location.replace(redirectUrl);
+            }, durationMs);
+
+            // Animated Fireworks Canvas behind Joseph (rich jewel tones tuned for Butter Cream)
+            const canvas = document.getElementById('tpFireworksCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) return;
+
+            let w = window.innerWidth;
+            let h = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resize() {
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const palette = [
+                '#00B86B', // Rich Spring Green
+                '#D99B16', // Burnished Gold
+                '#2B1129', // Deep Plum
+                '#E11D48', // Festive Crimson Rose
+                '#9333EA', // Royal Plum Violet
+                '#0D9488'  // Vibrant Emerald Teal
+            ];
+
+            const particles = [];
+            const rockets = [];
+            const flashes = [];
+
+            function createBurst(x, y, primaryColor) {
+                const count = 48 + Math.floor(Math.random() * 18);
+                const accentColor = palette[Math.floor(Math.random() * palette.length)];
+                flashes.push({ x, y, radius: 10, maxRadius: 95, alpha: 0.22, color: primaryColor });
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+                    const speed = 2.4 + Math.random() * 5.2;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        prevX: x,
+                        prevY: y,
+                        alpha: 1,
+                        decay: 0.014 + Math.random() * 0.011,
+                        size: 2.2 + Math.random() * 2.2,
+                        color: i % 3 === 0 ? accentColor : primaryColor,
+                        twinkle: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function launchRocket(targetXNorm, targetYNorm) {
+                const tx = (targetXNorm != null ? targetXNorm : (0.14 + Math.random() * 0.72)) * w;
+                const ty = (targetYNorm != null ? targetYNorm : (0.12 + Math.random() * 0.45)) * h;
+                const sx = tx + (Math.random() - 0.5) * 110;
+                const sy = h + 12;
+                const frames = 24 + Math.floor(Math.random() * 12);
+                const color = palette[Math.floor(Math.random() * palette.length)];
+                rockets.push({
+                    x: sx,
+                    y: sy,
+                    vx: (tx - sx) / frames,
+                    vy: (ty - sy) / frames,
+                    life: frames,
+                    color
+                });
+            }
+
+            // Immediate celebratory bursts right behind Joseph on load
+            createBurst(w * 0.34, h * 0.28, '#00B86B');
+            setTimeout(() => createBurst(w * 0.66, h * 0.25, '#D99B16'), 160);
+            setTimeout(() => createBurst(w * 0.50, h * 0.19, '#9333EA'), 340);
+            setTimeout(() => createBurst(w * 0.24, h * 0.42, '#E11D48'), 540);
+            setTimeout(() => createBurst(w * 0.76, h * 0.39, '#0D9488'), 720);
+
+            const launchInterval = setInterval(() => {
+                launchRocket();
+                if (Math.random() > 0.45) {
+                    setTimeout(() => launchRocket(), 140);
+                }
+            }, 380);
+            setTimeout(() => clearInterval(launchInterval), durationMs - 300);
+
+            function animate() {
+                // Smoothly dissolve previous trails without muddying the Butter Cream backdrop
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+                ctx.fillRect(0, 0, w, h);
+                ctx.globalCompositeOperation = 'source-over';
+
+                // Soft burst glow flashes
+                for (let i = flashes.length - 1; i >= 0; i--) {
+                    const f = flashes[i];
+                    f.radius += 5.5;
+                    f.alpha *= 0.85;
+                    if (f.alpha <= 0.015 || f.radius >= f.maxRadius) {
+                        flashes.splice(i, 1);
+                        continue;
+                    }
+                    const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+                    grad.addColorStop(0, f.color);
+                    grad.addColorStop(1, 'rgba(251,245,230,0)');
+                    ctx.save();
+                    ctx.globalAlpha = f.alpha;
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Rising rockets
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    const r = rockets[i];
+                    const prevX = r.x;
+                    const prevY = r.y;
+                    r.x += r.vx;
+                    r.y += r.vy;
+                    r.life -= 1;
+
+                    ctx.save();
+                    ctx.strokeStyle = r.color;
+                    ctx.lineWidth = 2.6;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(prevX, prevY);
+                    ctx.lineTo(r.x, r.y);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    if (r.life <= 0) {
+                        createBurst(r.x, r.y, r.color);
+                        rockets.splice(i, 1);
+                    }
+                }
+
+                // Bursting sparks with gravity & subtle twinkle
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.prevX = p.x;
+                    p.prevY = p.y;
+                    p.vx *= 0.965;
+                    p.vy = p.vy * 0.965 + 0.065;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+                    p.twinkle += 0.25;
+
+                    if (p.alpha <= 0.02) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    const shimmer = 0.76 + 0.24 * Math.sin(p.twinkle);
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha * shimmer);
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = p.size;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(p.prevX, p.prevY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        })();
+    </script>
+</body>
+</html>

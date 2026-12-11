@@ -42,6 +42,7 @@ urlpatterns = [
     path('reset-password/<str:uidb64>/<str:token>/', views.password_reset_confirm_view, name='password_reset_confirm'),
     path('logout/', LogoutView.as_view(next_page='/'), name='logout'),
     path('register/', views.register_view, name='register'),
+    path('register/welcome/', views.register_celebration_view, name='register_celebration'),
     path('landlord/', views.landlord_dashboard, name='landlord_dashboard'),
     path('landlord/dashboard/', views.landlord_dashboard),
     path('landlord/property/add/', views.add_property, name='add_property'),

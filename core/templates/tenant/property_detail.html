@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% load humanize %}
 
 {% block title %}{{ property.title }} in {{ property.location }} | TRUST Protocol{% endblock %}
-{% block meta_description %}View verified details for {{ property.title }} in {{ property.location }}. Features {{ property.bedrooms|default:'0' }} bedrooms, {{ property.bathrooms|default:'0' }} bathrooms. Rent or buy safely with TRUST Protocol escrow.{% endblock %}
+{% block meta_description %}View verified details for {{ property.title }} in {{ property.location }}. Features {{ property.bedrooms|default:'0' }} bedrooms, {{ property.bathrooms|default:'0' }} bathrooms. Rent or buy safely with TRUST
+Protocol escrow.{% endblock %}
 
 {% block extra_css %}
 <script type="application/ld+json">
@@ -172,8 +174,9 @@
 
     .property-gallery-split {
         display: grid;
-        grid-template-columns: 1.4fr 1fr;
-        gap: 1.35rem;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 2rem;
+        align-items: start;
         margin: 0.5rem auto 2rem auto;
         width: min(95vw, 1400px);
         position: relative;
@@ -181,15 +184,23 @@
         transform: translateX(-50%);
     }
 
+    /* Left Column: Main Large Image + Horizontal Selectable Thumbnails Strip */
+    .gallery-showcase-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        min-width: 0;
+    }
+
     /* Main Big Image Container (Left Column) */
     .gallery-main-container {
         position: relative;
         width: 100%;
-        height: 485px;
+        height: 465px;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
-        border: 2px solid rgba(203, 163, 88, 0.4);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+        border: 2px solid rgba(203, 163, 88, 0.35);
         background: #0f172a;
     }
 
@@ -197,90 +208,99 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Mosaic Container (Right Column) */
-    .gallery-mosaic-container {
+    /* Horizontal Thumbnail Strip directly below the Main Image */
+    .gallery-thumbs-strip {
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 1rem;
-        height: 540px;
+        align-items: center;
+        gap: 0.65rem;
+        overflow-x: auto;
+        padding: 0.2rem 0.1rem 0.35rem 0.1rem;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(10, 61, 40, 0.35) transparent;
     }
 
-    /* 7-Tile Mosaic Grid matching user layout */
-    .mosaic-grid-7 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(3, 136px);
-        gap: 0.75rem;
-        height: 460px;
+    .gallery-thumbs-strip::-webkit-scrollbar {
+        height: 5px;
     }
 
-    .mosaic-tile {
-        position: relative;
+    .gallery-thumbs-strip::-webkit-scrollbar-thumb {
+        background: rgba(10, 61, 40, 0.3);
+        border-radius: 999px;
+    }
+
+    .gallery-thumb-btn {
+        flex: 0 0 88px;
+        width: 88px;
+        height: 66px;
+        padding: 0;
         border-radius: 10px;
         overflow: hidden;
         cursor: pointer;
-        border: 2px solid transparent;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 2.5px solid #e2e8f0;
         background: #0f172a;
+        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        opacity: 0.78;
     }
 
-    /* Mosaic 7-Tile Layout Spanning Rules */
-    .mosaic-tile:nth-child(1) {
-        grid-column: 1 / 2;
-        grid-row: 1 / 2;
-    }
-
-    .mosaic-tile:nth-child(2) {
-        grid-column: 1 / 2;
-        grid-row: 2 / 4;
-    }
-
-    .mosaic-tile:nth-child(3) {
-        grid-column: 2 / 3;
-        grid-row: 1 / 3;
-    }
-
-    .mosaic-tile:nth-child(4) {
-        grid-column: 2 / 3;
-        grid-row: 3 / 4;
-    }
-
-    .mosaic-tile:nth-child(5) {
-        grid-column: 3 / 4;
-        grid-row: 1 / 2;
-    }
-
-    .mosaic-tile:nth-child(6) {
-        grid-column: 3 / 4;
-        grid-row: 2 / 3;
-    }
-
-    .mosaic-tile:nth-child(7) {
-        grid-column: 3 / 4;
-        grid-row: 3 / 4;
-    }
-
-    .mosaic-tile img {
+    .gallery-thumb-btn img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.4s ease, opacity 0.3s ease;
+        pointer-events: none;
     }
 
-    .mosaic-tile:hover {
+    .gallery-thumb-btn:hover {
+        opacity: 1;
         border-color: var(--color-gold);
-        transform: scale(1.02);
-        box-shadow: 0 6px 18px rgba(203, 163, 88, 0.4);
-        z-index: 5;
+        transform: translateY(-2px);
     }
 
-    .mosaic-tile:hover img {
-        transform: scale(1.08);
+    .gallery-thumb-btn.is-active {
+        opacity: 1;
+        border-color: #f97316;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+
+    /* Right Column (Option B): Title + Location + Property Price Card with Joseph + Action Buttons */
+    .property-hero-right {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+        min-width: 0;
+    }
+
+    .property-hero-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .property-hero-heading h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 800;
+        color: #1e1b18;
+        line-height: 1.18;
+    }
+
+    .property-hero-heading p {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #57534e;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .property-hero-right .mosaic-action-buttons {
+        max-width: 390px;
+        width: 100%;
     }
 
     /* Lightbox Fullscreen Modal Styling */
@@ -301,8 +321,15 @@
     }
 
     @keyframes fadeInModal {
-        from { opacity: 0; transform: scale(0.98); }
-        to { opacity: 1; transform: scale(1); }
+        from {
+            opacity: 0;
+            transform: scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
     }
 
     .lightbox-backdrop {
@@ -350,7 +377,7 @@
         max-height: 100%;
         object-fit: contain;
         border-radius: 12px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
         cursor: zoom-in;
         user-select: none;
@@ -397,7 +424,7 @@
         font-size: 1rem;
         padding: 0.5rem 1.1rem;
         border-radius: 30px;
-        border: 1px solid rgba(255,255,255,0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         z-index: 100010;
         letter-spacing: 0.05em;
     }
@@ -482,12 +509,12 @@
         z-index: 15;
         cursor: pointer;
         backdrop-filter: blur(6px);
-        border: 1px solid rgba(255,255,255,0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         display: flex;
         align-items: center;
         gap: 0.45rem;
         transition: all 0.25s ease;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .hero-zoom-badge:hover {
@@ -552,15 +579,69 @@
         box-shadow: 0 8px 20px rgba(10, 92, 54, 0.35);
     }
 
-    /* Separate Lower Content Section - Centered beneath top gallery containers */
+    /* Separate Lower Content Section - Aligned flush with top gallery split */
     .content-layout {
         display: grid;
-        grid-template-columns: 1.8fr 1fr;
-        gap: 2.5rem;
-        width: 100%;
-        max-width: 1200px;
-        margin: 2.5rem auto 0 auto;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 2rem;
+        align-items: start;
+        width: min(95vw, 1400px);
+        max-width: none;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 1.75rem auto 0 auto;
         padding-bottom: 3rem;
+        border-top: 1px solid rgba(203, 163, 88, 0.25);
+        padding-top: 1.75rem;
+    }
+
+    .property-details-left {
+        padding-left: 0;
+        min-width: 0;
+    }
+
+    .price-card-with-joseph {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        margin-bottom: 0;
+        position: relative;
+    }
+
+    .price-card-with-joseph .booking-card {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 390px;
+        margin-bottom: 0;
+    }
+
+    .joseph-leaning-wrap {
+        flex: 0 0 auto;
+        width: 142px;
+        margin-left: -18px;
+        position: relative;
+        z-index: 4;
+        pointer-events: none;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .joseph-leaning-wrap picture {
+        display: block;
+        width: 100%;
+        line-height: 0;
+    }
+
+    .joseph-leaning-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+        object-fit: contain;
+        object-position: bottom left;
+        user-select: none;
+        filter: drop-shadow(0 12px 20px rgba(43, 17, 41, 0.16));
     }
 
     .property-title {
@@ -580,11 +661,13 @@
         gap: 1.25rem;
         margin: 2rem 0;
     }
+
     @media (max-width: 992px) {
         .amenities-grid {
             grid-template-columns: repeat(3, 1fr) !important;
         }
     }
+
     @media (max-width: 600px) {
         .amenities-grid {
             grid-template-columns: repeat(2, 1fr) !important;
@@ -684,6 +767,21 @@
         .proximity-grid {
             grid-template-columns: repeat(2, 1fr);
         }
+
+        .joseph-leaning-wrap {
+            width: 96px;
+            margin-left: -12px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .joseph-leaning-wrap {
+            display: none;
+        }
+
+        .price-card-with-joseph .booking-card {
+            max-width: 100%;
+        }
     }
 
     .proximity-section {
@@ -748,32 +846,46 @@
     }
 
     @media (max-width: 1650px) {
-        .property-gallery-split {
+
+        .property-gallery-split,
+        .content-layout {
             width: 100%;
             left: 0;
             transform: none;
         }
     }
 
+    @media (max-width: 1200px) {
+        .joseph-leaning-wrap {
+            width: 112px;
+            margin-left: -14px;
+        }
+    }
+
     @media (max-width: 1080px) {
-        .property-gallery-split {
+
+        .property-gallery-split,
+        .content-layout {
             grid-template-columns: 1fr;
             width: 100%;
             left: 0;
             transform: none;
         }
 
+        .price-card-with-joseph .booking-card {
+            max-width: 440px;
+        }
+
+        .joseph-leaning-wrap {
+            width: 128px;
+        }
+
         .gallery-main-container {
             height: 380px;
         }
 
-        .gallery-mosaic-container {
-            height: auto;
-        }
-
-        .mosaic-grid-7 {
-            height: auto;
-            grid-template-rows: repeat(3, 110px);
+        .property-hero-right .mosaic-action-buttons {
+            max-width: 440px;
         }
     }
 
@@ -783,19 +895,15 @@
             border-radius: 16px !important;
         }
 
-        .gallery-mosaic-container {
-            margin-top: 0.75rem !important;
+        .gallery-thumb-btn {
+            flex: 0 0 70px;
+            width: 70px;
+            height: 54px;
+            border-radius: 8px;
         }
 
-        /* Smaller, compact 7-tile mosaic thumbnails on mobile */
-        .mosaic-grid-7 {
-            height: auto !important;
-            grid-template-rows: repeat(3, 58px) !important;
-            gap: 0.35rem !important;
-        }
-
-        .mosaic-tile {
-            border-radius: 8px !important;
+        .property-hero-heading h1 {
+            font-size: 1.65rem;
         }
 
         .proximity-grid {
@@ -844,89 +952,157 @@
             </a>
         </div>
 
-        <!-- Split Image Section Container -->
+        <!-- Top Split: Left = Large Image + Selectable Thumbnail Strip | Right = Title, Property Price + Joseph Leaning, Actions -->
         <div class="property-gallery-split">
-            <!-- Left Container: Display Section (Shows Hero Image on Page Load, Title Below Image) -->
-            <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                <div class="gallery-main-container" onclick="openLightboxModal(0)" style="position: relative; cursor: zoom-in;" title="Click to view full size">
+            <!-- Left Column: Product-Style Gallery -->
+            <div class="gallery-showcase-col">
+                <div class="gallery-main-container" onclick="openLightboxModal(activeGalleryIndex)"
+                    style="position: relative; cursor: zoom-in;" title="Click to view full size">
                     {% if is_office or property.is_office %}
-                    <span style="position: absolute; top: 1.25rem; right: 1.25rem; background: #047857; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(4, 120, 87, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center;">
+                    <span
+                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #047857; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(4, 120, 87, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center;">
                         Office
                     </span>
                     {% elif property.listing_type == 'sale' or property.price >= 50000000 or 'sale' in property.title|lower or 'estate' in property.title|lower or 'land' in property.title|lower or 'plot' in property.title|lower %}
-                    <span style="position: absolute; top: 1.25rem; right: 1.25rem; background: #2563eb; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span
+                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #2563eb; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
                         <i class="fa-solid fa-tags"></i> For Sale
                     </span>
                     {% else %}
-                    <span style="position: absolute; top: 1.25rem; right: 1.25rem; background: #059669; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span
+                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #059669; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
                         <i class="fa-solid fa-key"></i> For Rent
                     </span>
                     {% endif %}
 
                     {% if property.hero_image %}
-                    <img id="mainGalleryImg" src="{{ property.hero_image.url }}" alt="{{ property.title }} - Featured View"
-                        class="gallery-main-img" style="cursor: zoom-in;" title="Click to view full size">
+                    <img id="mainGalleryImg" src="{{ property.hero_image.url }}"
+                        alt="{{ property.title }} - Featured View" class="gallery-main-img" style="cursor: zoom-in;"
+                        title="Click to view full size">
                     {% else %}
                     <img id="mainGalleryImg"
                         src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
-                        alt="{{ property.title }} - Featured View" class="gallery-main-img" style="cursor: zoom-in;" title="Click to view full size">
+                        alt="{{ property.title }} - Featured View" class="gallery-main-img" style="cursor: zoom-in;"
+                        title="Click to view full size">
                     {% endif %}
                 </div>
 
-                <!-- Property Title & Location Below the Main Image -->
-                <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 0.2rem 0.25rem 0 0.25rem;">
-                    <h1 style="margin: 0; font-size: 1.85rem; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; color: #1e1b18; line-height: 1.2;">
-                        {{ property.title }}
-                    </h1>
-                    <p style="margin: 0; font-size: 1.02rem; font-weight: 600; color: #57534e; display: flex; align-items: center; gap: 0.4rem;">
-                        <i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> {{ property.location }}
-                    </p>
+                <!-- Horizontal Clickable Thumbnail Strip (Hero + Images 1-7) -->
+                <div class="gallery-thumbs-strip" id="propertyThumbsStrip">
+                    <button type="button" class="gallery-thumb-btn is-active" data-thumb-index="0"
+                        aria-label="View main photo">
+                        <img src="{% if property.hero_image %}{{ property.hero_image.url }}{% else %}https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="Main View">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="1" aria-label="View photo 2">
+                        <img src="{% if property.image_1 %}{{ property.image_1.url }}{% else %}https://images.unsplash.com/photo-1502672260266-1c1fe2d93688?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 2">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="2" aria-label="View photo 3">
+                        <img src="{% if property.image_2 %}{{ property.image_2.url }}{% else %}https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 3">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="3" aria-label="View photo 4">
+                        <img src="{% if property.image_3 %}{{ property.image_3.url }}{% else %}https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 4">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="4" aria-label="View photo 5">
+                        <img src="{% if property.image_4 %}{{ property.image_4.url }}{% else %}https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 5">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="5" aria-label="View photo 6">
+                        <img src="{% if property.image_5 %}{{ property.image_5.url }}{% else %}https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 6">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="6" aria-label="View photo 7">
+                        <img src="{% if property.image_6 %}{{ property.image_6.url }}{% else %}https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 7">
+                    </button>
+                    <button type="button" class="gallery-thumb-btn" data-thumb-index="7" aria-label="View photo 8">
+                        <img src="{% if property.image_7 %}{{ property.image_7.url }}{% else %}https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80{% endif %}"
+                            alt="View 8">
+                    </button>
                 </div>
             </div>
 
-            <!-- Right Container: 7-Tile Mosaic Grid & Action Buttons -->
-            <div class="gallery-mosaic-container">
-                <!-- 7-Tile Mosaic Grid matching user layout -->
-                <div class="mosaic-grid-7">
-                    <!-- Tile 1 -->
-                    <div class="mosaic-tile" data-index="1" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_1 %}{{ property.image_1.url }}{% else %}https://images.unsplash.com/photo-1502672260266-1c1fe2d93688?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 1">
+            <!-- Right Column (Option B): Title, Location, Property Price Card + Joseph Leaning, Tour & Map -->
+            <div class="property-hero-right">
+                <div class="property-hero-heading">
+                    <h1>{{ property.title }}</h1>
+                    <p>
+                        <i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> {{ property.location }}
+                    </p>
+                </div>
+
+                <div class="price-card-with-joseph">
+                    <div class="booking-card">
+                        <div class="price-block"
+                            style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                            {% if not property.category == 'bungalow' and not property.category == 'standalone' and not 'sale' in property.title|lower and not 'land' in property.title|lower and not 'plot' in property.title|lower and not 'house' in property.title|lower and not 'villa' in property.title|lower and not 'cottage' in property.title|lower and not 'townhouse' in property.title|lower and property.price < 50000000 %} <span
+                                style="color: var(--color-text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.4rem;">
+                                Monthly Rent</span>
+                                {% else %}
+                                <span
+                                    style="color: var(--color-text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.4rem;">Property
+                                    Price</span>
+                                {% endif %}
+                                <div class="price-main">
+                                    {% if property.price %}
+                                    <div
+                                        style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-body); color: var(--color-emerald-darkest); margin-bottom: 0.2rem;">
+                                        UGX</div>
+                                    <div
+                                        style="font-family: 'Playfair Display', var(--font-heading), Georgia, serif; font-size: 2.2rem; font-weight: 800; color: var(--color-emerald-darkest); line-height: 1.1;">
+                                        {{ property.price|floatformat:0|intcomma }}</div>
+                                    {% else %}
+                                    Custom Price
+                                    {% endif %}
+                                </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            {% if is_office or property.is_office %}
+                            <button type="button" onclick="openOfficeUpgradeModal()" class="btn"
+                                style="width: 100%; font-size: 1.05rem; font-weight: 800; padding: 1rem; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; border-radius: 10px; background: #0284c7; color: #ffffff; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);">
+                                Upgrade Your Business Now
+                            </button>
+                            {% else %}
+                            <form id="book-property-form" action="{% url 'tenant_create_booking' property.id %}"
+                                method="POST">
+                                {% csrf_token %}
+                                <button type="button" id="book-property-btn" class="btn"
+                                    style="width: 100%; font-size: 1.05rem; font-weight: 700; padding: 0.95rem; display: flex; align-items: center; justify-content: center; border: 1px solid #f97316; cursor: pointer; border-radius: 10px; background: #ff9f43; color: #ffffff; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(255, 159, 67, 0.35);">
+                                    Book Property
+                                </button>
+                            </form>
+
+                            <form action="{% url 'tenant_add_favorite' property.id %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn"
+                                    style="width: 100%; font-size: 1rem; font-weight: 700; padding: 0.85rem; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fdba74; color: #9a3412; background: #ffedd5; cursor: pointer; border-radius: 10px; transition: all 0.2s ease;">
+                                    Add to Favorite
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
                     </div>
-                    <!-- Tile 2 -->
-                    <div class="mosaic-tile" data-index="2" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_2 %}{{ property.image_2.url }}{% else %}https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 2">
-                    </div>
-                    <!-- Tile 3 -->
-                    <div class="mosaic-tile" data-index="3" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_3 %}{{ property.image_3.url }}{% else %}https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 3">
-                    </div>
-                    <!-- Tile 4 -->
-                    <div class="mosaic-tile" data-index="4" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_4 %}{{ property.image_4.url }}{% else %}https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 4">
-                    </div>
-                    <!-- Tile 5 -->
-                    <div class="mosaic-tile" data-index="5" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_5 %}{{ property.image_5.url }}{% else %}https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 5">
-                    </div>
-                    <!-- Tile 6 -->
-                    <div class="mosaic-tile" data-index="6" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_6 %}{{ property.image_6.url }}{% else %}https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 6">
-                    </div>
-                    <!-- Tile 7 -->
-                    <div class="mosaic-tile" data-index="7" title="Click to swap display, double-click to view full size">
-                        <img src="{% if property.image_7 %}{{ property.image_7.url }}{% else %}https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80{% endif %}"
-                            alt="Mosaic View 7">
+
+                    <div class="joseph-leaning-wrap" aria-hidden="true">
+                        {% if joseph_leaning_asset and joseph_leaning_asset.image %}
+                        <img src="{{ joseph_leaning_asset.image.url }}" alt="Joseph — TRUST Protocol"
+                            class="joseph-leaning-img" loading="lazy" decoding="async">
+                        {% else %}
+                        <picture>
+                            <source srcset="{% static 'images/joseph/joseph_leaning.webp' %}" type="image/webp">
+                            <img src="{% static 'images/joseph/joseph_leaning.png' %}" alt="Joseph — TRUST Protocol"
+                                class="joseph-leaning-img" loading="lazy" decoding="async">
+                        </picture>
+                        {% endif %}
                     </div>
                 </div>
 
                 {% if not is_office and not property.is_office %}
-                <!-- Right Below Mosaic: Tour Property & View on Map Buttons (Houses Only) -->
+                <!-- Directly Below Property Price Card: Tour Property & View on Map Buttons (Houses Only) -->
                 <div class="mosaic-action-buttons">
                     <a href="{% url 'property_tour' property.id %}" class="mosaic-action-btn-tour">
                         Tour Property
@@ -940,11 +1116,11 @@
             </div>
         </div>
 
-        <!-- Separate Lower Content Section centered beneath both top containers -->
+        <!-- Lower Section: Left = Description & Property Amenities | Right = Proximity to Local Services -->
         <div class="content-layout">
             <!-- Property Details & Overview -->
-            <div>
-                <h3 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--color-emerald-darkest); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--color-gold); text-decoration-thickness: 2.5px; margin-bottom: 1.25rem; margin-top: 0.5rem;">Description</h3>
+            <div class="property-details-left">
+                <h3 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--color-emerald-darkest); margin-bottom: 1.25rem; margin-top: 0;">Description</h3>
                 <div style="font-size: 1rem; line-height: 1.7; color: var(--color-text-dark); margin-bottom: 2rem;">
                     {% if property.description %}
                     {{ property.description|linebreaksbr }}
@@ -953,7 +1129,7 @@
                     {% endif %}
                 </div>
 
-                <h3 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--color-emerald-darkest); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--color-gold); text-decoration-thickness: 2.5px; margin-bottom: 1.25rem; margin-top: 2.5rem;">Property Amenities</h3>
+                <h3 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--color-emerald-darkest); margin-bottom: 1.25rem; margin-top: 2.25rem;">Property Amenities</h3>
 
                 <div class="amenities-grid">
                     {% if property.bedrooms and property.bedrooms > 0 and not is_office and not property.is_office %}
@@ -976,89 +1152,47 @@
 
                 {% if property.category == 'shared_office' %}
                 <!-- Other Shared Costs Section (Shared Office Only) -->
-                <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 4px 15px rgba(4, 120, 87, 0.06);">
-                    <h3 style="margin: 0 0 1.25rem 0; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: #166534; border-bottom: 1px dashed #a7f3d0; padding-bottom: 0.6rem;">
+                <div
+                    style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 4px 15px rgba(4, 120, 87, 0.06);">
+                    <h3
+                        style="margin: 0 0 1.25rem 0; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: #166534; border-bottom: 1px dashed #a7f3d0; padding-bottom: 0.6rem;">
                         Other Shared Costs
                     </h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem;">
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem;">
                         <div>
-                            <span style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">Electricity Cost</span>
+                            <span
+                                style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">Electricity
+                                Cost</span>
                             <span style="font-size: 0.98rem; font-weight: 800; color: #064e3b;">{{ property.electricity_cost|default:"Included in Rent" }}</span>
                         </div>
 
                         <div>
-                            <span style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">Water Cost</span>
+                            <span
+                                style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">Water
+                                Cost</span>
                             <span style="font-size: 0.98rem; font-weight: 800; color: #064e3b;">{{ property.water_cost|default:"Included in Rent" }}</span>
                         </div>
 
                         <div>
-                            <span style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">WiFi Internet Cost</span>
+                            <span
+                                style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #15803d; display: block; margin-bottom: 0.25rem;">WiFi
+                                Internet Cost</span>
                             <span style="font-size: 0.98rem; font-weight: 800; color: #064e3b;">{{ property.wifi_cost|default:"Free High-Speed WiFi" }}</span>
                         </div>
                     </div>
                 </div>
                 {% endif %}
-
             </div>
 
-            <!-- Booking & Proximity Sidebar -->
-            <aside class="content-sidebar">
-                <div class="booking-card">
-                    <div class="price-block"
-                        style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
-                        {% if not property.category == 'bungalow' and not property.category == 'standalone' and not 'sale' in property.title|lower and not 'land' in property.title|lower and not 'plot' in property.title|lower and not 'house' in property.title|lower and not 'villa' in property.title|lower and not 'cottage' in property.title|lower and not 'townhouse' in property.title|lower and property.price < 50000000 %}
-                        <span style="color: var(--color-text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.4rem;">Monthly Rent</span>
-                        {% else %}
-                        <span style="color: var(--color-text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.4rem;">Property Price</span>
-                        {% endif %}
-                        <div class="price-main">
-                            {% if property.price %}
-                            <div
-                                style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-body); color: var(--color-emerald-darkest); margin-bottom: 0.2rem;">
-                                UGX</div>
-                            <div
-                                style="font-family: 'Playfair Display', var(--font-heading), Georgia, serif; font-size: 2.2rem; font-weight: 800; color: var(--color-emerald-darkest); line-height: 1.1;">
-                                {{ property.price|floatformat:0|intcomma }}</div>
-                            {% else %}
-                            Custom Price
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        {% if is_office or property.is_office %}
-                        <button type="button" onclick="openOfficeUpgradeModal()" class="btn"
-                            style="width: 100%; font-size: 1.05rem; font-weight: 800; padding: 1rem; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; border-radius: 10px; background: #0284c7; color: #ffffff; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);">
-                            Upgrade Your Business Now
-                        </button>
-                        {% else %}
-                        <form id="book-property-form" action="{% url 'tenant_create_booking' property.id %}"
-                            method="POST">
-                            {% csrf_token %}
-                            <button type="button" id="book-property-btn" class="btn"
-                                style="width: 100%; font-size: 1.05rem; font-weight: 700; padding: 0.95rem; display: flex; align-items: center; justify-content: center; border: 1px solid #f97316; cursor: pointer; border-radius: 10px; background: #ff9f43; color: #ffffff; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(255, 159, 67, 0.35);">
-                                Book Property
-                            </button>
-                        </form>
-
-                        <form action="{% url 'tenant_add_favorite' property.id %}" method="POST">
-                            {% csrf_token %}
-                            <button type="submit" class="btn"
-                                style="width: 100%; font-size: 1rem; font-weight: 700; padding: 0.85rem; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fdba74; color: #9a3412; background: #ffedd5; cursor: pointer; border-radius: 10px; transition: all 0.2s ease;">
-                                Add to Favorite
-                            </button>
-                        </form>
-                        {% endif %}
-                    </div>
-                </div>
-
+            <!-- Lower Right Column: Proximity to Local Services -->
+            <aside class="content-sidebar" style="position: static !important;">
                 {% if not is_office and not property.is_office %}
-                <!-- Proximity to Local Services directly below Booking Card (Houses Only) -->
-                <div class="proximity-section" style="margin-top: 1.25rem; border-top: none; padding-top: 0;">
-                    <h3 style="font-family: var(--font-heading); margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--color-emerald-darkest); font-weight: 700;">
+                <div class="proximity-section" style="margin-top: 0; border-top: none; padding-top: 0;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--color-emerald-darkest); margin-bottom: 1.25rem; margin-top: 0;">
                         Proximity to Local Services
                     </h3>
-                    <div class="proximity-grid" style="grid-template-columns: repeat(2, 1fr); gap: 0.45rem;">
+                    <div class="proximity-grid" style="grid-template-columns: repeat(2, 1fr); gap: 0.65rem;">
                         {% for proximity in property_proximities %}
                         <div class="proximity-card">
                             <div class="proximity-icon-title">
@@ -1068,7 +1202,8 @@
                             <div class="proximity-value">{{ proximity.distance_km }} KM</div>
                         </div>
                         {% empty %}
-                        <div style="grid-column: 1 / -1; text-align: center; color: var(--color-text-muted); padding: 0.5rem 0; font-size: 0.8rem;">
+                        <div
+                            style="grid-column: 1 / -1; color: var(--color-text-muted); padding: 0.5rem 0; font-size: 0.92rem;">
                             No local proximity services configured for this property address.
                         </div>
                         {% endfor %}
@@ -1078,54 +1213,56 @@
             </aside>
         </div>
 
-        <!-- Properties in the Same Area / Price Range -->
-        {% if similar_properties %}
-        <div style="width: 100%; max-width: 100%; position: relative; margin-top: 2rem; padding: 1.25rem 0 0 0; border-top: 2px dashed rgba(203, 163, 88, 0.35); box-sizing: border-box;">
-            <div style="width: min(94vw, 1400px); margin: 0 auto 1rem auto;">
-                <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-emerald-darkest); margin: 0; font-weight: 700;">
-                    {% if is_office or property.is_office %}Offices in the Same Area{% else %}Properties in the Same Area{% endif %}
-                </h3>
-            </div>
-            <div class="similar-scroll-row" style="padding: 0 1rem 0 1rem;">
-                {% for sim in similar_properties %}
-                <a href="/property/{{ sim.id }}/" class="property-card" style="flex: 0 0 280px; width: 280px; min-width: 280px; max-width: 280px; scroll-snap-align: start; color: inherit; text-decoration: none; border-radius: 14px; overflow: hidden; background: #ffffff; border: 1px solid rgba(203, 163, 88, 0.25); box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: all 0.3s ease;">
-                    <div style="position: relative; height: 140px; overflow: hidden;">
-                        {% if sim.category == 'shared_office' or 'shared' in sim.title|lower or 'desk' in sim.title|lower %}
-                        <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">Shared Office</span>
-                        {% elif sim.category == 'private_office' or 'office' in sim.title|lower %}
-                        <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">Private Office</span>
-                        {% elif sim.is_for_sale or sim.listing_type == 'sale' %}
-                        <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">For Sale</span>
-                        {% else %}
-                        <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">For Rent</span>
-                        {% endif %}
-
-                        {% if sim.hero_image %}
-                        <img src="{{ sim.hero_image.url }}" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% else %}
-                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% endif %}
-                    </div>
-                    <div style="padding: 0.65rem 0.85rem; background: #ffffff; border-bottom: 1px solid #f1f5f9;">
-                        <h4 style="font-size: 0.92rem; font-weight: 700; margin: 0; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sim.title }}</h4>
-                    </div>
-                    <div style="padding: 0.65rem 0.85rem; background: var(--color-emerald-darkest); color: #ffffff; margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem;">
-                        <div style="display: flex; align-items: center; gap: 0.3rem;">
-                            <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.85);">UGX</span>
-                            <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 800; color: #ffffff;">
-                                {% if sim.price %}{{ sim.price|floatformat:0|intcomma }}{% if sim.is_for_sale or sim.listing_type == 'sale' %}{% else %} / mo{% endif %}{% else %}Custom Pricing{% endif %}
-                            </span>
-                        </div>
-                        <div style="font-size: 0.78rem; color: var(--color-gold); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; border-top: 1px solid rgba(203, 163, 88, 0.3); padding-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                            <i class="fa-solid fa-location-dot" style="font-size: 0.75rem;"></i> {{ sim.location|default:'Kampala, Uganda' }}
-                        </div>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
     </div>
+
+    <!-- Properties in the Same Area / Price Range (Full Width) -->
+    {% if similar_properties %}
+    <div style="width: 100%; max-width: 100%; position: relative; margin-top: 2rem; padding: 1.75rem 2rem 2.25rem 2rem; border-top: 2px dashed rgba(203, 163, 88, 0.35); box-sizing: border-box;">
+        <div style="width: 100%; margin: 0 0 1.15rem 0;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-emerald-darkest); margin: 0; font-weight: 700;">
+                {% if is_office or property.is_office %}Offices in the Same Area{% else %}Properties in the Same Area{% endif %}
+            </h3>
+        </div>
+        <div class="similar-scroll-row" style="padding: 0 0 0.75rem 0;">
+            {% for sim in similar_properties %}
+            <a href="/property/{{ sim.id }}/" class="property-card"
+                style="flex: 0 0 280px; width: 280px; min-width: 280px; max-width: 280px; scroll-snap-align: start; color: inherit; text-decoration: none; border-radius: 14px; overflow: hidden; background: #ffffff; border: 1px solid rgba(203, 163, 88, 0.25); box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: all 0.3s ease;">
+                <div style="position: relative; height: 140px; overflow: hidden;">
+                    {% if sim.category == 'shared_office' or 'shared' in sim.title|lower or 'desk' in sim.title|lower %}
+                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">Shared Office</span>
+                    {% elif sim.category == 'private_office' or 'office' in sim.title|lower %}
+                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">Private Office</span>
+                    {% elif sim.is_for_sale or sim.listing_type == 'sale' %}
+                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">For Sale</span>
+                    {% else %}
+                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">For Rent</span>
+                    {% endif %}
+
+                    {% if sim.hero_image %}
+                    <img src="{{ sim.hero_image.url }}" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% endif %}
+                </div>
+                <div style="padding: 0.65rem 0.85rem; background: #ffffff; border-bottom: 1px solid #f1f5f9;">
+                    <h4 style="font-size: 0.92rem; font-weight: 700; margin: 0; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sim.title }}</h4>
+                </div>
+                <div style="padding: 0.65rem 0.85rem; background: var(--color-emerald-darkest); color: #ffffff; margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem;">
+                    <div style="display: flex; align-items: center; gap: 0.3rem;">
+                        <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.85);">UGX</span>
+                        <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 800; color: #ffffff;">
+                            {% if sim.price %}{{ sim.price|floatformat:0|intcomma }}{% if sim.is_for_sale or sim.listing_type == 'sale' %}{% else %} / mo{% endif %}{% else %}Custom Pricing{% endif %}
+                        </span>
+                    </div>
+                    <div style="font-size: 0.78rem; color: var(--color-gold); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; border-top: 1px solid rgba(203, 163, 88, 0.3); padding-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        <i class="fa-solid fa-location-dot" style="font-size: 0.75rem;"></i> {{ sim.location|default:'Kampala, Uganda' }}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 </div>
 
 <script>
@@ -1301,7 +1438,9 @@
                 <h3
                     style="margin: 0; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.5px; color: #ffffff !important;">
                     Physical Inspection</h3>
-                <small style="opacity: 0.92; color: #e2e8f0; display: block; margin-top: 0.3rem; font-size: 0.95rem; font-weight: 500;">TRUST Safety and Standard Policy</small>
+                <small
+                    style="opacity: 0.92; color: #e2e8f0; display: block; margin-top: 0.3rem; font-size: 0.95rem; font-weight: 500;">TRUST
+                    Safety and Standard Policy</small>
             </div>
         </div>
 
@@ -1314,13 +1453,15 @@
             <div
                 style="background: #fffdf5; border-left: 4px solid var(--color-gold); padding: 1rem 1.15rem; border-radius: 6px; margin-bottom: 1.75rem;">
                 <span style="font-size: 0.95rem; color: #854d0e; line-height: 1.55; display: block; font-weight: 500;">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 1.05rem;"></i> <strong>Non-Refundable Policy:</strong> Booking
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 1.05rem;"></i> <strong>Non-Refundable
+                        Policy:</strong> Booking
                     fees and escrow security deposits are strictly non-refundable once committed.
                 </span>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                <form action="{% url 'tenant_create_booking' property.id %}" method="POST" style="margin: 0; width: 100%;">
+                <form action="{% url 'tenant_create_booking' property.id %}" method="POST"
+                    style="margin: 0; width: 100%;">
                     {% csrf_token %}
                     <button type="submit" id="btn-proceed-booking" class="btn btn-gold"
                         style="width: 100%; padding: 0.95rem; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border: none; cursor: pointer; border-radius: 8px;">
@@ -1382,18 +1523,21 @@
         <button type="button" class="lightbox-close-btn" onclick="closeLightboxModal()" title="Close (Esc)">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        
+
         <div class="lightbox-counter" id="lightboxCounter">1 / 8</div>
 
-        <button type="button" class="lightbox-nav-btn prev" onclick="prevLightboxImage(event)" title="Previous (Left Arrow)">
+        <button type="button" class="lightbox-nav-btn prev" onclick="prevLightboxImage(event)"
+            title="Previous (Left Arrow)">
             <i class="fa-solid fa-chevron-left"></i>
         </button>
 
         <div class="lightbox-img-wrapper" onclick="toggleLightboxZoom(event)">
-            <img id="lightboxActiveImg" src="" alt="Property Image Full View" class="lightbox-img" title="Click to zoom in / out">
+            <img id="lightboxActiveImg" src="" alt="Property Image Full View" class="lightbox-img"
+                title="Click to zoom in / out">
         </div>
 
-        <button type="button" class="lightbox-nav-btn next" onclick="nextLightboxImage(event)" title="Next (Right Arrow)">
+        <button type="button" class="lightbox-nav-btn next" onclick="nextLightboxImage(event)"
+            title="Next (Right Arrow)">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
 
@@ -1405,282 +1549,314 @@
 </div>
 {% endblock %}
 
-    {% block extra_js %}
-    <script>
-        // Lightbox Modal & Image Gallery Zoom Navigation
-        const propertyGalleryImages = [
-            {% if property.hero_image %}"{{ property.hero_image.url }}"{% else %}"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_1 %}"{{ property.image_1.url }}"{% else %}"https://images.unsplash.com/photo-1502672260266-1c1fe2d93688?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_2 %}"{{ property.image_2.url }}"{% else %}"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_3 %}"{{ property.image_3.url }}"{% else %}"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_4 %}"{{ property.image_4.url }}"{% else %}"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_5 %}"{{ property.image_5.url }}"{% else %}"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_6 %}"{{ property.image_6.url }}"{% else %}"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"{% endif %},
-            {% if property.image_7 %}"{{ property.image_7.url }}"{% else %}"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"{% endif %}
-        ];
+{% block extra_js %}
+<script>
+    // Lightbox Modal & Image Gallery Zoom Navigation
+    const propertyGalleryImages = [
+        {% if property.hero_image %}"{{ property.hero_image.url }}"{% else %}"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_1 %}"{{ property.image_1.url }}"{% else %}"https://images.unsplash.com/photo-1502672260266-1c1fe2d93688?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_2 %}"{{ property.image_2.url }}"{% else %}"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_3 %}"{{ property.image_3.url }}"{% else %}"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_4 %}"{{ property.image_4.url }}"{% else %}"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_5 %}"{{ property.image_5.url }}"{% else %}"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_6 %}"{{ property.image_6.url }}"{% else %}"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"{% endif %},
+        {% if property.image_7 %}"{{ property.image_7.url }}"{% else %}"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"{% endif %}
+    ];
 
-        let currentLightboxIndex = 0;
+    let currentLightboxIndex = 0;
+    let activeGalleryIndex = 0;
 
-        function openLightboxModal(index = 0) {
-            currentLightboxIndex = index;
-            const modal = document.getElementById('propertyLightboxModal');
-            if (!modal) return;
-            
-            renderLightboxThumbs();
-            showLightboxImage(currentLightboxIndex);
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+    function openLightboxModal(index = 0) {
+        currentLightboxIndex = index;
+        const modal = document.getElementById('propertyLightboxModal');
+        if (!modal) return;
+
+        renderLightboxThumbs();
+        showLightboxImage(currentLightboxIndex);
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightboxModal() {
+        const modal = document.getElementById('propertyLightboxModal');
+        if (!modal) return;
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+        const activeImg = document.getElementById('lightboxActiveImg');
+        if (activeImg) activeImg.classList.remove('zoomed');
+    }
+
+    function showLightboxImage(index) {
+        if (index < 0) index = propertyGalleryImages.length - 1;
+        if (index >= propertyGalleryImages.length) index = 0;
+        currentLightboxIndex = index;
+
+        const activeImg = document.getElementById('lightboxActiveImg');
+        const counter = document.getElementById('lightboxCounter');
+
+        if (activeImg) {
+            activeImg.style.opacity = '0.3';
+            activeImg.classList.remove('zoomed');
+            setTimeout(() => {
+                activeImg.src = propertyGalleryImages[currentLightboxIndex];
+                activeImg.style.opacity = '1';
+            }, 90);
         }
 
-        function closeLightboxModal() {
-            const modal = document.getElementById('propertyLightboxModal');
-            if (!modal) return;
-            modal.style.display = 'none';
-            document.body.style.overflow = '';
-            const activeImg = document.getElementById('lightboxActiveImg');
-            if (activeImg) activeImg.classList.remove('zoomed');
+        if (counter) {
+            counter.innerText = `${currentLightboxIndex + 1} / ${propertyGalleryImages.length}`;
         }
 
-        function showLightboxImage(index) {
-            if (index < 0) index = propertyGalleryImages.length - 1;
-            if (index >= propertyGalleryImages.length) index = 0;
-            currentLightboxIndex = index;
-
-            const activeImg = document.getElementById('lightboxActiveImg');
-            const counter = document.getElementById('lightboxCounter');
-
-            if (activeImg) {
-                activeImg.style.opacity = '0.3';
-                activeImg.classList.remove('zoomed');
-                setTimeout(() => {
-                    activeImg.src = propertyGalleryImages[currentLightboxIndex];
-                    activeImg.style.opacity = '1';
-                }, 90);
-            }
-
-            if (counter) {
-                counter.innerText = `${currentLightboxIndex + 1} / ${propertyGalleryImages.length}`;
-            }
-
-            // Highlight active thumbnail
-            const thumbs = document.querySelectorAll('.lightbox-thumb');
-            thumbs.forEach((t, i) => {
-                if (i === currentLightboxIndex) {
-                    t.classList.add('active');
-                    t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                } else {
-                    t.classList.remove('active');
-                }
-            });
-        }
-
-        function nextLightboxImage(e) {
-            if (e) e.stopPropagation();
-            showLightboxImage(currentLightboxIndex + 1);
-        }
-
-        function prevLightboxImage(e) {
-            if (e) e.stopPropagation();
-            showLightboxImage(currentLightboxIndex - 1);
-        }
-
-        function toggleLightboxZoom(e) {
-            if (e) e.stopPropagation();
-            const activeImg = document.getElementById('lightboxActiveImg');
-            if (activeImg) {
-                activeImg.classList.toggle('zoomed');
-            }
-        }
-
-        function renderLightboxThumbs() {
-            const thumbsBar = document.getElementById('lightboxThumbsBar');
-            if (!thumbsBar) return;
-            thumbsBar.innerHTML = '';
-            propertyGalleryImages.forEach((src, idx) => {
-                const img = document.createElement('img');
-                img.src = src;
-                img.className = `lightbox-thumb ${idx === currentLightboxIndex ? 'active' : ''}`;
-                img.alt = `Thumbnail ${idx + 1}`;
-                img.onclick = (e) => {
-                    e.stopPropagation();
-                    showLightboxImage(idx);
-                };
-                thumbsBar.appendChild(img);
-            });
-        }
-
-        // Keyboard Shortcuts for Lightbox Navigation
-        document.addEventListener('keydown', function (e) {
-            const modal = document.getElementById('propertyLightboxModal');
-            if (modal && modal.style.display !== 'none') {
-                if (e.key === 'ArrowRight') {
-                    nextLightboxImage();
-                } else if (e.key === 'ArrowLeft') {
-                    prevLightboxImage();
-                } else if (e.key === 'Escape') {
-                    closeLightboxModal();
-                }
+        const thumbs = document.querySelectorAll('.lightbox-thumb');
+        thumbs.forEach((t, i) => {
+            if (i === currentLightboxIndex) {
+                t.classList.add('active');
+                t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } else {
+                t.classList.remove('active');
             }
         });
+    }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const mainImg = document.getElementById('mainGalleryImg');
-            const mosaicTiles = document.querySelectorAll('.mosaic-tile');
+    function nextLightboxImage(e) {
+        if (e) e.stopPropagation();
+        showLightboxImage(currentLightboxIndex + 1);
+    }
 
-            if (mainImg && mosaicTiles.length > 0) {
-                mosaicTiles.forEach((tile, index) => {
-                    tile.addEventListener('click', function (e) {
-                        const tileImg = this.querySelector('img');
-                        if (!tileImg) return;
+    function prevLightboxImage(e) {
+        if (e) e.stopPropagation();
+        showLightboxImage(currentLightboxIndex - 1);
+    }
 
-                        const currentMainSrc = mainImg.src;
-                        const clickedTileSrc = tileImg.src;
+    function toggleLightboxZoom(e) {
+        if (e) e.stopPropagation();
+        const activeImg = document.getElementById('lightboxActiveImg');
+        if (activeImg) {
+            activeImg.classList.toggle('zoomed');
+        }
+    }
 
-                        if (currentMainSrc === clickedTileSrc) {
-                            openLightboxModal(index + 1);
-                            return;
-                        }
+    function renderLightboxThumbs() {
+        const thumbsBar = document.getElementById('lightboxThumbsBar');
+        if (!thumbsBar) return;
+        thumbsBar.innerHTML = '';
+        propertyGalleryImages.forEach((src, idx) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.className = `lightbox-thumb ${idx === currentLightboxIndex ? 'active' : ''}`;
+            img.alt = `Thumbnail ${idx + 1}`;
+            img.onclick = (e) => {
+                e.stopPropagation();
+                showLightboxImage(idx);
+            };
+            thumbsBar.appendChild(img);
+        });
+    }
 
-                        // 2-Way Image Swap Animation
-                        mainImg.style.opacity = '0.25';
-                        tileImg.style.opacity = '0.25';
+    // Keyboard Shortcuts for Lightbox Navigation
+    document.addEventListener('keydown', function (e) {
+        const modal = document.getElementById('propertyLightboxModal');
+        if (modal && modal.style.display !== 'none') {
+            if (e.key === 'ArrowRight') {
+                nextLightboxImage();
+            } else if (e.key === 'ArrowLeft') {
+                prevLightboxImage();
+            } else if (e.key === 'Escape') {
+                closeLightboxModal();
+            }
+        }
+    });
 
-                        setTimeout(() => {
-                            mainImg.src = clickedTileSrc;
-                            tileImg.src = currentMainSrc;
+    document.addEventListener('DOMContentLoaded', function () {
+        const mainImg = document.getElementById('mainGalleryImg');
+        const thumbBtns = document.querySelectorAll('.gallery-thumb-btn');
 
-                            mainImg.style.opacity = '1';
-                            tileImg.style.opacity = '1';
-                        }, 140);
-                    });
+        if (mainImg && thumbBtns.length > 0) {
+            thumbBtns.forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.getAttribute('data-thumb-index') || '0', 10);
+                    const nextSrc = propertyGalleryImages[idx];
+                    if (!nextSrc) return;
+
+                    if (idx === activeGalleryIndex) {
+                        openLightboxModal(idx);
+                        return;
+                    }
+
+                    activeGalleryIndex = idx;
+                    thumbBtns.forEach(b => b.classList.remove('is-active'));
+                    this.classList.add('is-active');
+
+                    mainImg.style.opacity = '0.35';
+                    setTimeout(() => {
+                        mainImg.src = nextSrc;
+                        mainImg.style.opacity = '1';
+                    }, 110);
                 });
-            }
-        });
-    </script>
+            });
+        }
+    });
+</script>
 
-    {% if is_office or property.is_office %}
-    <!-- Office Upgrade Application Modal -->
-    <div id="officeUpgradeModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;">
-        <div style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 650px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; animation: modalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); margin: auto;">
-            <div style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+{% if is_office or property.is_office %}
+<!-- Office Upgrade Application Modal -->
+<div id="officeUpgradeModal" class="modal-backdrop"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;">
+    <div
+        style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 650px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; animation: modalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); margin: auto;">
+        <div
+            style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #ffffff;">Upgrade Your Business Now
+                </h3>
+                <p style="margin: 0; font-size: 0.82rem; opacity: 0.9;">Corporate Space Application for {{ property.title }}</p>
+            </div>
+            <button type="button" onclick="closeOfficeUpgradeModal()"
+                style="background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;">
+                &times;
+            </button>
+        </div>
+
+        <form action="{% url 'submit_office_application' property.id %}" method="POST" enctype="multipart/form-data"
+            style="padding: 1.75rem;">
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
                 <div>
-                    <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #ffffff;">Upgrade Your Business Now</h3>
-                    <p style="margin: 0; font-size: 0.82rem; opacity: 0.9;">Corporate Space Application for {{ property.title }}</p>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Company / Business Name *
+                    </label>
+                    <input type="text" name="company_name" required class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
                 </div>
-                <button type="button" onclick="closeOfficeUpgradeModal()" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;">
-                    &times;
-                </button>
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Business Registration Number (BRN) *
+                    </label>
+                    <input type="text" name="brn" required class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+                </div>
             </div>
 
-            <form action="{% url 'submit_office_application' property.id %}" method="POST" enctype="multipart/form-data" style="padding: 1.75rem;">
-                {% csrf_token %}
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Company / Business Name *
-                        </label>
-                        <input type="text" name="company_name" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Business Registration Number (BRN) *
-                        </label>
-                        <input type="text" name="brn" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Contact Person Name *
-                        </label>
-                        <input type="text" name="contact_person" value="{% if user.is_authenticated %}{{ user.first_name }} {{ user.last_name }}{% endif %}" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Work Email Address *
-                        </label>
-                        <input type="email" name="email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Phone Number *
-                        </label>
-                        <input type="text" name="phone" value="{% if user.is_authenticated %}{{ user.profile.phone }}{% endif %}" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Industry / Business Sector
-                        </label>
-                        <input type="text" name="industry" class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Number of Staff / Desks
-                        </label>
-                        <input type="number" name="number_of_staff" min="1" max="1000" class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Target Move-In Date
-                        </label>
-                        <input type="date" name="preferred_move_in" class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 1rem;">
-                    <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                        Company Description
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Contact Person Name *
                     </label>
-                    <textarea name="description" rows="2" class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.88rem;"></textarea>
+                    <input type="text" name="contact_person"
+                        value="{% if user.is_authenticated %}{{ user.first_name }} {{ user.last_name }}{% endif %}"
+                        required class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
                 </div>
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Work Email Address *
+                    </label>
+                    <input type="email" name="email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}"
+                        required class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+                </div>
+            </div>
 
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Certificate of Registration (PDF)
-                        </label>
-                        <input type="file" name="cert_doc" accept=".pdf" class="form-control" style="width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.82rem;">
-                    </div>
-                    <div>
-                        <label style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
-                            Company Logo (Image)
-                        </label>
-                        <input type="file" name="company_logo" accept="image/*" class="form-control" style="width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.82rem;">
-                    </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Phone Number *
+                    </label>
+                    <input type="text" name="phone"
+                        value="{% if user.is_authenticated %}{{ user.profile.phone }}{% endif %}" required
+                        class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
                 </div>
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Industry / Business Sector
+                    </label>
+                    <input type="text" name="industry" class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+                </div>
+            </div>
 
-                <div style="background: rgba(2, 132, 199, 0.06); padding: 0.85rem 1rem; border-radius: 8px; border-left: 4px solid #0284c7; font-size: 0.82rem; color: #0369a1; margin-bottom: 1.5rem;">
-                    Submitting this application will redirect you to the <strong>UGX 100,000 Office Booking Fee</strong> payment gateway. Once paid, this property will be reserved and unlisted for 2 days.
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Number of Staff / Desks
+                    </label>
+                    <input type="number" name="number_of_staff" min="1" max="1000" class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
                 </div>
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Target Move-In Date
+                    </label>
+                    <input type="date" name="preferred_move_in" class="form-control"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+                </div>
+            </div>
 
-                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button type="button" onclick="closeOfficeUpgradeModal()" class="btn btn-outline" style="padding: 0.75rem 1.5rem; font-weight: 700; border-radius: 8px;">
-                        Cancel
-                    </button>
-                    <button type="submit" class="btn" style="padding: 0.75rem 1.75rem; font-weight: 800; background: #0284c7; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
-                        Pay UGX 100,000 & Reserve
-                    </button>
+            <div style="margin-bottom: 1rem;">
+                <label
+                    style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                    Company Description
+                </label>
+                <textarea name="description" rows="2" class="form-control"
+                    style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.88rem;"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Certificate of Registration (PDF)
+                    </label>
+                    <input type="file" name="cert_doc" accept=".pdf" class="form-control"
+                        style="width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.82rem;">
                 </div>
-            </form>
-        </div>
+                <div>
+                    <label
+                        style="font-size: 0.82rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">
+                        Company Logo (Image)
+                    </label>
+                    <input type="file" name="company_logo" accept="image/*" class="form-control"
+                        style="width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.82rem;">
+                </div>
+            </div>
+
+            <div
+                style="background: rgba(2, 132, 199, 0.06); padding: 0.85rem 1rem; border-radius: 8px; border-left: 4px solid #0284c7; font-size: 0.82rem; color: #0369a1; margin-bottom: 1.5rem;">
+                Submitting this application will redirect you to the <strong>UGX 100,000 Office Booking Fee</strong>
+                payment gateway. Once paid, this property will be reserved and unlisted for 2 days.
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button type="button" onclick="closeOfficeUpgradeModal()" class="btn btn-outline"
+                    style="padding: 0.75rem 1.5rem; font-weight: 700; border-radius: 8px;">
+                    Cancel
+                </button>
+                <button type="submit" class="btn"
+                    style="padding: 0.75rem 1.75rem; font-weight: 800; background: #0284c7; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
+                    Pay UGX 100,000 & Reserve
+                </button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <script>
+<script>
         function openOfficeUpgradeModal() {
-            const modal = document.getElementById("officeUpgradeModal");
+       s    = document.getElementById("officeUpg        
             if (modal) modal.style.display = "flex";
-        }
-        function closeOfficeUpgradeModal() {
-            const modal = document.getElementById("officeUpgradeModal");
+               unction closeOfficeUpgradeModal() {
+         on     = document.getElementById("officeUpg        
             if (modal) modal.style.display = "none";
         }
-    </script>
-    {% endif %}
-    {% endblock %}
+</script>
+{% endif %}
+{% endblock %}
