@@ -319,23 +319,24 @@
             </div>
         </header>
         
-        <!-- Toast Notification system injection -->
+        <!-- Toast Notification system injection (Top Center) -->
         {% if messages %}
-        <div id="toast-container" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem; max-width: 380px; pointer-events: none;">
+        <div id="toast-container" style="position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(460px, calc(100vw - 2rem)); pointer-events: none;">
             {% for message in messages %}
             <div class="toast-msg" data-type="{{ message.tags }}"
                  style="pointer-events: all;
+                        width: 100%;
                         display: flex;
                         align-items: center;
                         gap: 0.75rem;
                         padding: 0.9rem 1.2rem;
                         border-radius: var(--radius-md);
-                        border-left: 4px solid {% if message.tags == 'error' %}#ef4444{% elif message.tags == 'success' %}#10b981{% else %}#f59e0b{% endif %};
-                        background: {% if message.tags == 'error' %}rgba(254,242,242,0.97){% elif message.tags == 'success' %}rgba(236,253,245,0.97){% else %}rgba(255,251,235,0.97){% endif %};
-                        box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+                        border: 1px solid rgba(43, 17, 41, 0.08);
+                        background: {% if message.tags == 'error' %}rgba(254,242,242,0.98){% elif message.tags == 'success' %}rgba(236,253,245,0.98){% else %}rgba(255,251,235,0.98){% endif %};
+                        box-shadow: 0 12px 32px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
                         backdrop-filter: blur(12px);
                         font-size: 0.9rem;
-                        font-weight: 500;
+                        font-weight: 600;
                         color: {% if message.tags == 'error' %}#991b1b{% elif message.tags == 'success' %}#065f46{% else %}#92400e{% endif %};
                         animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;">
                 <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"
@@ -349,8 +350,8 @@
         </div>
         <style>
             @keyframes toast-in {
-                from { opacity: 0; transform: translateX(60px) scale(0.95); }
-                to   { opacity: 1; transform: translateX(0)   scale(1); }
+                from { opacity: 0; transform: translateY(-22px) scale(0.96); }
+                to   { opacity: 1; transform: translateY(0)     scale(1); }
             }
         </style>
         <script>
@@ -359,9 +360,9 @@
                     if (toast.dataset.type !== 'error') {
                         setTimeout(() => {
                             toast.style.opacity = '0';
-                            toast.style.transform = 'translateX(60px) scale(0.95)';
-                            toast.style.transition = 'opacity 0.4s, transform 0.4s';
-                            setTimeout(() => toast.remove(), 400);
+                            toast.style.transform = 'translateY(-22px) scale(0.96)';
+                            toast.style.transition = 'opacity 0.35s, transform 0.35s';
+                            setTimeout(() => toast.remove(), 350);
                         }, 3000);
                     }
                 });

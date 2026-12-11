@@ -417,8 +417,20 @@
                         <button type="submit" class="btn btn-outline-gold" style="width: 100%; text-align: center; display: block;">Logout</button>
                     </form>
                     {% else %}
-                    <a href="/login/" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 1rem; background: var(--color-gold); border: 1.5px solid var(--color-gold); color: #041a11; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 1rem; width: 100%;">
-                        <i class="fa-solid fa-right-to-bracket"></i> Login/Register
+                    <a href="/login/" aria-label="Account — Login or Register" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: 1.5px solid var(--color-gold); color: var(--color-gold); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.98rem; width: 100%;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <defs>
+                                <clipPath id="tpAccountClipMobile">
+                                    <circle cx="12" cy="12" r="9.4"/>
+                                </clipPath>
+                            </defs>
+                            <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.9"/>
+                            <g clip-path="url(#tpAccountClipMobile)">
+                                <circle cx="12" cy="9.1" r="3.45" fill="currentColor"/>
+                                <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z" fill="currentColor"/>
+                            </g>
+                        </svg>
+                        <span>Account</span>
                     </a>
                     {% endif %}
                 </li>
@@ -433,8 +445,22 @@
                     <button type="submit" class="btn btn-outline-gold" style="padding: 0.65rem 1.25rem;">Logout</button>
                 </form>
                 {% else %}
-                <a href="/login/" class="btn btn-gold" style="padding: 0.6rem 1.35rem; font-weight: 700; font-size: 0.95rem; text-decoration: none; border-radius: 8px;">
-                    Login/Register
+                <a href="/login/" class="nav-account-icon-link" title="Login / Register" aria-label="Login or Register"
+                   style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: var(--color-gold); text-decoration: none; transition: transform 0.2s ease, opacity 0.2s ease;"
+                   onmouseover="this.style.transform='scale(1.08)'; this.style.opacity='0.9';"
+                   onmouseout="this.style.transform='scale(1)'; this.style.opacity='1';">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <defs>
+                            <clipPath id="tpAccountClipDesktop">
+                                <circle cx="12" cy="12" r="9.4"/>
+                            </clipPath>
+                        </defs>
+                        <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.85"/>
+                        <g clip-path="url(#tpAccountClipDesktop)">
+                            <circle cx="12" cy="9.1" r="3.45" fill="currentColor"/>
+                            <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z" fill="currentColor"/>
+                        </g>
+                    </svg>
                 </a>
                 {% endif %}
             </div>
@@ -444,26 +470,27 @@
     <!-- Main Content -->
     <main>
         {% if messages %}
-        <!-- Toast Notification System -->
-        <div id="toast-container" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem; max-width: 380px; pointer-events: none;">
+        <!-- Toast Notification System (Top Center) -->
+        <div id="toast-container" style="position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(460px, calc(100vw - 2rem)); pointer-events: none;">
             {% for message in messages %}
             <div class="toast-msg" data-type="{{ message.tags }}"
                  style="pointer-events: all;
+                        width: 100%;
                         display: flex;
                         align-items: center;
                         gap: 0.75rem;
                         padding: 0.9rem 1.2rem;
                         border-radius: var(--radius-md);
-                        border-left: 4px solid {% if message.tags == 'error' %}#ef4444{% elif message.tags == 'success' %}#10b981{% else %}#f59e0b{% endif %};
-                        background: {% if message.tags == 'error' %}rgba(254,242,242,0.97){% elif message.tags == 'success' %}rgba(236,253,245,0.97){% else %}rgba(255,251,235,0.97){% endif %};
-                        box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+                        border: 1px solid rgba(43, 17, 41, 0.08);
+                        background: {% if message.tags == 'error' %}rgba(254,242,242,0.98){% elif message.tags == 'success' %}rgba(236,253,245,0.98){% else %}rgba(255,251,235,0.98){% endif %};
+                        box-shadow: 0 12px 32px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
                         backdrop-filter: blur(12px);
                         font-family: var(--font-body);
                         font-size: 0.9rem;
-                        font-weight: 500;
+                        font-weight: 600;
                         color: {% if message.tags == 'error' %}#991b1b{% elif message.tags == 'success' %}#065f46{% else %}#92400e{% endif %};
                         animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                        transition: opacity 0.4s ease, transform 0.4s ease;">
+                        transition: opacity 0.35s ease, transform 0.35s ease;">
                 <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"
                    style="font-size: 1.1rem; flex-shrink: 0; color: {% if message.tags == 'error' %}#ef4444{% elif message.tags == 'success' %}#10b981{% else %}#f59e0b{% endif %};"></i>
                 <span style="flex: 1; line-height: 1.4;">{{ message }}</span>
@@ -477,16 +504,16 @@
         </div>
         <style>
             @keyframes toast-in {
-                from { opacity: 0; transform: translateX(60px) scale(0.95); }
-                to   { opacity: 1; transform: translateX(0)   scale(1); }
+                from { opacity: 0; transform: translateY(-22px) scale(0.96); }
+                to   { opacity: 1; transform: translateY(0)     scale(1); }
             }
         </style>
         <script>
             function dismissToast(el) {
                 if (!el) return;
                 el.style.opacity = '0';
-                el.style.transform = 'translateX(60px) scale(0.95)';
-                setTimeout(() => el.remove(), 400);
+                el.style.transform = 'translateY(-22px) scale(0.96)';
+                setTimeout(() => el.remove(), 350);
             }
             document.addEventListener('DOMContentLoaded', function () {
                 // Mobile Hamburger Navbar Toggle
