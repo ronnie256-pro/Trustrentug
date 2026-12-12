@@ -970,32 +970,268 @@ Protocol escrow.{% endblock %}
         }
     }
 
+    /* Listing Status Tag (Hero Image) */
+    .pd-listing-tag {
+        position: absolute;
+        top: 0.85rem;
+        right: 0.85rem;
+        z-index: 15;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.26rem 0.62rem;
+        border-radius: 4px;
+        font-family: var(--font-body);
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .pd-listing-tag.is-sale {
+        background: #2B1129;
+        color: #FFFDF8;
+    }
+
+    .pd-listing-tag.is-rent {
+        background: #00D67F;
+        color: #2B1129;
+    }
+
+    .pd-listing-tag.is-office {
+        background: #2B1129;
+        color: #FFFDF8;
+    }
+
+    /* Properties in the Same Area Section */
+    .similar-area-section {
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+        margin-top: 2rem;
+        padding: 1.75rem 2rem 2.25rem 2rem;
+        border-top: 1px solid #E5D9C3;
+        box-sizing: border-box;
+    }
+
+    .similar-area-heading {
+        font-family: var(--font-heading);
+        font-size: 1.45rem;
+        color: #2B1129;
+        margin: 0 0 1.1rem 0;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+    }
+
     /* Single Row Horizontal Scroll for Similar Properties */
     .similar-scroll-row {
         display: flex;
         justify-content: flex-start;
         align-items: stretch;
-        gap: 1.25rem;
+        gap: 1rem;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        padding-bottom: 1rem;
+        padding: 0 0 0.75rem 0;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
-        scrollbar-color: var(--color-emerald-darkest) rgba(203, 163, 88, 0.15);
+        scrollbar-color: #2B1129 rgba(43, 17, 41, 0.12);
     }
 
     .similar-scroll-row::-webkit-scrollbar {
-        height: 6px;
+        height: 5px;
     }
 
     .similar-scroll-row::-webkit-scrollbar-track {
-        background: rgba(203, 163, 88, 0.15);
-        border-radius: 9999px;
+        background: rgba(43, 17, 41, 0.08);
+        border-radius: 4px;
     }
 
     .similar-scroll-row::-webkit-scrollbar-thumb {
-        background: var(--color-emerald-darkest);
-        border-radius: 9999px;
+        background: #2B1129;
+        border-radius: 4px;
+    }
+
+    .similar-card {
+        flex: 0 0 232px;
+        width: 232px;
+        min-width: 232px;
+        max-width: 232px;
+        scroll-snap-align: start;
+        color: inherit;
+        text-decoration: none;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #FFFFFF;
+        border: 1px solid #E5D9C3;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .similar-card:hover {
+        border-color: #2B1129;
+        transform: translateY(-2px);
+    }
+
+    .similar-card-media {
+        position: relative;
+        height: 128px;
+        overflow: hidden;
+        background: #F2E8D5;
+    }
+
+    .similar-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .similar-card-tag {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 5;
+        font-size: 0.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.16rem 0.45rem;
+        border-radius: 4px;
+        line-height: 1.2;
+    }
+
+    .similar-card-tag.is-sale,
+    .similar-card-tag.is-office {
+        background: #2B1129;
+        color: #FFFDF8;
+    }
+
+    .similar-card-tag.is-rent {
+        background: #00D67F;
+        color: #2B1129;
+    }
+
+    .similar-card-body {
+        padding: 0.72rem 0.8rem 0.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+        flex: 1;
+        background: #FFFFFF;
+    }
+
+    .similar-card-title {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin: 0;
+        color: #2B1129;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .similar-card-price {
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: #2B1129;
+        display: flex;
+        align-items: baseline;
+        gap: 0.24rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .similar-card-currency {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #5A4257;
+        text-transform: uppercase;
+    }
+
+    .similar-card-loc {
+        font-size: 0.75rem;
+        color: #5A4257;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: 0.05rem;
+    }
+
+    @media (max-width: 640px) {
+        .pd-listing-tag {
+            top: 0.55rem;
+            right: 0.55rem;
+            padding: 0.18rem 0.48rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.06em;
+            border-radius: 4px;
+        }
+
+        .similar-area-section {
+            margin-top: 1.35rem;
+            padding: 1.25rem 1rem 1.65rem 1rem;
+        }
+
+        .similar-area-heading {
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .similar-scroll-row {
+            gap: 0.7rem;
+            padding-bottom: 0.25rem;
+            scrollbar-width: none;
+        }
+
+        .similar-scroll-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .similar-card {
+            flex: 0 0 168px;
+            width: 168px;
+            min-width: 168px;
+            max-width: 168px;
+            border-radius: 8px;
+        }
+
+        .similar-card-media {
+            height: 100px;
+        }
+
+        .similar-card-tag {
+            top: 6px;
+            right: 6px;
+            font-size: 0.54rem;
+            padding: 0.14rem 0.38rem;
+            border-radius: 3px;
+        }
+
+        .similar-card-body {
+            padding: 0.55rem 0.62rem 0.65rem;
+            gap: 0.2rem;
+        }
+
+        .similar-card-title {
+            font-size: 0.8rem;
+        }
+
+        .similar-card-price {
+            font-size: 0.78rem;
+        }
+
+        .similar-card-currency {
+            font-size: 0.62rem;
+        }
+
+        .similar-card-loc {
+            font-size: 0.68rem;
+        }
     }
 </style>
 {% endblock %}
@@ -1017,20 +1253,11 @@ Protocol escrow.{% endblock %}
                 <div class="gallery-main-container" onclick="openLightboxModal(activeGalleryIndex)"
                     style="position: relative; cursor: zoom-in;" title="Click to view full size">
                     {% if is_office or property.is_office %}
-                    <span
-                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #047857; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(4, 120, 87, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center;">
-                        Office
-                    </span>
+                    <span class="pd-listing-tag is-office">Office</span>
                     {% elif property.listing_type == 'sale' or property.price >= 50000000 or 'sale' in property.title|lower or 'estate' in property.title|lower or 'land' in property.title|lower or 'plot' in property.title|lower %}
-                    <span
-                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #2563eb; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
-                        <i class="fa-solid fa-tags"></i> For Sale
-                    </span>
+                    <span class="pd-listing-tag is-sale">For Sale</span>
                     {% else %}
-                    <span
-                        style="position: absolute; top: 1.25rem; right: 1.25rem; background: #059669; color: #ffffff; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 1.15rem; border-radius: 30px; z-index: 15; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4); border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 0.35rem;">
-                        <i class="fa-solid fa-key"></i> For Rent
-                    </span>
+                    <span class="pd-listing-tag is-rent">For Rent</span>
                     {% endif %}
 
                     {% if property.hero_image %}
@@ -1289,46 +1516,41 @@ Protocol escrow.{% endblock %}
 
     <!-- Properties in the Same Area / Price Range (Full Width) -->
     {% if similar_properties %}
-    <div style="width: 100%; max-width: 100%; position: relative; margin-top: 2rem; padding: 1.75rem 2rem 2.25rem 2rem; border-top: 2px dashed rgba(203, 163, 88, 0.35); box-sizing: border-box;">
-        <div style="width: 100%; margin: 0 0 1.15rem 0;">
-            <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-emerald-darkest); margin: 0; font-weight: 700;">
-                {% if is_office or property.is_office %}Offices in the Same Area{% else %}Properties in the Same Area{% endif %}
-            </h3>
-        </div>
-        <div class="similar-scroll-row" style="padding: 0 0 0.75rem 0;">
+    <div class="similar-area-section">
+        <h3 class="similar-area-heading">
+            {% if is_office or property.is_office %}Offices in the Same Area{% else %}Properties in the Same Area{% endif %}
+        </h3>
+        <div class="similar-scroll-row">
             {% for sim in similar_properties %}
-            <a href="/property/{{ sim.id }}/" class="property-card"
-                style="flex: 0 0 280px; width: 280px; min-width: 280px; max-width: 280px; scroll-snap-align: start; color: inherit; text-decoration: none; border-radius: 14px; overflow: hidden; background: #ffffff; border: 1px solid rgba(203, 163, 88, 0.25); box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: all 0.3s ease;">
-                <div style="position: relative; height: 140px; overflow: hidden;">
+            <a href="/property/{{ sim.id }}/" class="similar-card">
+                <div class="similar-card-media">
                     {% if sim.category == 'shared_office' or 'shared' in sim.title|lower or 'desk' in sim.title|lower %}
-                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">Shared Office</span>
+                    <span class="similar-card-tag is-office">Shared Office</span>
                     {% elif sim.category == 'private_office' or 'office' in sim.title|lower %}
-                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">Private Office</span>
+                    <span class="similar-card-tag is-office">Private Office</span>
                     {% elif sim.is_for_sale or sim.listing_type == 'sale' %}
-                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #0284c7; color: #ffffff; border-radius: 6px; font-weight: 800;">For Sale</span>
+                    <span class="similar-card-tag is-sale">For Sale</span>
                     {% else %}
-                    <span style="position: absolute; top: 8px; right: 8px; z-index: 5; font-size: 0.65rem; padding: 0.18rem 0.55rem; background: #047857; color: #ffffff; border-radius: 6px; font-weight: 800;">For Rent</span>
+                    <span class="similar-card-tag is-rent">For Rent</span>
                     {% endif %}
 
                     {% if sim.hero_image %}
-                    <img src="{{ sim.hero_image.url }}" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="{{ sim.hero_image.url }}" alt="{{ sim.title }}">
                     {% else %}
-                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="{{ sim.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="{{ sim.title }}">
                     {% endif %}
                 </div>
-                <div style="padding: 0.65rem 0.85rem; background: #ffffff; border-bottom: 1px solid #f1f5f9;">
-                    <h4 style="font-size: 0.92rem; font-weight: 700; margin: 0; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sim.title }}</h4>
-                </div>
-                <div style="padding: 0.65rem 0.85rem; background: var(--color-emerald-darkest); color: #ffffff; margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem;">
-                    <div style="display: flex; align-items: center; gap: 0.3rem;">
-                        <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.85);">UGX</span>
-                        <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 800; color: #ffffff;">
-                            {% if sim.price %}{{ sim.price|floatformat:0|intcomma }}{% if sim.is_for_sale or sim.listing_type == 'sale' %}{% else %} / mo{% endif %}{% else %}Custom Pricing{% endif %}
-                        </span>
+                <div class="similar-card-body">
+                    <h4 class="similar-card-title">{{ sim.title }}</h4>
+                    <div class="similar-card-price">
+                        {% if sim.price %}
+                        <span class="similar-card-currency">UGX</span>
+                        <span>{{ sim.price|floatformat:0|intcomma }}{% if sim.is_for_sale or sim.listing_type == 'sale' %}{% else %} / mo{% endif %}</span>
+                        {% else %}
+                        <span>Custom Pricing</span>
+                        {% endif %}
                     </div>
-                    <div style="font-size: 0.78rem; color: var(--color-gold); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; border-top: 1px solid rgba(203, 163, 88, 0.3); padding-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        <i class="fa-solid fa-location-dot" style="font-size: 0.75rem;"></i> {{ sim.location|default:'Kampala, Uganda' }}
-                    </div>
+                    <div class="similar-card-loc">{{ sim.location|default:'Kampala, Uganda' }}</div>
                 </div>
             </a>
             {% endfor %}

@@ -1,449 +1,447 @@
 {% extends "base.html" %}
 
-{% block title %}How Escrow Works | Rental Verification & Lease Escrow | TRUST{% endblock %}
+{% block title %}How Escrow Works | Rental Verification & Lease Escrow | TRUST Protocol{% endblock %}
 {% block meta_description %}Understand how TRUST Protocol protects your rental payments using escrow, physical agent property inspection, and title verification.{% endblock %}
 
 {% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-    /* Timeline Container & Central Line */
-    .timeline {
-        position: relative;
-        max-width: 1100px;
-        margin: 6rem auto;
-        padding: 0 2rem;
-    }
-    .timeline::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 2px;
-        background: linear-gradient(180deg, rgba(203, 163, 88, 0.1) 0%, var(--color-gold) 50%, rgba(203, 163, 88, 0.1) 100%);
-        transform: translateX(-50%);
+  :root {
+    --tp-cream: #FBF5E6;
+    --tp-cream-soft: #FFFDF8;
+    --tp-plum: #2B1129;
+    --tp-plum-muted: #5A4257;
+    --tp-spring: #00D67F;
+    --tp-spring-dark: #00A863;
+    --tp-border: #E2D6C0;
+    --tp-font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --tp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--tp-cream) !important;
+    color: var(--tp-plum) !important;
+    font-family: var(--tp-font-body) !important;
+  }
+
+  .tp-doc-page {
+    background-color: var(--tp-cream);
+    color: var(--tp-plum);
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .tp-doc-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+  }
+
+  /* Header */
+  .tp-doc-header {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    padding: 2rem 0 1.85rem;
+    text-align: center;
+  }
+
+  .tp-doc-header h1 {
+    font-family: var(--tp-font-head);
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--tp-cream-soft) !important;
+    margin: 0;
+  }
+
+  /* Sections */
+  .tp-doc-section {
+    padding: 2.25rem 0;
+    border-bottom: 1px solid var(--tp-border);
+  }
+
+  .tp-doc-section:last-of-type {
+    border-bottom: none;
+  }
+
+  .tp-section-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .tp-section-head h2 {
+    font-family: var(--tp-font-head);
+    font-size: 1.42rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.3rem 0;
+  }
+
+  .tp-section-head p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--tp-plum-muted);
+    margin: 0;
+    max-width: 680px;
+  }
+
+  /* 5-Step Escrow Grid (2x2 + full-width 5th) */
+  .tp-std-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .tp-std-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    border-radius: 6px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tp-std-card.is-full {
+    grid-column: 1 / -1;
+  }
+
+  .tp-std-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--tp-border);
+  }
+
+  .tp-std-num {
+    font-family: var(--tp-font-head);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--tp-spring-dark);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .tp-std-card h3 {
+    font-family: var(--tp-font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .tp-std-body {
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--tp-plum-muted);
+    margin: 0 0 0.85rem 0;
+  }
+
+  .tp-std-body:last-child {
+    margin-bottom: 0;
+  }
+
+  .tp-std-body strong {
+    color: var(--tp-plum);
+    font-weight: 700;
+  }
+
+  .tp-std-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .tp-std-card.is-full .tp-std-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tp-std-list li {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--tp-plum-muted);
+    padding-left: 0.95rem;
+    position: relative;
+  }
+
+  .tp-std-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.52rem;
+    width: 5px;
+    height: 5px;
+    background-color: var(--tp-spring-dark);
+  }
+
+  .tp-std-list li strong {
+    display: block;
+    color: var(--tp-plum);
+    font-weight: 700;
+    margin-bottom: 0.12rem;
+  }
+
+  .tp-note {
+    background-color: var(--tp-cream);
+    border-left: 3px solid var(--tp-plum);
+    padding: 0.78rem 1rem;
+    margin-top: 0.95rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--tp-plum);
+  }
+
+  /* 3-Column Benefits Grid */
+  .tp-ben-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .tp-ben-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    border-radius: 6px;
+    padding: 1.4rem 1.45rem;
+  }
+
+  .tp-ben-card.is-plum {
+    background-color: var(--tp-plum);
+    border-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+  }
+
+  .tp-ben-card h3 {
+    font-family: var(--tp-font-head);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.85rem 0;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--tp-border);
+  }
+
+  .tp-ben-card.is-plum h3 {
+    color: var(--tp-cream-soft) !important;
+    border-bottom-color: rgba(251, 245, 230, 0.18);
+  }
+
+  .tp-ben-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .tp-ben-list li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--tp-plum-muted);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .tp-ben-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 5px;
+    height: 5px;
+    background-color: var(--tp-plum);
+  }
+
+  .tp-ben-card.is-plum .tp-ben-list li {
+    color: rgba(251, 245, 230, 0.86);
+  }
+
+  .tp-ben-card.is-plum .tp-ben-list li::before {
+    background-color: var(--tp-spring);
+  }
+
+  @media (max-width: 900px) {
+    .tp-std-grid,
+    .tp-std-card.is-full .tp-std-list,
+    .tp-ben-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Timeline Items Alternating */
-    .timeline-item {
-        position: relative;
-        margin-bottom: 6rem;
-        width: 50%;
-        display: flex;
-        justify-content: flex-end;
+    .tp-std-card.is-full {
+      grid-column: auto;
     }
-    .timeline-item:nth-child(odd) {
-        left: 0;
-        padding-right: 4rem;
-    }
-    .timeline-item:nth-child(even) {
-        left: 50%;
-        padding-left: 4rem;
-        justify-content: flex-start;
+  }
+
+  @media (max-width: 600px) {
+    .tp-doc-wrap {
+      padding: 0 1rem;
     }
 
-    /* Badge holding the number */
-    .timeline-badge {
-        position: absolute;
-        top: 15px;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: var(--color-emerald-darkest);
-        border: 2px solid var(--color-gold);
-        color: var(--color-gold);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-heading);
-        font-size: 1.35rem;
-        font-weight: 700;
-        z-index: 10;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-        transition: all 0.4s ease;
-    }
-    .timeline-item:nth-child(odd) .timeline-badge {
-        right: -28px;
-    }
-    .timeline-item:nth-child(even) .timeline-badge {
-        left: -28px;
+    .tp-doc-header {
+      padding: 1.55rem 0 1.45rem;
     }
 
-    /* Timeline Cards */
-    .timeline-card {
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        border-radius: 16px;
-        padding: 3rem;
-        width: 100%;
-        max-width: 480px;
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: var(--shadow-sm);
-        position: relative;
-    }
-    .timeline-card:hover {
-        transform: translateY(-8px);
-        border-color: var(--color-gold);
-        box-shadow: 0 20px 40px rgba(10, 61, 40, 0.06), 0 1px 3px rgba(203, 163, 88, 0.1);
-    }
-    .timeline-item:hover .timeline-badge {
-        background: var(--color-gold);
-        color: var(--color-emerald-darkest);
-        transform: scale(1.1) rotate(5deg);
+    .tp-doc-section {
+      padding: 1.65rem 0;
     }
 
-    .timeline-card-icon {
-        font-size: 2.25rem;
-        color: var(--color-gold);
-        margin-bottom: 1.5rem;
+    .tp-std-card,
+    .tp-ben-card {
+      padding: 1.15rem 1.15rem;
     }
-    .timeline-card-step {
-        font-family: var(--font-body);
-        font-weight: 700;
-        color: var(--color-gold);
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-    .timeline-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 1.25rem;
-        color: var(--color-emerald-darkest);
-    }
-    .timeline-card p {
-        font-size: 0.95rem;
-        color: var(--color-text-muted);
-        line-height: 1.7;
-    }
-    .timeline-card ul {
-        list-style: none;
-        padding: 0;
-        margin-top: 1rem;
-    }
-    .timeline-card ul li {
-        font-size: 0.92rem;
-        color: var(--color-text-muted);
-        margin-bottom: 0.5rem;
-        position: relative;
-        padding-left: 1.5rem;
-    }
-    .timeline-card ul li::before {
-        content: "\f00c";
-        font-family: 'Font Awesome 6 Free';
-        font-weight: 900;
-        position: absolute;
-        left: 0;
-        color: var(--color-gold);
-    }
-
-    /* Benefits Section Grid */
-    .escrow-benefits-section {
-        padding: 8rem 0;
-        background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg-base) 100%);
-        border-top: 1px solid var(--color-border);
-    }
-    .benefits-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem;
-        margin-top: 5rem;
-    }
-    .benefit-card {
-        background: rgba(255, 255, 255, 0.85);
-        border: 1px solid var(--color-border);
-        border-radius: 16px;
-        padding: 3.5rem 2.5rem;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        display: flex;
-        flex-direction: column;
-    }
-    .benefit-card:hover {
-        border-color: var(--color-gold);
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(10, 61, 40, 0.05);
-    }
-    .benefit-card.highlight {
-        background: linear-gradient(145deg, var(--color-emerald-darkest) 0%, var(--color-emerald-dark) 100%);
-        border-color: var(--color-emerald-light);
-        color: white;
-    }
-    .benefit-card.highlight h3 {
-        color: white;
-    }
-    .benefit-card.highlight p,
-    .benefit-card.highlight .benefit-list li {
-        color: rgba(255, 255, 255, 0.75);
-    }
-    .benefit-card.highlight .benefit-icon {
-        color: var(--color-gold);
-    }
-    .benefit-icon {
-        font-size: 2.75rem;
-        color: var(--color-emerald);
-        margin-bottom: 2rem;
-    }
-    .benefit-card h3 {
-        font-size: 1.6rem;
-        margin-bottom: 1.5rem;
-        font-family: var(--font-heading);
-    }
-    .benefit-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    .benefit-list li {
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 1.25rem;
-        position: relative;
-        padding-left: 2rem;
-        color: var(--color-text-muted);
-    }
-    .benefit-list li::before {
-        content: '\f058';
-        font-family: 'Font Awesome 6 Free';
-        font-weight: 900;
-        position: absolute;
-        left: 0;
-        top: 2px;
-        color: var(--color-gold);
-        font-size: 1.1rem;
-    }
-
-    /* Responsive Timeline Adjustments */
-    @media (max-width: 992px) {
-        .benefits-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-    @media (max-width: 768px) {
-        .timeline::before {
-            left: 30px;
-        }
-        .timeline-item {
-            width: 100%;
-            left: 0 !important;
-            padding-left: 5.5rem !important;
-            padding-right: 0 !important;
-            justify-content: flex-start;
-            margin-bottom: 4rem;
-        }
-        .timeline-item:nth-child(odd) .timeline-badge,
-        .timeline-item:nth-child(even) .timeline-badge {
-            left: 2px;
-            right: auto;
-        }
-        .timeline-card {
-            max-width: 100%;
-        }
-    }
+  }
 </style>
 {% endblock %}
 
 {% block content %}
-
-<!-- 1. Premium Hero -->
-<section class="premium-hero">
-    <div class="container">
-        <div class="hero-grid">
-            <div class="hero-text reveal">
-                <span class="premium-kicker">Secure Escrow Engine</span>
-                <h1 class="hero-title">How Escrow Works on <span>TRUST Protocol</span></h1>
-                <p class="hero-subtitle">
-                    Escrow is the safety engine of TRUST Protocol. It protects both tenants and landlords by ensuring that money is only released when the property, the landlord, and the move‑in are fully verified.
-                </p>
-            </div>
-            <div></div>
-        </div>
+<div class="tp-doc-page">
+  <header class="tp-doc-header">
+    <div class="tp-doc-wrap">
+      <h1>How Escrow Works on TRUST Protocol</h1>
     </div>
-</section>
+  </header>
 
-<!-- 2. Alternate Timeline Flow -->
-<section style="padding: 8rem 0; background-color: var(--color-bg-base);">
-    <div class="container">
-        <div class="text-center reveal">
-            <span class="premium-kicker">The Verified Process</span>
-            <h2 class="premium-heading">Step-by-Step Security Pipeline</h2>
-            <p class="premium-lead" style="max-width: 650px; margin: 0 auto;">
-                A rigorous, automated, and legally-binding mechanism that eliminates transactional risk for landlords and tenants.
+  <section class="tp-doc-section">
+    <div class="tp-doc-wrap">
+      <div class="tp-std-grid">
+        <article class="tp-std-card">
+          <div>
+            <div class="tp-std-head">
+              <span class="tp-std-num">01</span>
+              <h3>Tenant Pays Into Escrow</h3>
+            </div>
+            <p class="tp-std-body">
+              The tenant pays the required rent period—whether 1 month, 3 months, 6 months, or a full year—plus the security deposit into a secure escrow account.
             </p>
-        </div>
+          </div>
+          <div class="tp-note">
+            No cash is handed over, no direct mobile money transfers to strangers, and no risk of paying a fake landlord.
+          </div>
+        </article>
 
-        <div class="timeline">
-            <!-- Step 1 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-badge">1</div>
-                <div class="timeline-card">
-                    <div class="timeline-card-icon"><i class="fa-solid fa-vault"></i></div>
-                    <span class="timeline-card-step">Phase 01</span>
-                    <h3>Tenant Pays Into Escrow</h3>
-                    <p>
-                        The tenant pays the required rent period — whether 1 month, 3 months, 6 months, or a full year — plus the security deposit into a secure escrow account.
-                    </p>
-                    <p style="margin-top: 0.75rem; font-weight: 500; color: var(--color-emerald-light);">
-                        <i class="fa-solid fa-circle-xmark"></i> No cash is handed over. No direct mobile money transfers. No risk of paying a fake landlord.
-                    </p>
-                </div>
+        <article class="tp-std-card">
+          <div>
+            <div class="tp-std-head">
+              <span class="tp-std-num">02</span>
+              <h3>Property Is Physically Vetted</h3>
             </div>
-
-            <!-- Step 2 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-badge">2</div>
-                <div class="timeline-card">
-                    <div class="timeline-card-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                    <span class="timeline-card-step">Phase 02</span>
-                    <h3>Property Is Physically Vetted</h3>
-                    <p>
-                        A TRUST‑certified inspector visits the property to physically inspect its parameters and verify details.
-                    </p>
-                    <ul>
-                        <li>Confirm the house exists</li>
-                        <li>Verify the landlord is the real owner</li>
-                        <li>Audit condition against listing</li>
-                        <li>Ensure no hidden issues or misrepresentations</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-badge">3</div>
-                <div class="timeline-card">
-                    <div class="timeline-card-icon"><i class="fa-solid fa-id-card-clip"></i></div>
-                    <span class="timeline-card-step">Phase 03</span>
-                    <h3>Landlord Identity Is Verified</h3>
-                    <p>
-                        Before any listing goes live, the landlord's credentials and identity details are matched and validated against the national database.
-                    </p>
-                    <p style="margin-top: 0.75rem; font-weight: 500; color: var(--color-emerald-light);">
-                        <i class="fa-solid fa-shield-halved"></i> This strictly prevents criminals from listing properties they do not own.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-badge">4</div>
-                <div class="timeline-card">
-                    <div class="timeline-card-icon"><i class="fa-solid fa-key"></i></div>
-                    <span class="timeline-card-step">Phase 04</span>
-                    <h3>Tenant Confirms Move‑In</h3>
-                    <p>
-                        Once the inspection reports are approved, keys are handed over, and the tenant successfully moves in, they tap <strong>"Confirm Move‑In"</strong> on the platform.
-                    </p>
-                    <p style="margin-top: 0.75rem; font-style: italic; color: var(--color-text-muted);">
-                        This explicit digital confirmation triggers the final automated steps in the financial pipeline.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Step 5 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-badge">5</div>
-                <div class="timeline-card">
-                    <div class="timeline-card-icon"><i class="fa-solid fa-circle-dollar-to-slot"></i></div>
-                    <span class="timeline-card-step">Phase 05</span>
-                    <h3>Escrow Releases Payment</h3>
-                    <p>
-                        Upon move-in confirmation:
-                    </p>
-                    <ul>
-                        <li>Rent is released to the landlord</li>
-                        <li>The security deposit remains safely held in escrow until the end of the tenancy</li>
-                        <li>Both parties receive digital receipts and a verified contract</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 3. Why Escrow Matters -->
-<section class="escrow-benefits-section">
-    <div class="container">
-        <div class="text-center reveal">
-            <span class="premium-kicker">Absolute Protection</span>
-            <h2 class="premium-heading">Why Escrow Matters</h2>
-            <p class="premium-lead" style="max-width: 600px; margin: 0 auto;">
-                A modern framework designed to guarantee transparency, eliminate disputes, and protect property capital.
+            <p class="tp-std-body">
+              A TRUST-certified inspector visits the property on-site to verify every listing detail:
             </p>
-        </div>
+            <ul class="tp-std-list">
+              <li>Confirm the property physically exists at the stated location.</li>
+              <li>Verify the landlord is the legitimate owner or authorized manager.</li>
+              <li>Audit physical condition and amenities against the listing.</li>
+              <li>Ensure there are no hidden defects or misrepresentations.</li>
+            </ul>
+          </div>
+        </article>
 
-        <div class="benefits-grid">
-            <!-- Tenants -->
-            <div class="benefit-card reveal">
-                <div class="benefit-icon"><i class="fa-solid fa-user-shield"></i></div>
-                <h3>For Tenants</h3>
-                <ul class="benefit-list">
-                    <li>Your money is protected until you physically enter and verify the property.</li>
-                    <li>No paying strangers directly.</li>
-                    <li>Zero risk of losing money to fake landlords.</li>
-                </ul>
+        <article class="tp-std-card">
+          <div>
+            <div class="tp-std-head">
+              <span class="tp-std-num">03</span>
+              <h3>Landlord Identity Is Verified</h3>
             </div>
+            <p class="tp-std-body">
+              Before any listing goes live, the landlord's identity and ownership credentials are matched and validated against national identification records.
+            </p>
+          </div>
+          <div class="tp-note">
+            Prevents unauthorized individuals from listing properties they do not own.
+          </div>
+        </article>
 
-            <!-- Landlords -->
-            <div class="benefit-card reveal delay-1">
-                <div class="benefit-icon"><i class="fa-solid fa-user-check"></i></div>
-                <h3>For Landlords</h3>
-                <ul class="benefit-list">
-                    <li>Guaranteed payment immediately after tenant move‑in.</li>
-                    <li>No risk of tenants disappearing after booking.</li>
-                    <li>Verified tenants and documented transaction records.</li>
-                </ul>
+        <article class="tp-std-card">
+          <div>
+            <div class="tp-std-head">
+              <span class="tp-std-num">04</span>
+              <h3>Tenant Confirms Move-In</h3>
             </div>
+            <p class="tp-std-body">
+              Once inspection reports are approved, keys are handed over, and the tenant successfully moves in, they select <strong>Confirm Move-In</strong> on the platform.
+            </p>
+          </div>
+          <div class="tp-note">
+            This recorded digital confirmation triggers the release stage of the escrow pipeline.
+          </div>
+        </article>
 
-            <!-- Both -->
-            <div class="benefit-card highlight reveal delay-2">
-                <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>For Both</h3>
-                <ul class="benefit-list">
-                    <li>A transparent, documented, fraud‑proof process.</li>
-                    <li>No risky cash handovers.</li>
-                    <li>Zero misunderstandings or verbal agreement disputes.</li>
-                </ul>
+        <article class="tp-std-card is-full">
+          <div>
+            <div class="tp-std-head">
+              <span class="tp-std-num">05</span>
+              <h3>Escrow Releases Payment</h3>
             </div>
-        </div>
+            <p class="tp-std-body">Upon verified move-in confirmation:</p>
+            <ul class="tp-std-list">
+              <li>
+                <strong>Rent Disbursement</strong>
+                Approved rent funds are released securely to the landlord.
+              </li>
+              <li>
+                <strong>Protected Security Deposit</strong>
+                The security deposit remains held in escrow until the end of the tenancy.
+              </li>
+              <li>
+                <strong>Official Documentation</strong>
+                Both parties receive digital receipts and a verified, signed tenancy contract.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- 4. CTA -->
-<section class="premium-cta">
-    <div class="container reveal">
-        <h2 class="premium-heading">Start Renting Safely</h2>
-        <p class="premium-lead" style="max-width: 600px; margin: 0 auto;">
-            Whether you are looking for your next home or listing a premium property, let our escrow engine protect your transaction.
-        </p>
-        
-        <div class="cta-actions">
-            <a href="/search/" class="btn btn-primary">Find a Home</a>
-            <a href="/register/" class="btn btn-outline-gold">List Property</a>
-        </div>
+  <section class="tp-doc-section">
+    <div class="tp-doc-wrap">
+      <div class="tp-section-head">
+        <h2>Why Escrow Matters</h2>
+      </div>
+
+      <div class="tp-ben-grid">
+        <article class="tp-ben-card">
+          <h3>For Tenants</h3>
+          <ul class="tp-ben-list">
+            <li>Your money is protected until you physically enter and verify the property.</li>
+            <li>No paying strangers directly.</li>
+            <li>Zero risk of losing money to fake landlords.</li>
+          </ul>
+        </article>
+
+        <article class="tp-ben-card">
+          <h3>For Landlords</h3>
+          <ul class="tp-ben-list">
+            <li>Guaranteed payment immediately after tenant move-in.</li>
+            <li>No risk of tenants disappearing after booking.</li>
+            <li>Verified tenants and documented transaction records.</li>
+          </ul>
+        </article>
+
+        <article class="tp-ben-card is-plum">
+          <h3>For Both</h3>
+          <ul class="tp-ben-list">
+            <li>A transparent, documented, fraud-resistant process.</li>
+            <li>No risky cash handovers.</li>
+            <li>Zero misunderstandings or verbal agreement disputes.</li>
+          </ul>
+        </article>
+      </div>
     </div>
-</section>
-
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
-
-        document.querySelectorAll('.reveal').forEach(el => {
-            observer.observe(el);
-        });
-    });
-</script>
+  </section>
+</div>
 {% endblock %}

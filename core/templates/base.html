@@ -316,7 +316,8 @@
             padding-top: 1.4rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            text-align: center;
             flex-wrap: wrap;
             gap: 1rem;
         }
@@ -324,7 +325,9 @@
         .tp-footer .footer-brand-strip {
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            justify-content: center;
+            text-align: center;
+            gap: 0.75rem;
             flex-wrap: wrap;
             font-size: 0.86rem;
             color: rgba(251, 245, 230, 0.68);
@@ -379,7 +382,9 @@
             }
             .tp-footer .footer-bottom-bar {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
             }
         }
     </style>
@@ -421,7 +426,7 @@
                         <button type="submit" class="btn btn-outline-gold" style="width: 100%; text-align: center; display: block;">Logout</button>
                     </form>
                     {% else %}
-                    <a href="/login/" aria-label="Account — Login or Register" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: 1.5px solid var(--color-gold); color: var(--color-gold); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.98rem; width: 100%;">
+                    <a href="/login/" aria-label="Account — Login or Register" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.98rem; width: 100%;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <defs>
                                 <clipPath id="tpAccountClipMobile">
@@ -450,7 +455,7 @@
                 </form>
                 {% else %}
                 <a href="/login/" class="nav-account-icon-link" title="Login / Register" aria-label="Login or Register"
-                   style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: var(--color-gold); text-decoration: none; transition: transform 0.2s ease, opacity 0.2s ease;"
+                   style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: #FFFFFF; text-decoration: none; transition: transform 0.2s ease, opacity 0.2s ease;"
                    onmouseover="this.style.transform='scale(1.08)'; this.style.opacity='0.9';"
                    onmouseout="this.style.transform='scale(1)'; this.style.opacity='1';">
                     <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
