@@ -248,465 +248,835 @@
 {% if not current_tab or current_tab == 'overview' %}
 
 <style>
-    .blueprint-top-grid {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 0.85rem;
-        margin-bottom: 1.65rem;
-    }
-
-    /* Solid Deep Plum + Butter Cream Metric Cards */
-    .blueprint-metric-btn {
-        background: var(--tp-plum);
-        border: 1.5px solid var(--tp-plum-mid);
-        border-radius: 14px;
-        padding: 1.15rem 0.85rem;
-        text-align: center;
-        box-shadow: 0 6px 18px rgba(43, 17, 41, 0.12);
-        text-decoration: none;
+    /* ─── MODERN ENTERPRISE OVERVIEW (Butter Cream • Deep Plum • Spring Green) ─── */
+    .tp-ov-header {
+        background: #FFFFFF;
+        border: 1px solid var(--tp-cream-border);
+        border-radius: 8px;
+        padding: 0.85rem 1.25rem;
+        margin-bottom: 1.2rem;
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        cursor: pointer;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
     }
 
-    .blueprint-metric-btn:hover {
-        transform: translateY(-3px);
-        background: var(--tp-plum-mid);
-        border-color: var(--tp-plum);
-        box-shadow: 0 10px 22px rgba(43, 17, 41, 0.22);
+    .tp-ov-header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-wrap: wrap;
     }
 
-    .blueprint-metric-num {
+    .tp-ov-title {
         font-family: var(--font-heading);
-        font-size: 1.85rem;
+        font-size: 1.08rem;
         font-weight: 700;
-        color: var(--tp-cream) !important;
-        line-height: 1.1;
-        margin-top: 0.4rem;
-        transition: color 0.2s ease;
+        color: var(--tp-plum);
+        margin: 0;
     }
 
-    .blueprint-metric-btn:hover .blueprint-metric-num {
-        color: #ffffff !important;
-    }
-
-    .blueprint-metric-label {
+    .tp-ov-loc-tag {
+        background: var(--tp-cream-warm);
+        color: var(--tp-plum);
         font-size: 0.72rem;
         font-weight: 700;
-        color: rgba(251, 245, 230, 0.82) !important;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        line-height: 1.25;
-        transition: color 0.2s ease;
+        padding: 0.22rem 0.6rem;
+        border-radius: 5px;
     }
 
-    .blueprint-metric-btn:hover .blueprint-metric-label {
-        color: #ffffff !important;
-    }
-
-    .blueprint-main-grid {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr 1fr;
-        grid-template-rows: auto auto;
-        gap: 1.35rem;
-        margin-bottom: 2rem;
-    }
-
-    .blueprint-chart-card {
-        background: var(--tp-cream-light);
-        border: 1.5px solid var(--tp-cream-border);
-        border-radius: 16px;
-        padding: 1.35rem 1.5rem;
-        box-shadow: 0 6px 20px rgba(43, 17, 41, 0.04);
-        display: flex;
-        flex-direction: column;
-    }
-
-    .blueprint-card-title {
-        font-family: var(--font-heading);
-        font-size: 1.18rem;
-        font-weight: 700;
-        color: var(--tp-plum);
-        margin-bottom: 1rem;
-        padding-bottom: 0.6rem;
-        border-bottom: 1px solid var(--tp-cream-warm);
-    }
-
-    /* 2 Column Bottom Section (Left: Pending Progress Bars, Right: Need Action Prompts) */
-    .blueprint-bottom-section {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
-    }
-
-    .pending-card,
-    .need-action-card {
-        background: var(--tp-cream-light);
-        border: 1.5px solid var(--tp-cream-border);
-        border-radius: 16px;
-        padding: 1.45rem 1.6rem;
-        box-shadow: 0 6px 20px rgba(43, 17, 41, 0.04);
-        display: flex;
-        flex-direction: column;
-    }
-
-    .pending-header,
-    .need-action-header {
-        font-family: var(--font-heading);
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--tp-plum);
-        margin-bottom: 1rem;
-        padding-bottom: 0.6rem;
-        border-bottom: 1.5px solid var(--tp-cream-warm);
-        display: flex;
-        justify-content: space-between;
+    .tp-ov-primary-btn {
+        display: inline-flex;
         align-items: center;
+        gap: 0.45rem;
+        background: var(--tp-plum);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.5rem 0.95rem;
+        border-radius: 6px;
+        border: 1px solid var(--tp-plum);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .pending-badge {
-        font-size: 0.75rem;
-        font-weight: 800;
-        background: rgba(0, 214, 127, 0.16);
-        color: #007A48;
-        border: 1px solid rgba(0, 184, 107, 0.35);
-        padding: 0.2rem 0.65rem;
-        border-radius: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
+    .tp-ov-primary-btn:hover {
+        background: var(--tp-spring);
+        border-color: var(--tp-spring);
+        color: var(--tp-plum);
     }
 
-    .blueprint-progress-list {
+    .tp-ov-sec-bar {
         display: flex;
-        flex-direction: column;
-        gap: 0.95rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.7rem;
     }
 
-    .blueprint-progress-bar-card {
-        background: var(--tp-cream);
-        border: 1.5px solid var(--tp-cream-border);
-        border-radius: 10px;
-        padding: 0.85rem 1.25rem;
+    .tp-ov-sec-title {
+        font-family: var(--font-heading);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--tp-plum);
+        margin: 0;
+    }
+
+    .tp-ov-meta-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tp-ov-scope-tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #007A48;
+        background: rgba(0, 214, 127, 0.14);
+        border: 1px solid rgba(0, 168, 99, 0.25);
+        padding: 0.18rem 0.55rem;
+        border-radius: 4px;
+    }
+
+    .tp-ov-refresh-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 5px;
+        border: 1px solid var(--tp-cream-border);
+        background: #FFFFFF;
+        color: var(--tp-plum-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.74rem;
+        text-decoration: none;
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tp-ov-refresh-btn:hover {
+        color: var(--tp-plum);
+        border-color: var(--tp-plum);
+    }
+
+    /* Primary 4-Column Bold Brand KPI Cards (Alternating Deep Plum & Warm Butter Cream) */
+    .tp-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.95rem;
+        margin-bottom: 0.95rem;
+    }
+
+    .tp-kpi-card {
         position: relative;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .blueprint-progress-fill {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        background: var(--tp-plum) !important;
-        z-index: 1;
-        border-radius: 8px;
-        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .blueprint-progress-text {
-        position: relative;
-        z-index: 2;
-        font-weight: 700;
-        font-size: 0.92rem;
-        color: var(--tp-cream-light);
-    }
-
-    .blueprint-progress-ratio {
-        position: relative;
-        z-index: 2;
-        font-family: var(--font-heading);
-        font-weight: 700;
-        font-size: 1.05rem;
-        color: var(--tp-plum);
-    }
-
-    /* Need Action Right Column Scrollable List */
-    .need-action-badge {
-        font-size: 0.75rem;
-        font-weight: 700;
-        background: var(--tp-cream-warm);
-        color: var(--tp-plum);
-        border: 1px solid var(--tp-cream-border);
-        padding: 0.2rem 0.65rem;
-        border-radius: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-    }
-
-    .need-action-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.85rem;
-        max-height: 250px;
-        overflow-y: auto;
-        padding-right: 0.35rem;
-    }
-
-    /* Custom Sleek Scrollbar */
-    .need-action-list::-webkit-scrollbar {
-        width: 5px;
-    }
-
-    .need-action-list::-webkit-scrollbar-track {
-        background: var(--tp-cream-warm);
-        border-radius: 4px;
-    }
-
-    .need-action-list::-webkit-scrollbar-thumb {
-        background: var(--tp-plum);
-        border-radius: 4px;
-    }
-
-    .need-action-item {
-        background: var(--tp-cream);
-        border: 1px solid var(--tp-cream-border);
-        border-left: 4px solid var(--tp-plum);
         border-radius: 10px;
-        padding: 0.85rem 1rem;
+        padding: 1.15rem 1.2rem;
+        text-decoration: none;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 1rem;
-        transition: all 0.2s ease;
+        gap: 0.95rem;
+        transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tp-kpi-card:hover {
+        opacity: 0.94;
+    }
+
+    .tp-kpi-card.is-plum {
+        background-color: var(--tp-plum);
+        border: 1px solid var(--tp-plum);
+        color: #FFFFFF;
+    }
+
+    .tp-kpi-card.is-cream {
+        background-color: var(--tp-cream-warm);
+        border: 1px solid #E3CE9E;
+        color: var(--tp-plum);
+    }
+
+    .tp-kpi-icon-tile {
+        width: 46px;
+        height: 46px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .tp-kpi-card.is-plum .tp-kpi-icon-tile {
+        background: rgba(255, 253, 248, 0.14);
+        color: var(--tp-spring);
+    }
+
+    .tp-kpi-card.is-cream .tp-kpi-icon-tile {
+        background: rgba(43, 17, 41, 0.1);
+        color: var(--tp-plum);
+    }
+
+    .tp-kpi-body {
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .tp-kpi-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.85;
+        margin-bottom: 0.2rem;
+    }
+
+    .tp-kpi-value {
+        font-family: var(--font-heading);
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 0.2rem;
+    }
+
+    .tp-kpi-sub {
+        font-size: 0.72rem;
+        font-weight: 500;
+        opacity: 0.78;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .tp-kpi-watermark {
+        position: absolute;
+        right: 12px;
+        bottom: -8px;
+        font-size: 4.1rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .tp-kpi-card.is-plum .tp-kpi-watermark {
+        color: rgba(255, 253, 248, 0.08);
+    }
+
+    .tp-kpi-card.is-cream .tp-kpi-watermark {
+        color: rgba(43, 17, 41, 0.08);
+    }
+
+    /* Secondary 3-Column Strip (Construction, Offices, Land on Sale) */
+    .tp-kpi-subrow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.95rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .tp-mini-kpi {
+        background: #FFFFFF;
+        border: 1px solid var(--tp-cream-border);
+        border-left: 3px solid var(--tp-plum);
+        border-radius: 8px;
+        padding: 0.85rem 1.05rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tp-mini-kpi:hover {
+        border-color: var(--tp-plum);
+        background: var(--tp-cream-light);
+    }
+
+    .tp-mini-kpi.is-spring {
+        border-left-color: var(--tp-spring-dark);
+    }
+
+    .tp-mini-kpi-left {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+    }
+
+    .tp-mini-kpi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        background: var(--tp-canvas);
+        color: var(--tp-plum);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
         flex-shrink: 0;
     }
 
-    .need-action-item:hover {
-        background: var(--tp-cream-warm);
-        border-color: var(--tp-plum);
-        border-left-color: var(--tp-plum);
-    }
-
-    .need-action-desc {
-        font-size: 0.88rem;
-        font-weight: 600;
+    .tp-mini-kpi-label {
+        font-size: 0.78rem;
+        font-weight: 700;
         color: var(--tp-plum);
-        line-height: 1.4;
+        line-height: 1.25;
     }
 
-    .need-action-link {
-        font-size: 0.82rem;
-        font-weight: 800;
-        color: var(--tp-cream-light);
-        background: var(--tp-plum);
-        border: none;
-        padding: 0.42rem 0.95rem;
+    .tp-mini-kpi-hint {
+        font-size: 0.7rem;
+        color: var(--tp-plum-muted);
+    }
+
+    .tp-mini-kpi-num {
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--tp-plum);
+        flex-shrink: 0;
+    }
+
+    /* Main 2-Column Split Workspace (Left: Operations Table | Right: Tabbed Analytics Chart) */
+    .tp-workspace-split {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 1.15rem;
+        margin-bottom: 1.25rem;
+        align-items: start;
+    }
+
+    .tp-panel-block {
+        min-width: 0;
+    }
+
+    .tp-panel-head-outside {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .tp-panel-head-outside h3 {
+        font-family: var(--font-heading);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--tp-plum);
+        margin: 0;
+    }
+
+    .tp-panel-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 0.16rem 0.5rem;
+        border-radius: 4px;
+        background: var(--tp-plum-soft);
+        color: var(--tp-plum);
+        border: 1px solid #E3D2E1;
+    }
+
+    .tp-panel-card {
+        background: #FFFFFF;
+        border: 1px solid var(--tp-cream-border);
         border-radius: 8px;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: all 0.2s ease;
+        overflow: hidden;
     }
 
-    .need-action-link:hover {
-        background: var(--tp-plum-mid);
-        color: #ffffff;
+    /* Underline Tabs (Left Table Card) */
+    .tp-tab-strip {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 0 1.2rem;
+        border-bottom: 1px solid var(--tp-cream-border);
+        background: #FFFFFF;
+    }
+
+    .tp-tab-btn {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.78rem 0.1rem;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--tp-plum-muted);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: -1px;
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tp-tab-btn.is-active {
+        color: var(--tp-plum);
+        border-bottom-color: var(--tp-plum);
+    }
+
+    .tp-tab-count {
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 0.08rem 0.38rem;
+        border-radius: 4px;
+        background: rgba(0, 214, 127, 0.18);
+        color: #007A48;
+    }
+
+    .tp-tab-pane {
+        display: none;
+    }
+
+    .tp-tab-pane.is-active {
+        display: block;
+    }
+
+    .tp-clean-table-wrap {
+        overflow-x: auto;
+    }
+
+    .tp-clean-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .tp-clean-table th {
+        background: var(--tp-canvas);
+        padding: 0.68rem 1rem;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--tp-plum-muted);
+        border-bottom: 1px solid var(--tp-cream-border);
+        white-space: nowrap;
+    }
+
+    .tp-clean-table td {
+        padding: 0.78rem 1rem;
+        border-bottom: 1px solid #F3EDE0;
+        font-size: 0.82rem;
+        color: var(--tp-plum);
+        vertical-align: middle;
+    }
+
+    .tp-clean-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tp-clean-table tbody tr:hover {
+        background: #FDFBF6;
+    }
+
+    .tp-row-action {
+        display: inline-block;
+        padding: 0.32rem 0.68rem;
+        border-radius: 5px;
+        background: var(--tp-plum-soft);
+        color: var(--tp-plum);
+        border: 1px solid #E3D2E1;
+        text-decoration: none;
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tp-row-action:hover {
+        background: var(--tp-plum);
+        border-color: var(--tp-plum);
+        color: #FFFFFF;
+    }
+
+    .tp-table-footer {
+        padding: 0.65rem 1rem;
+        font-size: 0.74rem;
+        color: var(--tp-plum-muted);
+        border-top: 1px solid var(--tp-cream-border);
+        background: #FFFFFF;
+    }
+
+    /* Ratio bar inside Pending tab */
+    .tp-ratio-track {
+        width: 100px;
+        height: 6px;
+        background: var(--tp-cream-soft);
+        border-radius: 3px;
+        overflow: hidden;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+    }
+
+    .tp-ratio-fill {
+        height: 100%;
+        background: var(--tp-plum);
+    }
+
+    /* Segmented Chart Switcher (Right Chart Card) */
+    .tp-chart-card-head {
+        padding: 0.85rem 1.2rem 0.45rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .tp-chart-card-title {
+        font-family: var(--font-heading);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--tp-plum);
+        margin: 0;
+    }
+
+    .tp-chart-card-sub {
+        font-size: 0.74rem;
+        color: var(--tp-plum-muted);
+        font-weight: 500;
+    }
+
+    .tp-chart-switcher {
+        display: inline-flex;
+        background: var(--tp-canvas);
+        border: 1px solid var(--tp-cream-border);
+        border-radius: 6px;
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .tp-chart-tab {
+        border: none;
+        background: transparent;
+        color: var(--tp-plum-muted);
+        font-family: var(--font-body);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 0.34rem 0.75rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tp-chart-tab.is-active {
+        background: var(--tp-plum);
+        color: #FFFFFF;
+    }
+
+    .tp-chart-stage {
+        padding: 0.75rem 1.2rem 1.15rem;
+        height: 315px;
+        position: relative;
+    }
+
+    .tp-chart-pane {
+        display: none;
+        width: 100%;
+        height: 100%;
+    }
+
+    .tp-chart-pane.is-active {
+        display: block;
+    }
+
+    /* Lower 2-Column Distribution Charts */
+    .tp-dist-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+    }
+
+    .tp-dist-card {
+        background: #FFFFFF;
+        border: 1px solid var(--tp-cream-border);
+        border-radius: 8px;
+        padding: 1.05rem 1.2rem 1.2rem;
+    }
+
+    .tp-dist-title {
+        font-family: var(--font-heading);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--tp-plum);
+        margin: 0 0 0.85rem 0;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid #F2ECE0;
     }
 
     @media (max-width: 1200px) {
-        .blueprint-top-grid {
-            grid-template-columns: repeat(4, 1fr);
+        .tp-kpi-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .blueprint-main-grid {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .blueprint-bottom-section {
-            grid-template-columns: 1fr;
+        .tp-workspace-split {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
     @media (max-width: 768px) {
-        .blueprint-top-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .blueprint-main-grid {
-            grid-template-columns: 1fr;
+        .tp-kpi-row,
+        .tp-kpi-subrow,
+        .tp-dist-grid {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 </style>
 
-<!-- TOP METRIC GREEN BUTTON BLOCKS (1 to 7) -->
-<div class="blueprint-top-grid">
-    <!-- 1. Properties for Rent Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=properties" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Properties for Rent</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_properties_rent }}</div>
-    </a>
-
-    <!-- 2. Properties for Sale Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=properties" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Properties for Sale</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_properties_sale }}</div>
-    </a>
-
-    <!-- 3. Running Construction Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=construction" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Running Construction</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_construction_projects }}</div>
-    </a>
-
-    <!-- 4. Offices Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=properties" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Offices</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_offices }}</div>
-    </a>
-
-    <!-- 5. Land on Sale Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=properties" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Land on Sale</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_land_sale }}</div>
-    </a>
-
-    <!-- 6. Agents Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=agents" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Agents</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.total_agents|default:overview_analytics.count_landlords }}</div>
-    </a>
-
-    <!-- 7. Tenants Button -->
-    <a href="{% url 'admin_dashboard' %}?tab=tenants" class="blueprint-metric-btn">
-        <div class="blueprint-metric-label">Tenants</div>
-        <div class="blueprint-metric-num">{{ overview_analytics.count_tenants }}</div>
+<!-- Sub-Header Strip -->
+<div class="tp-ov-header">
+    <div class="tp-ov-header-left">
+        <h2 class="tp-ov-title">Executive Overview</h2>
+        <span class="tp-ov-loc-tag">Kampala • Uganda</span>
+    </div>
+    <a href="{% url 'download_payments_pdf' %}" class="tp-ov-primary-btn">
+        <i class="fa-solid fa-download"></i> Download Statement
     </a>
 </div>
 
-<!-- MAIN DASHBOARD GRID -->
-<div class="blueprint-main-grid">
-    <!-- Card 1 (Large Left): Line graph of system revenue -->
-    <div class="blueprint-chart-card" style="grid-row: span 2;">
-        <div class="blueprint-card-title">System Revenue Overview</div>
-        <div style="flex: 1; min-height: 480px; position: relative;">
-            <canvas id="chartRevenueLine"></canvas>
+<!-- Summary Overview Header -->
+<div class="tp-ov-sec-bar">
+    <h3 class="tp-ov-sec-title">Summary Overview</h3>
+    <div class="tp-ov-meta-right">
+        <span class="tp-ov-scope-tag">Cumulative</span>
+        <a href="/admin-dashboard/" class="tp-ov-refresh-btn" title="Refresh overview">
+            <i class="fa-solid fa-rotate-right"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Primary 4-Column Bold Brand KPI Cards (Alternating Deep Plum & Warm Butter Cream) -->
+<div class="tp-kpi-row">
+    <a href="{% url 'admin_dashboard' %}?tab=properties" class="tp-kpi-card is-plum">
+        <span class="tp-kpi-icon-tile"><i class="fa-solid fa-house-chimney"></i></span>
+        <div class="tp-kpi-body">
+            <div class="tp-kpi-label">Properties for Rent</div>
+            <div class="tp-kpi-value">{{ overview_analytics.count_properties_rent }}</div>
+            <div class="tp-kpi-sub">Active verified rental listings</div>
+        </div>
+        <i class="fa-solid fa-house-chimney tp-kpi-watermark"></i>
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}?tab=properties" class="tp-kpi-card is-cream">
+        <span class="tp-kpi-icon-tile"><i class="fa-solid fa-building-columns"></i></span>
+        <div class="tp-kpi-body">
+            <div class="tp-kpi-label">Properties for Sale</div>
+            <div class="tp-kpi-value">{{ overview_analytics.count_properties_sale }}</div>
+            <div class="tp-kpi-sub">Verified homes &amp; estates</div>
+        </div>
+        <i class="fa-solid fa-building-columns tp-kpi-watermark"></i>
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}?tab=tenants" class="tp-kpi-card is-plum">
+        <span class="tp-kpi-icon-tile"><i class="fa-solid fa-users"></i></span>
+        <div class="tp-kpi-body">
+            <div class="tp-kpi-label">Registered Tenants</div>
+            <div class="tp-kpi-value">{{ overview_analytics.count_tenants }}</div>
+            <div class="tp-kpi-sub">Verified tenant accounts</div>
+        </div>
+        <i class="fa-solid fa-users tp-kpi-watermark"></i>
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}?tab=agents" class="tp-kpi-card is-cream">
+        <span class="tp-kpi-icon-tile"><i class="fa-solid fa-user-shield"></i></span>
+        <div class="tp-kpi-body">
+            <div class="tp-kpi-label">Field Agents</div>
+            <div class="tp-kpi-value">{{ overview_analytics.total_agents|default:overview_analytics.count_landlords }}</div>
+            <div class="tp-kpi-sub">Verified acquisition network</div>
+        </div>
+        <i class="fa-solid fa-user-shield tp-kpi-watermark"></i>
+    </a>
+</div>
+
+<!-- Secondary 3-Column Strip (Construction, Offices, Land on Sale) -->
+<div class="tp-kpi-subrow">
+    <a href="{% url 'admin_dashboard' %}?tab=construction" class="tp-mini-kpi">
+        <div class="tp-mini-kpi-left">
+            <span class="tp-mini-kpi-icon"><i class="fa-solid fa-helmet-safety"></i></span>
+            <div>
+                <div class="tp-mini-kpi-label">Running Construction</div>
+                <div class="tp-mini-kpi-hint">Active site projects</div>
+            </div>
+        </div>
+        <span class="tp-mini-kpi-num">{{ overview_analytics.count_construction_projects }}</span>
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}?tab=offices" class="tp-mini-kpi is-spring">
+        <div class="tp-mini-kpi-left">
+            <span class="tp-mini-kpi-icon"><i class="fa-solid fa-briefcase"></i></span>
+            <div>
+                <div class="tp-mini-kpi-label">Commercial Offices</div>
+                <div class="tp-mini-kpi-hint">Listed office spaces</div>
+            </div>
+        </div>
+        <span class="tp-mini-kpi-num">{{ overview_analytics.count_offices }}</span>
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}?tab=properties" class="tp-mini-kpi">
+        <div class="tp-mini-kpi-left">
+            <span class="tp-mini-kpi-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <div>
+                <div class="tp-mini-kpi-label">Land on Sale</div>
+                <div class="tp-mini-kpi-hint">Titled plots &amp; acreage</div>
+            </div>
+        </div>
+        <span class="tp-mini-kpi-num">{{ overview_analytics.count_land_sale }}</span>
+    </a>
+</div>
+
+<!-- 2-Column Split Workspace (Left: Action Queue & Pending Table | Right: Tabbed Analytics Chart) -->
+<div class="tp-workspace-split">
+    <!-- Left Column: Operations Queue Table -->
+    <div class="tp-panel-block">
+        <div class="tp-panel-head-outside">
+            <h3>Operations Queue</h3>
+            <span class="tp-panel-tag">Live Status</span>
+        </div>
+        <div class="tp-panel-card">
+            <div class="tp-tab-strip">
+                <button type="button" class="tp-tab-btn is-active" data-ops-tab="actions">
+                    Action Required <span class="tp-tab-count">5</span>
+                </button>
+                <button type="button" class="tp-tab-btn" data-ops-tab="pending">
+                    Pending Ratios <span class="tp-tab-count">4</span>
+                </button>
+            </div>
+
+            <!-- Tab 1: Action Required Table -->
+            <div class="tp-tab-pane is-active" id="tpOpsPaneActions">
+                <div class="tp-clean-table-wrap">
+                    <table class="tp-clean-table">
+                        <thead>
+                            <tr>
+                                <th>Queue</th>
+                                <th>Count</th>
+                                <th>Summary</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Search Requests</strong></td>
+                                <td><strong>{{ locate_request_stats.total|default:0 }}</strong></td>
+                                <td>Awaiting agent assignment &amp; matching</td>
+                                <td><a href="{% url 'admin_dashboard' %}?tab=tenant_requests" class="tp-row-action">Assign</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>New Listings</strong></td>
+                                <td><strong>{{ stats.pending|default:0 }}</strong></td>
+                                <td>Pending compliance check before release</td>
+                                <td><a href="{% url 'admin_dashboard' %}?tab=properties" class="tp-row-action">Inspect</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Audits &amp; Viewings</strong></td>
+                                <td><strong>{{ overview_analytics.insp_pending|default:0 }} / {{ overview_analytics.viewings_pending|default:0 }}</strong></td>
+                                <td>Field audits &amp; viewing requests to schedule</td>
+                                <td><a href="{% url 'admin_dashboard' %}?tab=inspections" class="tp-row-action">Schedule</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Construction Apps</strong></td>
+                                <td><strong>{{ overview_analytics.pending_construction_val|default:0 }}</strong></td>
+                                <td>Pending initial milestone settlement</td>
+                                <td><a href="{% url 'admin_dashboard' %}?tab=applications" class="tp-row-action">Process</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maintenance</strong></td>
+                                <td><strong>{{ overview_analytics.maintenance_count|default:0 }}</strong></td>
+                                <td>Active tenant maintenance requests</td>
+                                <td><a href="{% url 'admin_dashboard' %}?tab=tenants" class="tp-row-action">Resolve</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tp-table-footer">Showing 1 – 5 operational queues</div>
+            </div>
+
+            <!-- Tab 2: Pending Ratios Table -->
+            <div class="tp-tab-pane" id="tpOpsPanePending">
+                <div class="tp-clean-table-wrap">
+                    <table class="tp-clean-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Progress</th>
+                                <th>Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Active Agents</strong></td>
+                                <td><span class="tp-ratio-track"><span class="tp-ratio-fill" style="width: 35%;"></span></span></td>
+                                <td><strong>{{ overview_analytics.total_agents|default:overview_analytics.pending_landlords_val }} / {{ overview_analytics.total_landlords_val }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rent Contracts</strong></td>
+                                <td><span class="tp-ratio-track"><span class="tp-ratio-fill" style="width: 50%;"></span></span></td>
+                                <td><strong>{{ overview_analytics.pending_contracts_val }} / {{ overview_analytics.total_contracts_val }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Construction Applications</strong></td>
+                                <td><span class="tp-ratio-track"><span class="tp-ratio-fill" style="width: 35%;"></span></span></td>
+                                <td><strong>{{ overview_analytics.pending_construction_val }} / {{ overview_analytics.total_construction_val }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unpaid Rent</strong></td>
+                                <td><span class="tp-ratio-track"><span class="tp-ratio-fill" style="width: 65%;"></span></span></td>
+                                <td><strong>{{ overview_analytics.unpaid_rent_val }} / {{ overview_analytics.total_rent_tenants_val }}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tp-table-footer">Showing 1 – 4 pending trackers</div>
+            </div>
         </div>
     </div>
 
-    <!-- Card 2 (Upper Middle): Bar graph of revenue collections -->
-    <div class="blueprint-chart-card">
-        <div class="blueprint-card-title">Revenue Collections</div>
-        <div style="height: 230px; position: relative;">
-            <canvas id="chartRevenueCollectionsBar"></canvas>
+    <!-- Right Column: Interactive Revenue & Collections Chart Card -->
+    <div class="tp-panel-block">
+        <div class="tp-panel-head-outside">
+            <h3>Financial Analytics</h3>
+            <span class="tp-panel-tag">By Channel</span>
+        </div>
+        <div class="tp-panel-card">
+            <div class="tp-chart-card-head">
+                <div>
+                    <h4 class="tp-chart-card-title" id="tpActiveChartTitle">Revenue Collections</h4>
+                    <span class="tp-chart-card-sub" id="tpActiveChartSub">Collections breakdown in UGX</span>
+                </div>
+                <div class="tp-chart-switcher">
+                    <button type="button" class="tp-chart-tab is-active" data-chart-tab="collections">Collections</button>
+                    <button type="button" class="tp-chart-tab" data-chart-tab="revenue">Revenue</button>
+                    <button type="button" class="tp-chart-tab" data-chart-tab="sales">Sales</button>
+                </div>
+            </div>
+            <div class="tp-chart-stage">
+                <div class="tp-chart-pane is-active" id="tpChartPaneCollections">
+                    <canvas id="chartRevenueCollectionsBar"></canvas>
+                </div>
+                <div class="tp-chart-pane" id="tpChartPaneRevenue">
+                    <canvas id="chartRevenueLine"></canvas>
+                </div>
+                <div class="tp-chart-pane" id="tpChartPaneSales">
+                    <canvas id="chartSalesTrendLine"></canvas>
+                </div>
+            </div>
         </div>
     </div>
+</div>
 
-    <!-- Card 3 (Upper Right): Pie chart of property quantities -->
-    <div class="blueprint-chart-card">
-        <div class="blueprint-card-title">Property Quantities</div>
-        <div style="height: 230px; position: relative;">
+<!-- Lower 2-Column Portfolio & Demand Distribution Charts -->
+<div class="tp-dist-grid">
+    <div class="tp-dist-card">
+        <h4 class="tp-dist-title">Property Quantities</h4>
+        <div style="height: 240px; position: relative;">
             <canvas id="chartPropertyQuantitiesPie"></canvas>
         </div>
     </div>
 
-    <!-- Card 4 (Lower Middle): Pie chart of geographical divisions -->
-    <div class="blueprint-chart-card">
-        <div class="blueprint-card-title">High Demand Divisions</div>
-        <div style="height: 230px; position: relative;">
+    <div class="tp-dist-card">
+        <h4 class="tp-dist-title">High Demand Divisions</h4>
+        <div style="height: 240px; position: relative;">
             <canvas id="chartDemandGeoPie"></canvas>
-        </div>
-    </div>
-
-    <!-- Card 5 (Lower Right): Line graph showing sales -->
-    <div class="blueprint-chart-card">
-        <div class="blueprint-card-title">Monthly Sales Trend</div>
-        <div style="height: 230px; position: relative;">
-            <canvas id="chartSalesTrendLine"></canvas>
-        </div>
-    </div>
-</div>
-
-<!-- SPLIT 2-COLUMN BOTTOM SECTION -->
-<div class="blueprint-bottom-section">
-    <!-- Column 1 (Left): Pending Progress Bars -->
-    <div class="pending-card">
-        <div class="pending-header">
-            <span>Pending</span>
-        </div>
-        <div class="blueprint-progress-list">
-            <!-- Progress Bar 1: Agents -->
-            <div class="blueprint-progress-bar-card">
-                <div class="blueprint-progress-fill" style="width: 35%;"></div>
-                <div class="blueprint-progress-text">Active Agents</div>
-                <div class="blueprint-progress-ratio">{{ overview_analytics.total_agents|default:overview_analytics.pending_landlords_val }}/{{ overview_analytics.total_landlords_val }}</div>
-            </div>
-
-            <!-- Progress Bar 2: Rent Contracts -->
-            <div class="blueprint-progress-bar-card">
-                <div class="blueprint-progress-fill" style="width: 50%;"></div>
-                <div class="blueprint-progress-text">Rent Contracts</div>
-                <div class="blueprint-progress-ratio">{{ overview_analytics.pending_contracts_val }}/{{ overview_analytics.total_contracts_val }}</div>
-            </div>
-
-            <!-- Progress Bar 3: Construction applications -->
-            <div class="blueprint-progress-bar-card">
-                <div class="blueprint-progress-fill" style="width: 35%;"></div>
-                <div class="blueprint-progress-text">Construction applications</div>
-                <div class="blueprint-progress-ratio">{{ overview_analytics.pending_construction_val }}/{{ overview_analytics.total_construction_val }}</div>
-            </div>
-
-            <!-- Progress Bar 4: Unpaid rent -->
-            <div class="blueprint-progress-bar-card">
-                <div class="blueprint-progress-fill" style="width: 65%;"></div>
-                <div class="blueprint-progress-text">Unpaid rent</div>
-                <div class="blueprint-progress-ratio">{{ overview_analytics.unpaid_rent_val }}/{{ overview_analytics.total_rent_tenants_val }}</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Column 2 (Right): Need Action Scrollable Prompts List -->
-    <div class="need-action-card">
-        <div class="need-action-header">
-            <span>Need action</span>
-        </div>
-        <div class="need-action-list">
-            <!-- Prompt 1: Tenant Search Requests -->
-            <div class="need-action-item">
-                <div class="need-action-desc">
-                    <strong>{{ locate_request_stats.total|default:0 }} Tenant Search Requests</strong> awaiting agent
-                    assignment & property matching.
-                </div>
-                <a href="{% url 'admin_dashboard' %}?tab=tenant_requests" class="need-action-link">Assign &rarr;</a>
-            </div>
-
-            <!-- Prompt 2: Pending Property Verification -->
-            <div class="need-action-item">
-                <div class="need-action-desc">
-                    <strong>{{ stats.pending|default:4 }} New Property Listings</strong> currently pending compliance
-                    check before public release.
-                </div>
-                <a href="{% url 'admin_dashboard' %}?tab=properties" class="need-action-link">Inspect &rarr;</a>
-            </div>
-
-            <!-- Prompt 3: Field Audits & Viewings -->
-            <div class="need-action-item">
-                <div class="need-action-desc">
-                    <strong>{{ overview_analytics.insp_pending|default:3 }} Field Audits</strong> & <strong>{{ overview_analytics.viewings_pending|default:4 }} Viewing Requests</strong> awaiting scheduling.
-                </div>
-                <a href="{% url 'admin_dashboard' %}?tab=inspections" class="need-action-link">Schedule &rarr;</a>
-            </div>
-
-            <!-- Prompt 4: Diaspora Construction Applications -->
-            <div class="need-action-item">
-                <div class="need-action-desc">
-                    <strong>{{ overview_analytics.pending_construction_val|default:7 }} Construction
-                        Applications</strong> pending initial milestone settlement.
-                </div>
-                <a href="{% url 'admin_dashboard' %}?tab=applications" class="need-action-link">Process &rarr;</a>
-            </div>
-
-            <!-- Prompt 5: Maintenance Tickets -->
-            <div class="need-action-item">
-                <div class="need-action-desc">
-                    <strong>{{ overview_analytics.maintenance_count|default:2 }} Active Tenant Maintenance
-                        Requests</strong> requiring technician assignment.
-                </div>
-                <a href="{% url 'admin_dashboard' %}?tab=tenants" class="need-action-link">Resolve &rarr;</a>
-            </div>
         </div>
     </div>
 </div>
@@ -714,236 +1084,252 @@
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const months = {{ overview_analytics.monthly_labels_12|default:"[]"|safe }};
+        const chartInstances = {};
 
-    // Shared Slice Percentage Plugin for Pie Charts
-    const slicePercentagePlugin = {
-        id: 'slicePercentageLabels',
-        afterDatasetsDraw(chart) {
-            const { ctx } = chart;
-            chart.data.datasets.forEach((dataset, i) => {
-                const meta = chart.getDatasetMeta(i);
-                if (!meta || !meta.data) return;
-                const total = dataset.data.reduce((acc, val) => acc + val, 0);
-                if (total === 0) return;
-                meta.data.forEach((element, index) => {
-                    const val = dataset.data[index];
-                    if (!val || val === 0) return;
-                    const pct = Math.round((val / total) * 100) + '%';
-                    if (!element || typeof element.tooltipPosition !== 'function') return;
-                    const { x, y } = element.tooltipPosition();
-                    ctx.save();
-                    ctx.font = 'bold 14px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
-                    ctx.lineWidth = 3;
-                    ctx.strokeText(pct, x, y);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillText(pct, x, y);
-                    ctx.restore();
+        // Operations Table Tabs
+        document.querySelectorAll('[data-ops-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const key = this.getAttribute('data-ops-tab');
+                document.querySelectorAll('[data-ops-tab]').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
+                const actionsPane = document.getElementById('tpOpsPaneActions');
+                const pendingPane = document.getElementById('tpOpsPanePending');
+                if (actionsPane) actionsPane.classList.toggle('is-active', key === 'actions');
+                if (pendingPane) pendingPane.classList.toggle('is-active', key === 'pending');
+            });
+        });
+
+        // Analytics Chart Switcher Tabs
+        const chartMeta = {
+            collections: { title: 'Revenue Collections', sub: 'Collections breakdown in UGX', pane: 'tpChartPaneCollections' },
+            revenue: { title: 'System Revenue Overview', sub: '12-month revenue trend in UGX', pane: 'tpChartPaneRevenue' },
+            sales: { title: 'Monthly Sales Trend', sub: 'Property sales volume over 12 months', pane: 'tpChartPaneSales' }
+        };
+
+        document.querySelectorAll('[data-chart-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const key = this.getAttribute('data-chart-tab');
+                document.querySelectorAll('[data-chart-tab]').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
+                Object.keys(chartMeta).forEach(function (k) {
+                    const pane = document.getElementById(chartMeta[k].pane);
+                    if (pane) pane.classList.toggle('is-active', k === key);
                 });
+                const tEl = document.getElementById('tpActiveChartTitle');
+                const sEl = document.getElementById('tpActiveChartSub');
+                if (tEl && chartMeta[key]) tEl.textContent = chartMeta[key].title;
+                if (sEl && chartMeta[key]) sEl.textContent = chartMeta[key].sub;
+                if (chartInstances[key]) {
+                    setTimeout(() => chartInstances[key].resize(), 20);
+                }
+            });
+        });
+
+        // Shared Slice Percentage Plugin for Pie Charts
+        const slicePercentagePlugin = {
+            id: 'slicePercentageLabels',
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                chart.data.datasets.forEach((dataset, i) => {
+                    const meta = chart.getDatasetMeta(i);
+                    if (!meta || !meta.data) return;
+                    const total = dataset.data.reduce((acc, val) => acc + val, 0);
+                    if (total === 0) return;
+                    meta.data.forEach((element, index) => {
+                        const val = dataset.data[index];
+                        if (!val || val === 0) return;
+                        const pct = Math.round((val / total) * 100) + '%';
+                        if (!element || typeof element.tooltipPosition !== 'function') return;
+                        const { x, y } = element.tooltipPosition();
+                        ctx.save();
+                        ctx.font = 'bold 12px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
+                        ctx.lineWidth = 2.5;
+                        ctx.strokeText(pct, x, y);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(pct, x, y);
+                        ctx.restore();
+                    });
+                });
+            }
+        };
+
+        // 1. Revenue Collections Bar Chart (Solid Deep Plum & Warm Cream)
+        const ctxRevCol = document.getElementById('chartRevenueCollectionsBar')?.getContext('2d');
+        if (ctxRevCol && typeof Chart !== 'undefined') {
+            chartInstances.collections = new Chart(ctxRevCol, {
+                type: 'bar',
+                data: {
+                    labels: {{ overview_analytics.rev_collections_labels|default:"[]"|safe }},
+                    datasets: [{
+                        label: 'UGX Collections',
+                        data: {{ overview_analytics.rev_collections_data|default:"[]"|safe }},
+                        backgroundColor: ['#2B1129', '#5A4257', '#00A863', '#8A6B86', '#3D1A3A', '#C9B182'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#5A4257' } },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F2ECE0' },
+                            ticks: {
+                                font: { size: 11, weight: '600' },
+                                color: '#5A4257',
+                                callback: function(val) { return (val / 1000000).toFixed(0) + 'M'; }
+                            }
+                        }
+                    }
+                }
             });
         }
-    };
 
-    // Standard Clean Animation Presets
-    const chartAnimLineBar = {
-        duration: 1200,
-        easing: 'easeOutQuart'
-    };
-    const chartAnimPie = {
-        animateRotate: true,
-        animateScale: true,
-        duration: 1200,
-        easing: 'easeOutQuart'
-    };
-
-    // Card 1: System Revenue Line Chart (Deep Plum & Butter Cream Theme)
-    const ctxRevenue = document.getElementById('chartRevenueLine')?.getContext('2d');
-    if (ctxRevenue && typeof Chart !== 'undefined') {
-        const gradRev = ctxRevenue.createLinearGradient(0, 0, 0, 400);
-        gradRev.addColorStop(0, 'rgba(43, 17, 41, 0.24)');
-        gradRev.addColorStop(1, 'rgba(43, 17, 41, 0.0)');
-
-        new Chart(ctxRevenue, {
-            type: 'line',
-            data: {
-                labels: months,
-                datasets: [{
-                    label: 'Revenue (UGX)',
-                    data: {{ overview_analytics.monthly_revenue_data|default:"[]"|safe }},
-            borderColor: '#2B1129',
-            backgroundColor: gradRev,
-            fill: true,
-            tension: 0.35,
-            borderWidth: 3,
-            pointRadius: 4.5,
-            pointBackgroundColor: '#FBF5E6',
-            pointBorderColor: '#2B1129',
-            pointBorderWidth: 2.5
-        }]
-            },
-    options: {
-        responsive: true,
-            maintainAspectRatio: false,
-                animation: chartAnimLineBar,
+        // 2. System Revenue Line Chart
+        const ctxRevenue = document.getElementById('chartRevenueLine')?.getContext('2d');
+        if (ctxRevenue && typeof Chart !== 'undefined') {
+            chartInstances.revenue = new Chart(ctxRevenue, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Revenue (UGX)',
+                        data: {{ overview_analytics.monthly_revenue_data|default:"[]"|safe }},
+                        borderColor: '#2B1129',
+                        backgroundColor: 'rgba(43, 17, 41, 0.08)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2.5,
+                        pointRadius: 3.5,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#2B1129',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
-        scales: {
-            x: { grid: { color: '#F2E8D5' }, ticks: { font: { size: 12, weight: '700' }, color: '#2B1129' } },
-            y: {
-                beginAtZero: true,
-                    grid: { color: '#F2E8D5' },
-                ticks: {
-                    font: { size: 12, weight: '700' },
-                    color: '#2B1129',
-                        callback: function(value) {
-                            return (value / 1000000).toFixed(0) + 'M UGX';
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#5A4257' } },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F2ECE0' },
+                            ticks: {
+                                font: { size: 11, weight: '600' },
+                                color: '#5A4257',
+                                callback: function(value) { return (value / 1000000).toFixed(0) + 'M UGX'; }
+                            }
                         }
+                    }
                 }
-            }
+            });
         }
-    }
-        });
-    }
 
-    // Card 2: Revenue Collections Bar Chart (Deep Plum & Warm Cream Tones)
-    const ctxRevCol = document.getElementById('chartRevenueCollectionsBar')?.getContext('2d');
-    if (ctxRevCol && typeof Chart !== 'undefined') {
-        new Chart(ctxRevCol, {
-            type: 'bar',
-            data: {
-                labels: {{ overview_analytics.rev_collections_labels|default:"[]"|safe }},
-                datasets: [{
-                    label: 'UGX Collections',
-                    data: {{ overview_analytics.rev_collections_data|default:"[]"|safe }},
-        backgroundColor: ['#2B1129', '#5A4257', '#3D1A3A', '#7A5C77', '#1E0B1D', '#9B7E98'],
-        borderRadius: 6
-                }]
-            },
-    options: {
-        responsive: true,
-            maintainAspectRatio: false,
-                animation: chartAnimLineBar,
+        // 3. Monthly Sales Trend Line Chart
+        const ctxSalesTrend = document.getElementById('chartSalesTrendLine')?.getContext('2d');
+        if (ctxSalesTrend && typeof Chart !== 'undefined') {
+            chartInstances.sales = new Chart(ctxSalesTrend, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Monthly Sales',
+                        data: {{ overview_analytics.monthly_sales_trend|default:"[]"|safe }},
+                        borderColor: '#00A863',
+                        backgroundColor: 'rgba(0, 214, 127, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2.5,
+                        pointRadius: 3.5,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#00A863',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
-        scales: {
-            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '700' }, color: '#2B1129' } },
-            y: {
-                beginAtZero: true,
-                    grid: { color: '#F2E8D5' },
-                ticks: {
-                    font: { size: 11, weight: '700' },
-                    color: '#2B1129',
-                        callback: function(val) { return (val / 1000000).toFixed(0) + 'M'; }
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#5A4257' } },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F2ECE0' },
+                            ticks: {
+                                font: { size: 11, weight: '600' },
+                                color: '#5A4257',
+                                callback: function(val) { return (val / 1000000).toFixed(0) + 'M'; }
+                            }
+                        }
+                    }
                 }
-            }
+            });
         }
-    }
-        });
-    }
 
-    // Card 3: Property Quantities Pie Chart (Deep Plum & Warm Cream Tones)
-    const ctxPropQty = document.getElementById('chartPropertyQuantitiesPie')?.getContext('2d');
-    if (ctxPropQty && typeof Chart !== 'undefined') {
-        new Chart(ctxPropQty, {
-            type: 'pie',
-            data: {
-                labels: {{ overview_analytics.prop_quantity_labels|default:"[]"|safe }},
-                datasets: [{
-                    data: {{ overview_analytics.prop_quantity_counts|default:"[]"|safe }},
-        backgroundColor: ['#2B1129', '#5A4257', '#3D1A3A', '#7A5C77', '#9B7E98']
-                }]
-            },
-    plugins: [slicePercentagePlugin],
-        options: {
-        responsive: true,
-            maintainAspectRatio: false,
-                animation: chartAnimPie,
+        // 4. Property Quantities Doughnut Chart
+        const ctxPropQty = document.getElementById('chartPropertyQuantitiesPie')?.getContext('2d');
+        if (ctxPropQty && typeof Chart !== 'undefined') {
+            new Chart(ctxPropQty, {
+                type: 'doughnut',
+                data: {
+                    labels: {{ overview_analytics.prop_quantity_labels|default:"[]"|safe }},
+                    datasets: [{
+                        data: {{ overview_analytics.prop_quantity_counts|default:"[]"|safe }},
+                        backgroundColor: ['#2B1129', '#E6C98B', '#00A863', '#6E506B', '#B997B5'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                plugins: [slicePercentagePlugin],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '56%',
                     plugins: {
-            legend: {
-                position: 'right',
-                    labels: { boxWidth: 16, font: { size: 12, weight: '700' }, color: '#2B1129' }
-            }
-        }
-    }
-        });
-    }
-
-    // Card 4: Demand Geographical Divisions Pie Chart (Deep Plum & Warm Cream Tones)
-    const ctxDemandGeo = document.getElementById('chartDemandGeoPie')?.getContext('2d');
-    if (ctxDemandGeo && typeof Chart !== 'undefined') {
-        new Chart(ctxDemandGeo, {
-            type: 'doughnut',
-            data: {
-                labels: {{ overview_analytics.area_labels|default:"[]"|safe }},
-                datasets: [{
-                    data: {{ overview_analytics.area_counts|default:"[]"|safe }},
-        backgroundColor: [
-        '#2B1129', '#5A4257', '#3D1A3A', '#7A5C77', '#1E0B1D',
-        '#9B7E98', '#4A2547', '#B59BB2', '#684B65', '#D2C0CF'
-    ]
-                }]
-            },
-    plugins: [slicePercentagePlugin],
-        options: {
-        responsive: true,
-            maintainAspectRatio: false,
-                animation: chartAnimPie,
-                    plugins: {
-            legend: {
-                position: 'right',
-                    labels: { boxWidth: 16, font: { size: 12, weight: '700' }, color: '#2B1129' }
-            }
-        }
-    }
-        });
-    }
-
-    // Card 5: Monthly Sales Trend Line Chart (Deep Plum & Butter Cream Theme)
-    const ctxSalesTrend = document.getElementById('chartSalesTrendLine')?.getContext('2d');
-    if (ctxSalesTrend && typeof Chart !== 'undefined') {
-        const gradSales = ctxSalesTrend.createLinearGradient(0, 0, 0, 200);
-        gradSales.addColorStop(0, 'rgba(43, 17, 41, 0.24)');
-        gradSales.addColorStop(1, 'rgba(43, 17, 41, 0.0)');
-
-        new Chart(ctxSalesTrend, {
-            type: 'line',
-            data: {
-                labels: months,
-                datasets: [{
-                    label: 'Monthly Sales',
-                    data: {{ overview_analytics.monthly_sales_trend|default:"[]"|safe }},
-            borderColor: '#2B1129',
-            backgroundColor: gradSales,
-            fill: true,
-            tension: 0.35,
-            borderWidth: 2.5,
-            pointRadius: 3.5,
-            pointBackgroundColor: '#FBF5E6',
-            pointBorderColor: '#2B1129',
-            pointBorderWidth: 2
-        }]
-            },
-    options: {
-        responsive: true,
-            maintainAspectRatio: false,
-                animation: chartAnimLineBar,
-                    plugins: { legend: { display: false } },
-        scales: {
-            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '700' }, color: '#2B1129' } },
-            y: {
-                beginAtZero: true,
-                    grid: { color: '#F2E8D5' },
-                ticks: {
-                    font: { size: 11, weight: '700' },
-                    color: '#2B1129',
-                        callback: function(val) { return (val / 1000000).toFixed(0) + 'M'; }
+                        legend: {
+                            position: 'right',
+                            labels: { boxWidth: 12, font: { size: 11, weight: '600' }, color: '#2B1129' }
+                        }
+                    }
                 }
-            }
+            });
         }
-    }
-        });
-    }
-});
+
+        // 5. High Demand Divisions Doughnut Chart
+        const ctxDemandGeo = document.getElementById('chartDemandGeoPie')?.getContext('2d');
+        if (ctxDemandGeo && typeof Chart !== 'undefined') {
+            new Chart(ctxDemandGeo, {
+                type: 'doughnut',
+                data: {
+                    labels: {{ overview_analytics.area_labels|default:"[]"|safe }},
+                    datasets: [{
+                        data: {{ overview_analytics.area_counts|default:"[]"|safe }},
+                        backgroundColor: ['#2B1129', '#E6C98B', '#00A863', '#5A4257', '#C9A86A', '#8A6B86', '#3D1A3A', '#B59BB2', '#684B65', '#D2C0CF'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                plugins: [slicePercentagePlugin],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '56%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { boxWidth: 12, font: { size: 11, weight: '600' }, color: '#2B1129' }
+                        }
+                    }
+                }
+            });
+        }
+    });
 </script>
 {% elif current_tab == 'landlords' %}
 

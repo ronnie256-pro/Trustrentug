@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel | {{ site_settings.site_name|default:"TRUST" }}</title>
+    <title>Admin Panel | {{ site_settings.site_name|default:"TRUST Protocol" }}</title>
     {% if site_settings.site_icon %}
     <link rel="icon" type="image/png" href="{{ site_settings.site_icon.url }}">
     <link rel="shortcut icon" type="image/png" href="{{ site_settings.site_icon.url }}">
@@ -21,16 +21,21 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <style>
         :root {
-            --sidebar-width: 260px;
+            --sidebar-width: 248px;
+            --topbar-height: 60px;
+            --tp-canvas: #FAF7F0;
             --tp-cream: #FBF5E6;
             --tp-cream-light: #FFFDF8;
-            --tp-cream-warm: #F2E8D5;
-            --tp-cream-border: #E5D9C3;
+            --tp-cream-warm: #F3E2BA;
+            --tp-cream-soft: #F7ECDA;
+            --tp-cream-border: #EAE2D3;
             --tp-plum: #2B1129;
             --tp-plum-deep: #1E0B1D;
             --tp-plum-mid: #3D1A3A;
-            --tp-plum-muted: #5A4257;
-            --tp-spring: #FBF5E6;
+            --tp-plum-soft: #F5EDF4;
+            --tp-plum-muted: #645062;
+            --tp-spring: #00D67F;
+            --tp-spring-dark: #00A863;
             --tp-spring-panel: #2B1129;
             --tp-spring-hover: #3D1A3A;
             --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -39,16 +44,21 @@
             --color-emerald-dark: #2B1129;
             --color-emerald: #2B1129;
             --color-gold: #2B1129;
-            --color-border: #E5D9C3;
+            --color-border: #EAE2D3;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--tp-cream) !important;
+            background-color: var(--tp-canvas) !important;
             color: var(--tp-plum) !important;
             font-family: var(--font-body) !important;
             margin: 0;
             display: flex;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -56,106 +66,200 @@
             color: var(--tp-plum);
         }
 
-        /* ─── SIDEBAR (Solid Deep Plum + Butter Cream Active Pill) ─── */
+        /* ─── CRISP WHITE SIDEBAR (Modern Enterprise SaaS) ─── */
         .admin-sidebar {
             width: var(--sidebar-width);
-            background-color: var(--tp-plum);
-            color: var(--tp-cream-light);
+            background-color: #FFFFFF;
+            color: var(--tp-plum);
             position: fixed;
-            top: 0; bottom: 0; left: 0;
+            top: 0;
+            bottom: 0;
+            left: 0;
             display: flex;
             flex-direction: column;
             z-index: 1000;
-            transition: transform 0.3s ease;
-            border-right: 1px solid rgba(255, 253, 248, 0.08);
+            transition: transform 0.25s ease;
+            border-right: 1px solid var(--tp-cream-border);
         }
 
         .sidebar-brand {
-            padding: 1.4rem 1.5rem;
-            font-family: var(--font-heading);
-            font-size: 1.45rem;
-            color: var(--tp-cream-light);
-            display: flex;
+            display: none;
+            height: 54px;
+            padding: 0 1rem;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 253, 248, 0.08);
+            border-bottom: 1px solid var(--tp-cream-border);
+            flex-shrink: 0;
         }
 
-        .sidebar-brand .brand-text-container {
+        .sidebar-brand-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+        }
+
+        .sidebar-brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--tp-plum-soft);
             display: inline-flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            line-height: 1;
-            user-select: none;
+            flex-shrink: 0;
+            overflow: hidden;
         }
 
-        .sidebar-brand .brand-text-top {
-            color: #ffffff !important;
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            line-height: 1.05;
-            text-transform: uppercase;
+        .sidebar-brand-logo img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
         }
 
-        .sidebar-brand .brand-text-bottom {
-            color: #ffffff !important;
+        .sidebar-brand-logo i {
+            color: var(--tp-plum);
+            font-size: 1.05rem;
+        }
+
+        .brand-text-container {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .brand-text-top {
+            color: var(--tp-plum) !important;
             font-family: var(--font-heading);
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            letter-spacing: 3px;
-            line-height: 1.1;
-            text-transform: uppercase;
-            opacity: 0.95;
-            margin-top: 3px;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-text-bottom {
+            color: var(--tp-plum-muted) !important;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 500;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Sidebar Search Box */
+        .sidebar-search-wrap {
+            padding: 0.75rem 0.85rem 0.45rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .sidebar-search-wrap i {
+            position: absolute;
+            left: 1.45rem;
+            top: 50%;
+            transform: translateY(-28%);
+            font-size: 0.76rem;
+            color: #948192;
+            pointer-events: none;
+        }
+
+        .sidebar-search-input {
+            width: 100%;
+            padding: 0.48rem 0.7rem 0.48rem 1.95rem;
+            background: var(--tp-canvas);
+            border: 1px solid var(--tp-cream-border);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--tp-plum);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .sidebar-search-input::placeholder {
+            color: #948192;
+        }
+
+        .sidebar-search-input:focus {
+            background: #FFFFFF;
+            border-color: var(--tp-plum);
         }
 
         .sidebar-nav {
             flex: 1;
-            padding: 1rem 0.75rem;
+            padding: 0.45rem 0.75rem 1rem;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: 0.12rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--tp-cream-border) transparent;
+        }
+
+        .sidebar-section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #988696;
+            padding: 0.75rem 0.65rem 0.3rem;
+            user-select: none;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
-            padding: 0.75rem 1.1rem;
-            color: rgba(255, 253, 248, 0.78);
+            padding: 0.56rem 0.75rem;
+            color: var(--tp-plum-muted);
             text-decoration: none;
-            transition: all 0.2s ease;
-            gap: 0.85rem;
-            font-size: 0.92rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            gap: 0.68rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            border-radius: 10px;
+            border-radius: 6px;
             font-family: var(--font-body);
+            position: relative;
         }
 
         .nav-item i {
-            font-size: 1rem;
-            width: 20px;
+            font-size: 0.88rem;
+            width: 18px;
             text-align: center;
-            color: rgba(255, 253, 248, 0.65);
-            transition: color 0.2s ease;
+            color: #7E6A7C;
+            transition: color 0.15s ease;
+            flex-shrink: 0;
         }
 
         .nav-item:hover {
-            color: var(--tp-cream-light);
-            background-color: var(--tp-plum-mid);
+            color: var(--tp-plum);
+            background-color: var(--tp-canvas);
         }
 
         .nav-item:hover i {
-            color: var(--tp-spring);
+            color: var(--tp-plum);
         }
 
         .nav-item.active {
-            background-color: var(--tp-cream);
+            background-color: var(--tp-plum-soft);
             color: var(--tp-plum) !important;
-            font-weight: 800;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            font-weight: 700;
+        }
+
+        .nav-item.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 3px;
+            background-color: var(--tp-plum);
+            border-radius: 0 3px 3px 0;
         }
 
         .nav-item.active i {
@@ -168,16 +272,13 @@
             border: none;
             cursor: pointer;
             justify-content: space-between;
-            box-sizing: border-box;
             font-family: inherit;
         }
 
         .nav-submenu {
             display: none;
-            background: rgba(30, 11, 29, 0.45);
-            border-radius: 10px;
-            margin: 0.25rem 0 0.35rem 0;
-            padding: 0.35rem;
+            margin: 0.12rem 0 0.2rem 0;
+            padding-left: 0.6rem;
         }
 
         .nav-submenu.open {
@@ -187,102 +288,275 @@
         .nav-subitem {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
-            padding: 0.6rem 0.9rem 0.6rem 2.35rem;
-            color: rgba(255, 253, 248, 0.72);
+            gap: 0.55rem;
+            padding: 0.48rem 0.75rem 0.48rem 1.75rem;
+            color: var(--tp-plum-muted);
             text-decoration: none;
-            font-size: 0.86rem;
+            font-size: 0.81rem;
             font-weight: 600;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            border-radius: 6px;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
         .nav-subitem:hover {
-            color: var(--tp-cream-light);
-            background: rgba(255, 253, 248, 0.08);
+            color: var(--tp-plum);
+            background: var(--tp-canvas);
         }
 
         .nav-subitem.active {
-            color: var(--tp-cream-light);
-            background: rgba(251, 245, 230, 0.16);
-            font-weight: 800;
+            color: var(--tp-plum);
+            background: var(--tp-plum-soft);
+            font-weight: 700;
         }
 
         .sidebar-footer {
-            padding: 1rem 0.75rem;
-            border-top: 1px solid rgba(255, 253, 248, 0.08);
+            padding: 0.65rem 0.75rem;
+            border-top: 1px solid var(--tp-cream-border);
+            flex-shrink: 0;
         }
 
-        /* ─── MAIN WORKSPACE (60% Butter Cream Light Canvas) ─── */
+        /* ─── MAIN WORKSPACE ─── */
         .admin-main {
             margin-left: var(--sidebar-width);
             flex: 1;
             display: flex;
             flex-direction: column;
             width: calc(100% - var(--sidebar-width));
-            background-color: var(--tp-cream);
+            min-width: 0;
+            background-color: var(--tp-canvas);
         }
 
         .admin-topbar {
-            height: 70px;
-            background: var(--tp-cream-light);
+            display: none;
+            height: 54px;
+            background: #FFFFFF;
             border-bottom: 1px solid var(--tp-cream-border);
-            display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 2.5rem;
+            gap: 1rem;
+            padding: 0 1rem;
             position: sticky;
             top: 0;
             z-index: 900;
         }
 
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--tp-plum);
-            cursor: pointer;
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+            flex: 1;
         }
 
-        .admin-content {
-            padding: 2rem 2.5rem;
-        }
-        
-        .mobile-sidebar-close {
+        .hamburger {
             display: none;
-            background: rgba(255, 253, 248, 0.12);
-            border: 1px solid rgba(255, 253, 248, 0.25);
-            color: var(--tp-cream-light);
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            font-size: 1.1rem;
+            background: #FFFFFF;
+            border: 1px solid var(--tp-cream-border);
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--tp-plum);
             cursor: pointer;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
 
-        .mobile-sidebar-close:hover {
-            background: var(--tp-spring);
-            color: var(--tp-plum-deep);
+        .topbar-system-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-system-badge {
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #FFFFFF;
+            background: var(--tp-plum);
+            padding: 0.25rem 0.55rem;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .topbar-system-text {
+            font-size: 0.8rem;
+            line-height: 1.2;
+            color: var(--tp-plum-muted);
+            font-weight: 600;
+        }
+
+        .topbar-search {
+            position: relative;
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .topbar-search i {
+            position: absolute;
+            left: 0.78rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.78rem;
+            color: #948192;
+            pointer-events: none;
+        }
+
+        .topbar-search input {
+            width: 100%;
+            padding: 0.45rem 3.2rem 0.45rem 2.1rem;
+            background: var(--tp-canvas);
+            border: 1px solid var(--tp-cream-border);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.81rem;
+            color: var(--tp-plum);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .topbar-search input:focus {
+            background: #FFFFFF;
+            border-color: var(--tp-plum);
+        }
+
+        .topbar-kbd {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: #8A7688;
+            background: #FFFFFF;
+            border: 1px solid var(--tp-cream-border);
+            border-radius: 4px;
+            padding: 0.1rem 0.35rem;
+            pointer-events: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            border: 1px solid var(--tp-cream-border);
+            background: #FFFFFF;
+            color: var(--tp-plum-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            position: relative;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .topbar-icon-btn:hover {
+            background: var(--tp-canvas);
+            color: var(--tp-plum);
+            border-color: var(--tp-plum);
+        }
+
+        .topbar-notif-dot {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 4px;
+            background: var(--tp-plum);
+            color: #FFFFFF;
+            font-size: 0.62rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.25rem 0.6rem 0.25rem 0.35rem;
+            border: 1px solid var(--tp-cream-border);
+            border-radius: 6px;
+            background: #FFFFFF;
+            margin-left: 0.2rem;
+        }
+
+        .topbar-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: var(--tp-plum);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-profile-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .topbar-profile-name {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--tp-plum);
+        }
+
+        .topbar-profile-sub {
+            font-size: 0.68rem;
+            color: var(--tp-plum-muted);
+            font-weight: 500;
+        }
+
+        .admin-content {
+            padding: 1.35rem 1.75rem 2.5rem;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .mobile-sidebar-close {
+            display: none;
+            background: var(--tp-canvas);
+            border: 1px solid var(--tp-cream-border);
+            color: var(--tp-plum);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
         }
 
         .sidebar-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(30, 11, 29, 0.55);
-            backdrop-filter: blur(4px);
+            inset: 0;
+            background: rgba(30, 11, 29, 0.45);
             z-index: 998;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
 
         .sidebar-overlay.active {
@@ -290,7 +564,38 @@
             opacity: 1;
         }
 
-        /* Mobile Breakpoint */
+        /* Global Clean Modern Card & Table Overrides Across All Admin Tabs */
+        .card,
+        .table-card {
+            background: #FFFFFF !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            border: 1px solid var(--tp-cream-border) !important;
+        }
+
+        .table-header {
+            padding: 1rem 1.35rem !important;
+            border-bottom: 1px solid var(--tp-cream-border) !important;
+            background: #FFFFFF;
+        }
+
+        .admin-table th {
+            background: var(--tp-canvas) !important;
+            color: var(--tp-plum-muted) !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em !important;
+            padding: 0.8rem 1.15rem !important;
+            border-bottom: 1px solid var(--tp-cream-border) !important;
+        }
+
+        .admin-table td {
+            padding: 0.9rem 1.15rem !important;
+            border-bottom: 1px solid #F2ECE0 !important;
+            color: var(--tp-plum);
+            font-size: 0.86rem !important;
+        }
+
         @media (max-width: 992px) {
             .admin-sidebar {
                 transform: translateX(-100%);
@@ -299,29 +604,25 @@
             .admin-sidebar.open {
                 transform: translateX(0);
             }
-            .mobile-sidebar-close {
+            .sidebar-brand {
                 display: flex;
+            }
+            .mobile-sidebar-close {
+                display: inline-flex;
             }
             .admin-main {
                 margin-left: 0;
                 width: 100%;
             }
-            .hamburger {
-                display: block;
-            }
             .admin-topbar {
-                padding: 0 1.5rem;
+                display: flex;
+            }
+            .hamburger {
+                display: inline-flex;
             }
             .admin-content {
-                padding: 1.5rem;
+                padding: 1.1rem 1rem 2rem;
             }
-        }
-        
-        .card {
-            background: var(--tp-cream-light);
-            border-radius: 14px;
-            box-shadow: 0 4px 16px rgba(43, 17, 41, 0.04);
-            border: 1.5px solid var(--tp-cream-border);
         }
     </style>
     {% block extra_css %}{% endblock %}
@@ -332,69 +633,84 @@
 
     <aside class="admin-sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <a href="/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit;">
-                {% if site_settings.site_logo %}
-                    <img src="{{ site_settings.site_logo.url }}" alt="TRUST PROTOCOL" style="height: 44px; width: auto; max-width: 52px; object-fit: contain; border-radius: 6px; flex-shrink: 0;">
-                {% else %}
-                    <i class="fa-solid fa-shield-halved" style="font-size: 2.1rem; color: var(--tp-spring); flex-shrink: 0;"></i>
-                {% endif %}
+            <a href="/" class="sidebar-brand-link">
+                <span class="sidebar-brand-logo">
+                    {% if site_settings.site_logo %}
+                        <img src="{{ site_settings.site_logo.url }}" alt="TRUST PROTOCOL">
+                    {% else %}
+                        <i class="fa-solid fa-shield-halved"></i>
+                    {% endif %}
+                </span>
                 <div class="brand-text-container">
-                    <span class="brand-text-top">TRUST</span>
-                    <span class="brand-text-bottom">PROTOCOL</span>
+                    <span class="brand-text-top">TRUST Protocol</span>
+                    <span class="brand-text-bottom">Kampala • Admin</span>
                 </div>
             </a>
             <button class="mobile-sidebar-close" onclick="toggleSidebar()" aria-label="Close menu">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <nav class="sidebar-nav">
-            <a href="/admin-dashboard/" class="nav-item {% if not current_tab or current_tab == 'overview' %}active{% endif %}">
-                <i class="fa-solid fa-gauge-high"></i> Dashboard
+
+        <div class="sidebar-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="adminSidebarFilter" class="sidebar-search-input" placeholder="Search menu..." autocomplete="off">
+        </div>
+
+        <nav class="sidebar-nav" id="adminSidebarNav">
+            <a href="/admin-dashboard/" class="nav-item {% if not current_tab or current_tab == 'overview' %}active{% endif %}" data-nav-label="dashboard overview home">
+                <i class="fa-solid fa-table-cells-large"></i> Dashboard
             </a>
-            <div class="nav-dropdown-group">
+
+            <div class="sidebar-section-label">Operations</div>
+            <div class="nav-dropdown-group" data-nav-label="tenants directory requests">
                 <button type="button" onclick="toggleTenantsSubmenu()" class="nav-item nav-dropdown-toggle {% if current_tab == 'tenants' or current_tab == 'tenant_requests' %}active{% endif %}">
-                    <span style="display: inline-flex; align-items: center; gap: 0.85rem;">
+                    <span style="display: inline-flex; align-items: center; gap: 0.68rem;">
                         <i class="fa-solid fa-users"></i> Tenants
                     </span>
-                    <i id="tenants-submenu-chevron" class="fa-solid fa-chevron-down" style="font-size: 0.75rem; width: auto; transition: transform 0.25s ease; {% if current_tab == 'tenants' or current_tab == 'tenant_requests' %}transform: rotate(180deg);{% endif %}"></i>
+                    <i id="tenants-submenu-chevron" class="fa-solid fa-chevron-down" style="font-size: 0.7rem; width: auto; transition: transform 0.2s ease; {% if current_tab == 'tenants' or current_tab == 'tenant_requests' %}transform: rotate(180deg);{% endif %}"></i>
                 </button>
                 <div id="tenants-submenu" class="nav-submenu {% if current_tab == 'tenants' or current_tab == 'tenant_requests' %}open{% endif %}">
                     <a href="/admin-dashboard/?tab=tenants" class="nav-subitem {% if current_tab == 'tenants' %}active{% endif %}">
-                        <i class="fa-solid fa-address-book" style="font-size: 0.8rem;"></i> Tenants Directory
+                        Tenants Directory
                     </a>
                     <a href="/admin-dashboard/?tab=tenant_requests" class="nav-subitem {% if current_tab == 'tenant_requests' %}active{% endif %}">
-                        <i class="fa-solid fa-magnifying-glass-location" style="font-size: 0.8rem;"></i> Tenant Requests
+                        Tenant Requests
                     </a>
                 </div>
             </div>
-            <a href="/admin-dashboard/?tab=properties" class="nav-item {% if current_tab == 'properties' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=properties" class="nav-item {% if current_tab == 'properties' %}active{% endif %}" data-nav-label="properties houses listings land">
                 <i class="fa-solid fa-house-chimney"></i> Properties
             </a>
-            <a href="/admin-dashboard/?tab=applications" class="nav-item {% if current_tab == 'applications' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=applications" class="nav-item {% if current_tab == 'applications' %}active{% endif %}" data-nav-label="applications">
                 <i class="fa-solid fa-file-signature"></i> Applications
             </a>
-            <a href="/admin-dashboard/?tab=construction" class="nav-item {% if current_tab == 'construction' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=construction" class="nav-item {% if current_tab == 'construction' %}active{% endif %}" data-nav-label="construction projects diaspora">
                 <i class="fa-solid fa-helmet-safety"></i> Construction
             </a>
-            <a href="/admin-dashboard/?tab=offices" class="nav-item {% if current_tab == 'offices' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=offices" class="nav-item {% if current_tab == 'offices' %}active{% endif %}" data-nav-label="offices commercial">
                 <i class="fa-solid fa-briefcase"></i> Offices
             </a>
-            <a href="/admin-dashboard/?tab=agents" class="nav-item {% if current_tab == 'agents' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=agents" class="nav-item {% if current_tab == 'agents' %}active{% endif %}" data-nav-label="agents scouts field">
                 <i class="fa-solid fa-user-shield"></i> Agents
             </a>
-            <a href="/admin-dashboard/?tab=inspections" class="nav-item {% if current_tab == 'inspections' %}active{% endif %}">
+            <a href="/admin-dashboard/?tab=inspections" class="nav-item {% if current_tab == 'inspections' %}active{% endif %}" data-nav-label="inspections audits viewings">
                 <i class="fa-solid fa-clipboard-check"></i> Tenant Inspections
             </a>
-            <a href="/admin-dashboard/?tab=payments" class="nav-item {% if current_tab == 'payments' %}active{% endif %}">
+
+            <div class="sidebar-section-label">Finance</div>
+            <a href="/admin-dashboard/?tab=payments" class="nav-item {% if current_tab == 'payments' %}active{% endif %}" data-nav-label="payments escrow billing">
                 <i class="fa-solid fa-credit-card"></i> Payments
             </a>
-            <a href="/admin-dashboard/?tab=reports" class="nav-item {% if current_tab == 'reports' %}active{% endif %}">
-                <i class="fa-solid fa-file-pdf"></i> Reports
+            <a href="/admin-dashboard/?tab=reports" class="nav-item {% if current_tab == 'reports' %}active{% endif %}" data-nav-label="reports pdf analytics">
+                <i class="fa-solid fa-file-lines"></i> Reports
             </a>
-            <a href="/admin-dashboard/?tab=settings" class="nav-item {% if current_tab == 'settings' %}active{% endif %}">
-                <i class="fa-solid fa-gears"></i> Settings
+
+            <div class="sidebar-section-label">System</div>
+            <a href="/admin-dashboard/?tab=settings" class="nav-item {% if current_tab == 'settings' %}active{% endif %}" data-nav-label="settings branding slider assets">
+                <i class="fa-solid fa-gear"></i> Settings
             </a>
         </nav>
+
         <div class="sidebar-footer">
             <form action="/logout/" method="post" style="margin: 0;">
                 {% csrf_token %}
@@ -407,14 +723,12 @@
 
     <main class="admin-main">
         <header class="admin-topbar">
-            <button class="hamburger" onclick="toggleSidebar()">
+            <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle navigation">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-left: auto;">
-                <span style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--tp-plum);">Admin User</span>
-                <div style="width: 38px; height: 38px; background: var(--tp-plum); color: var(--tp-cream-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 0.95rem;">A</div>
-            </div>
+            <span style="font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--tp-plum);">TRUST Protocol</span>
         </header>
+
         {% if messages %}
         <div id="toast-container" style="position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(460px, calc(100vw - 2rem)); pointer-events: none;">
             {% for message in messages %}
@@ -449,11 +763,12 @@
             });
         </script>
         {% endif %}
+
         <div class="admin-content">
             {% block admin_content %}{% endblock %}
         </div>
     </main>
-    
+
     <script>
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
@@ -469,6 +784,37 @@
                 if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
             }
         }
+        document.addEventListener('DOMContentLoaded', function () {
+            const sideSearch = document.getElementById('adminSidebarFilter');
+            const navEl = document.getElementById('adminSidebarNav');
+            if (sideSearch && navEl) {
+                sideSearch.addEventListener('input', function () {
+                    const q = this.value.trim().toLowerCase();
+                    navEl.querySelectorAll('[data-nav-label]').forEach(function (el) {
+                        const hay = (el.getAttribute('data-nav-label') + ' ' + el.textContent).toLowerCase();
+                        el.style.display = (!q || hay.includes(q)) ? '' : 'none';
+                    });
+                });
+            }
+            const quickJump = document.getElementById('adminGlobalQuickJump');
+            if (quickJump) {
+                document.addEventListener('keydown', function (e) {
+                    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                        e.preventDefault();
+                        quickJump.focus();
+                    }
+                });
+                quickJump.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        const q = this.value.trim().toLowerCase();
+                        if (!q) return;
+                        const links = Array.from(document.querySelectorAll('#adminSidebarNav a[href]'));
+                        const match = links.find(a => a.textContent.toLowerCase().includes(q) || (a.getAttribute('data-nav-label') || '').includes(q));
+                        if (match) window.location.href = match.getAttribute('href');
+                    }
+                });
+            }
+        });
     </script>
     {% include "partials/image_skeleton.html" %}
     {% block extra_js %}{% endblock %}
