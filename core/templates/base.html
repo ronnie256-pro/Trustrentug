@@ -4,18 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ meta_title|default:site_settings.site_name|default:"TRUST Protocol | Premium Verified Rental Properties & Apartments in Uganda" }}{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}{{ meta_description|default:'Find verified apartments, houses, offices, and land for rent in Kampala, Wakiso, and Entebbe with TRUST Protocol escrow verification.' }}{% endblock %}">
+    <title>{% block title %}{{ meta_title|default:site_settings.site_name|default:"TRUST Protocol | Premium Verified
+        Rental Properties & Apartments in Uganda" }}{% endblock %}</title>
+    <meta name="description"
+        content="{% block meta_description %}{{ meta_description|default:'Find verified apartments, houses, offices, and land for rent in Kampala, Wakiso, and Entebbe with TRUST Protocol escrow verification.' }}{% endblock %}">
     <meta name="google-site-verification" content="vPox8OeRVeGKJaP9lILsqT5zMyQt4wvYsplGAq5c9ug" />
     <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEASUREMENT_ID"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-MEASUREMENT_ID');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-MEASUREMENT_ID');
     </script>
 
     {% if site_settings.site_icon %}
@@ -39,7 +41,8 @@
     {% block extra_css %}{% endblock %}
 
     <style>
-        html, body {
+        html,
+        body {
             overflow-x: hidden !important;
             width: 100% !important;
             max-width: 100% !important;
@@ -67,7 +70,7 @@
         .navbar {
             background-color: #03543f !important;
             border-bottom: 2px solid var(--color-gold);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
             padding: 0.85rem 0;
             position: fixed !important;
             top: 0 !important;
@@ -144,17 +147,21 @@
             .navbar-brand {
                 gap: 0.5rem !important;
             }
+
             .navbar-brand .brand-logo-img {
                 height: 46px;
                 max-width: 52px;
             }
+
             .navbar-brand .brand-icon-fallback {
                 font-size: 2.1rem;
             }
+
             .navbar-brand .brand-text-top {
                 font-size: 1.1rem;
                 letter-spacing: 1px;
             }
+
             .navbar-brand .brand-text-bottom {
                 font-size: 0.72rem;
                 letter-spacing: 2px;
@@ -254,6 +261,7 @@
                 flex-wrap: wrap;
             }
         }
+
         /* ─── INSTITUTIONAL 4-COLUMN DEEP PLUM FOOTER ─── */
         footer.tp-footer {
             background-color: #2B1129 !important;
@@ -372,14 +380,17 @@
             footer.tp-footer {
                 padding: 2.5rem 0 1.5rem 0 !important;
             }
+
             .tp-footer .footer-grid {
                 grid-template-columns: repeat(2, 1fr) !important;
                 gap: 1.75rem 1.25rem !important;
                 text-align: left !important;
             }
+
             .tp-footer .footer-links a {
                 font-size: 0.88rem !important;
             }
+
             .tp-footer .footer-bottom-bar {
                 flex-direction: column;
                 align-items: center;
@@ -397,9 +408,9 @@
         <div class="container">
             <a href="{% url 'home' %}" class="navbar-brand">
                 {% if site_settings.site_logo %}
-                    <img src="{{ site_settings.site_logo.url }}" alt="TRUST PROTOCOL" class="brand-logo-img">
+                <img src="{{ site_settings.site_logo.url }}" alt="TRUST PROTOCOL" class="brand-logo-img">
                 {% else %}
-                    <i class="fa-solid fa-shield-halved brand-icon-fallback"></i>
+                <i class="fa-solid fa-shield-halved brand-icon-fallback"></i>
                 {% endif %}
                 <div class="brand-text-container">
                     <span class="brand-text-top">TRUST</span>
@@ -412,31 +423,40 @@
             </button>
 
             <ul class="nav-links" id="nav-links">
-                <li><a href="/search/" class="{% if '/search/' in request.path or '/rentals/' in request.path or '/property/' in request.path and not is_office %}is-active{% endif %}">Houses</a></li>
-                <li><a href="{% url 'offices' %}" class="{% if '/offices/' in request.path or is_office %}is-active{% endif %}">Offices</a></li>
+                <li><a href="/search/"
+                        class="{% if '/search/' in request.path or '/rentals/' in request.path or '/property/' in request.path and not is_office %}is-active{% endif %}">Houses</a>
+                </li>
+                <li><a href="{% url 'offices' %}"
+                        class="{% if '/offices/' in request.path or is_office %}is-active{% endif %}">Offices</a></li>
                 <li><a href="/nearby/" class="{% if '/nearby/' in request.path %}is-active{% endif %}">Map</a></li>
-                <li><a href="{% url 'projects_list' %}" class="{% if '/projects/' in request.path %}is-active{% endif %}">Projects</a></li>
-                <li><a href="/about-us/" class="{% if '/about-us/' in request.path %}is-active{% endif %}">About Us</a></li>
-                <li class="mobile-only-auth" style="padding-top: 1rem; border-top: 1px solid rgba(203, 163, 88, 0.3); margin-top: 0.5rem;">
+                <li><a href="{% url 'projects_list' %}"
+                        class="{% if '/projects/' in request.path %}is-active{% endif %}">Projects</a></li>
+                <li><a href="/about-us/" class="{% if '/about-us/' in request.path %}is-active{% endif %}">About Us</a>
+                </li>
+                <li class="mobile-only-auth"
+                    style="padding-top: 1rem; border-top: 1px solid rgba(203, 163, 88, 0.3); margin-top: 0.5rem;">
                     {% if user.is_authenticated %}
                     <a href="{% if user.is_superuser or user.username == 'admin' or user.username == 'trustadmin' %}/admin-dashboard/{% elif user.profile.role == 'agent' or user.profile.role == 'landlord' or user.username == 'owner' %}/landlord/{% else %}/tenant/dashboard/{% endif %}"
                         class="btn btn-primary" style="text-align: center; width: 100%; display: block;">Dashboard</a>
                     <form action="/logout/" method="post" style="width: 100%; margin-top: 0.5rem;">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-outline-gold" style="width: 100%; text-align: center; display: block;">Logout</button>
+                        <button type="submit" class="btn btn-outline-gold"
+                            style="width: 100%; text-align: center; display: block;">Logout</button>
                     </form>
                     {% else %}
-                    <a href="/login/" aria-label="Account — Login or Register" style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.98rem; width: 100%;">
+                    <a href="/login/" aria-label="Account — Login or Register"
+                        style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.98rem; width: 100%;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <defs>
                                 <clipPath id="tpAccountClipMobile">
-                                    <circle cx="12" cy="12" r="9.4"/>
+                                    <circle cx="12" cy="12" r="9.4" />
                                 </clipPath>
                             </defs>
-                            <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.9"/>
+                            <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.9" />
                             <g clip-path="url(#tpAccountClipMobile)">
-                                <circle cx="12" cy="9.1" r="3.45" fill="currentColor"/>
-                                <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z" fill="currentColor"/>
+                                <circle cx="12" cy="9.1" r="3.45" fill="currentColor" />
+                                <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z"
+                                    fill="currentColor" />
                             </g>
                         </svg>
                         <span>Account</span>
@@ -445,7 +465,8 @@
                 </li>
             </ul>
 
-            <div class="nav-auth desktop-only-auth" id="nav-auth" style="display: flex; align-items: center; gap: 0.85rem;">
+            <div class="nav-auth desktop-only-auth" id="nav-auth"
+                style="display: flex; align-items: center; gap: 0.85rem;">
                 {% if user.is_authenticated %}
                 <a href="{% if user.is_superuser or user.username == 'admin' or user.username == 'trustadmin' %}/admin-dashboard/{% elif user.profile.role == 'agent' or user.profile.role == 'landlord' or user.username == 'owner' %}/landlord/{% else %}/tenant/dashboard/{% endif %}"
                     class="btn btn-primary">Dashboard</a>
@@ -455,19 +476,20 @@
                 </form>
                 {% else %}
                 <a href="/login/" class="nav-account-icon-link" title="Login / Register" aria-label="Login or Register"
-                   style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: #FFFFFF; text-decoration: none; transition: transform 0.2s ease, opacity 0.2s ease;"
-                   onmouseover="this.style.transform='scale(1.08)'; this.style.opacity='0.9';"
-                   onmouseout="this.style.transform='scale(1)'; this.style.opacity='1';">
+                    style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: #FFFFFF; text-decoration: none; transition: transform 0.2s ease, opacity 0.2s ease;"
+                    onmouseover="this.style.transform='scale(1.08)'; this.style.opacity='0.9';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.opacity='1';">
                     <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <defs>
                             <clipPath id="tpAccountClipDesktop">
-                                <circle cx="12" cy="12" r="9.4"/>
+                                <circle cx="12" cy="12" r="9.4" />
                             </clipPath>
                         </defs>
-                        <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.85"/>
+                        <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.85" />
                         <g clip-path="url(#tpAccountClipDesktop)">
-                            <circle cx="12" cy="9.1" r="3.45" fill="currentColor"/>
-                            <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z" fill="currentColor"/>
+                            <circle cx="12" cy="9.1" r="3.45" fill="currentColor" />
+                            <path d="M4.5 21.5C5.2 16.9 8.1 14.6 12 14.6C15.9 14.6 18.8 16.9 19.5 21.5H4.5Z"
+                                fill="currentColor" />
                         </g>
                     </svg>
                 </a>
@@ -480,10 +502,10 @@
     <main>
         {% if messages %}
         <!-- Toast Notification System (Top Center) -->
-        <div id="toast-container" style="position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(460px, calc(100vw - 2rem)); pointer-events: none;">
+        <div id="toast-container"
+            style="position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(460px, calc(100vw - 2rem)); pointer-events: none;">
             {% for message in messages %}
-            <div class="toast-msg" data-type="{{ message.tags }}"
-                 style="pointer-events: all;
+            <div class="toast-msg" data-type="{{ message.tags }}" style="pointer-events: all;
                         width: 100%;
                         display: flex;
                         align-items: center;
@@ -501,11 +523,11 @@
                         animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
                         transition: opacity 0.35s ease, transform 0.35s ease;">
                 <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"
-                   style="font-size: 1.1rem; flex-shrink: 0; color: {% if message.tags == 'error' %}#ef4444{% elif message.tags == 'success' %}#10b981{% else %}#f59e0b{% endif %};"></i>
+                    style="font-size: 1.1rem; flex-shrink: 0; color: {% if message.tags == 'error' %}#ef4444{% elif message.tags == 'success' %}#10b981{% else %}#f59e0b{% endif %};"></i>
                 <span style="flex: 1; line-height: 1.4;">{{ message }}</span>
                 <button onclick="dismissToast(this.closest('.toast-msg'))"
-                        style="background: none; border: none; cursor: pointer; padding: 0.1rem 0.2rem; opacity: 0.45; font-size: 1rem; color: inherit; flex-shrink: 0; transition: opacity 0.2s;"
-                        onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.45'">
+                    style="background: none; border: none; cursor: pointer; padding: 0.1rem 0.2rem; opacity: 0.45; font-size: 1rem; color: inherit; flex-shrink: 0; transition: opacity 0.2s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.45'">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -513,8 +535,15 @@
         </div>
         <style>
             @keyframes toast-in {
-                from { opacity: 0; transform: translateY(-22px) scale(0.96); }
-                to   { opacity: 1; transform: translateY(0)     scale(1); }
+                from {
+                    opacity: 0;
+                    transform: translateY(-22px) scale(0.96);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
             }
         </style>
         <script>
@@ -534,7 +563,7 @@
                     toggleBtn.addEventListener('click', function () {
                         navLinks.classList.toggle('active');
                         if (navAuth) navAuth.classList.toggle('mobile-active');
-                        
+
                         const icon = toggleBtn.querySelector('i');
                         if (icon) {
                             if (navLinks.classList.contains('active')) {
@@ -557,37 +586,48 @@
         {% endif %}
         {% if active_popup %}
         <!-- Glassmorphic Popup Modal Overlay -->
-        <div id="dynamic-system-popup" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 25, 20, 0.45); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 2rem;">
-            <div style="background: rgba(255, 255, 255, 0.95); border: 2px solid var(--color-gold); border-radius: 16px; width: 100%; max-width: 580px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; animation: popupScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; display: flex; flex-direction: column;">
+        <div id="dynamic-system-popup"
+            style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 25, 20, 0.45); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+            <div
+                style="background: rgba(255, 255, 255, 0.95); border: 2px solid var(--color-gold); border-radius: 16px; width: 100%; max-width: 580px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; animation: popupScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; display: flex; flex-direction: column;">
                 <!-- Header -->
-                <div style="background: linear-gradient(to right, var(--color-emerald-darkest), var(--color-emerald)); padding: 1.5rem 2rem; color: white; display: flex; align-items: center; justify-content: space-between; position: relative;">
+                <div
+                    style="background: linear-gradient(to right, var(--color-emerald-darkest), var(--color-emerald)); padding: 1.5rem 2rem; color: white; display: flex; align-items: center; justify-content: space-between; position: relative;">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         {% if active_popup.popup_type == 'marketing' %}
                         <i class="fa-solid fa-rectangle-ad" style="color: var(--color-gold); font-size: 1.4rem;"></i>
                         {% else %}
                         <i class="fa-solid fa-circle-info" style="color: var(--color-gold); font-size: 1.4rem;"></i>
                         {% endif %}
-                        <h4 style="margin: 0; font-family: var(--font-heading); color: white; font-size: 1.15rem; font-weight: 600;">{{ active_popup.title }}</h4>
+                        <h4
+                            style="margin: 0; font-family: var(--font-heading); color: white; font-size: 1.15rem; font-weight: 600;">
+                            {{ active_popup.title }}</h4>
                     </div>
-                    <button onclick="dismissSystemPopup()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.25rem; opacity: 0.8; transition: opacity 0.2s; font-family: inherit;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">&times;</button>
+                    <button onclick="dismissSystemPopup()"
+                        style="background: none; border: none; color: white; cursor: pointer; font-size: 1.25rem; opacity: 0.8; transition: opacity 0.2s; font-family: inherit;"
+                        onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">&times;</button>
                 </div>
 
                 <!-- Body Content -->
                 <div style="padding: 2rem; max-height: 70vh; overflow-y: auto;">
                     {% if active_popup.image %}
-                    <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; border: 1px solid #e2e8f0; max-height: 240px;">
-                        <img src="{{ active_popup.image.url }}" alt="{{ active_popup.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div
+                        style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; border: 1px solid #e2e8f0; max-height: 240px;">
+                        <img src="{{ active_popup.image.url }}" alt="{{ active_popup.title }}"
+                            style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     {% endif %}
-                    
+
                     <div style="font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6; color: #334155;">
                         {{ active_popup.content|safe }}
                     </div>
                 </div>
 
                 <!-- Footer -->
-                <div style="padding: 1.25rem 2rem; background: #f8fafc; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
-                    <button onclick="dismissSystemPopup()" class="btn btn-gold" style="padding: 0.6rem 2rem; border-radius: 6px; font-weight: 600; cursor: pointer; border: none; color: white;">
+                <div
+                    style="padding: 1.25rem 2rem; background: #f8fafc; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
+                    <button onclick="dismissSystemPopup()" class="btn btn-gold"
+                        style="padding: 0.6rem 2rem; border-radius: 6px; font-weight: 600; cursor: pointer; border: none; color: white;">
                         Got it, close
                     </button>
                 </div>
@@ -596,8 +636,15 @@
 
         <style>
             @keyframes popupScaleIn {
-                from { opacity: 0; transform: scale(0.9) translateY(20px); }
-                to { opacity: 1; transform: scale(1) translateY(0); }
+                from {
+                    opacity: 0;
+                    transform: scale(0.9) translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
             }
         </style>
 
@@ -644,6 +691,8 @@
                         <li><a href="/verification/">Verification Process</a></li>
                         <li><a href="/legal/">Contract Standards</a></li>
                         <li><a href="/disputes/">Dispute Resolution</a></li>
+                        <li><a href="/terms/">Terms &amp; Conditions</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -654,24 +703,25 @@
                         <li><a href="mailto:support@trustemail.com">support@trustemail.com</a></li>
                     </ul>
                     <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 1.05rem;">
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X"
+                            class="footer-social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                            class="footer-social-link"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                            class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                            class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+                            class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom-bar">
                 <div class="footer-brand-strip">
-                    {% if site_settings.site_logo %}
-                        <img src="{{ site_settings.site_logo.url }}" alt="{{ site_settings.site_name|default:'TRUST PROTOCOL' }}">
-                    {% else %}
-                        <i class="fa-solid fa-shield-halved" style="color: #00D67F; font-size: 1.15rem;"></i>
-                    {% endif %}
                     <span>&copy; 2026 TRUST PROTOCOL LIMITED. All rights reserved.</span>
-                    <button type="button" onclick="openAdminAuthModal()" class="admin-discreet-btn" title="" style="background: transparent; border: none; padding: 2px 6px; cursor: pointer; color: #00D67F; font-size: 0.95rem; transition: opacity 0.2s ease; display: inline-flex; align-items: center; opacity: 0.7;">
+                    <button type="button" onclick="openAdminAuthModal()" class="admin-discreet-btn" title=""
+                        style="background: transparent; border: none; padding: 2px 6px; cursor: pointer; color: #00D67F; font-size: 0.95rem; transition: opacity 0.2s ease; display: inline-flex; align-items: center; opacity: 0.7;">
                         <i class="fa-solid fa-circle-dot"></i>
                     </button>
                 </div>
@@ -691,7 +741,7 @@
                     e.stopPropagation();
                     navLinks.classList.toggle('active');
                     if (navAuth) navAuth.classList.toggle('mobile-active');
-                    
+
                     const icon = toggleBtn.querySelector('i');
                     if (icon) {
                         if (navLinks.classList.contains('active')) {
@@ -706,33 +756,46 @@
     </script>
 
     <!-- Admin 2FA Security Gate Modal -->
-    <div id="adminAuthModal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
-        <div style="background: #ffffff; width: 100%; max-width: 400px; border-radius: 20px; padding: 2.25rem 2rem 1.75rem 2rem; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border: 2px solid #047857; position: relative; margin: 1rem;">
-            <button type="button" onclick="closeAdminAuthModal()" style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; font-size: 1.2rem; color: #64748b; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+    <div id="adminAuthModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div
+            style="background: #ffffff; width: 100%; max-width: 400px; border-radius: 20px; padding: 2.25rem 2rem 1.75rem 2rem; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border: 2px solid #047857; position: relative; margin: 1rem;">
+            <button type="button" onclick="closeAdminAuthModal()"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; font-size: 1.2rem; color: #64748b; cursor: pointer;"><i
+                    class="fa-solid fa-xmark"></i></button>
 
             <form action="{% url 'admin_login_api' %}" method="POST" style="margin-top: 1rem;">
                 {% csrf_token %}
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Username</label>
+                    <label
+                        style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Username</label>
                     <div style="position: relative; display: flex; align-items: center;">
                         <i class="fa-solid fa-user-gear" style="position: absolute; left: 1rem; color: #94a3b8;"></i>
-                        <input type="text" name="admin_username" required style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; outline: none; background: #f8fafc;" placeholder="Username">
+                        <input type="text" name="admin_username" required
+                            style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; outline: none; background: #f8fafc;"
+                            placeholder="Username">
                     </div>
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Password</label>
+                    <label
+                        style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Password</label>
                     <div style="position: relative; display: flex; align-items: center;">
                         <i class="fa-solid fa-lock" style="position: absolute; left: 1rem; color: #94a3b8;"></i>
-                        <input type="password" name="admin_password" required style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; outline: none; background: #f8fafc;" placeholder="Password">
+                        <input type="password" name="admin_password" required
+                            style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; outline: none; background: #f8fafc;"
+                            placeholder="Password">
                     </div>
                 </div>
 
                 <div style="margin-bottom: 1.25rem;">
-                    <input type="text" name="totp_code" minlength="6" maxlength="6" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.15em; outline: none; background: #ffffff; color: #047857;" placeholder="Code" autocomplete="off">
+                    <input type="text" name="totp_code" minlength="6" maxlength="6"
+                        style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.15em; outline: none; background: #ffffff; color: #047857;"
+                        placeholder="Code" autocomplete="off">
                 </div>
 
-                <button type="submit" style="width: 100%; background: #047857; color: white; border: none; padding: 0.85rem; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);">
+                <button type="submit"
+                    style="width: 100%; background: #047857; color: white; border: none; padding: 0.85rem; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);">
                     Login
                 </button>
             </form>

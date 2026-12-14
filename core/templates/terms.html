@@ -1,0 +1,705 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions | TRUST Protocol Ltd{% endblock %}
+{% block meta_description %}Official Terms and Conditions governing access to and use of TRUST Protocol Ltd's property verification, escrow protection, inspection, management, and diaspora services in Uganda.{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tp-cream: #FBF5E6;
+    --tp-cream-soft: #FFFDF8;
+    --tp-plum: #2B1129;
+    --tp-plum-ink: #241722;
+    --tp-plum-muted: #5A4257;
+    --tp-spring: #00D67F;
+    --tp-border: #DDD0B8;
+    --tp-font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --tp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--tp-cream) !important;
+    color: var(--tp-plum-ink) !important;
+    font-family: var(--tp-font-body) !important;
+  }
+
+  .tp-terms-page {
+    background-color: var(--tp-cream);
+    width: 100%;
+    overflow-x: hidden;
+    padding-bottom: 3rem;
+  }
+
+  .tp-terms-banner {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    padding: 2rem 1.25rem 1.85rem;
+    text-align: center;
+  }
+
+  .tp-terms-banner h1 {
+    font-family: var(--tp-font-head);
+    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--tp-cream-soft) !important;
+    margin: 0;
+  }
+
+  /* A4 Paper Document Container */
+  .tp-doc-stage {
+    max-width: 840px;
+    margin: 2rem auto 0;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .tp-doc-sheet {
+    background-color: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    padding: 3rem 3.5rem 3.25rem;
+    color: var(--tp-plum-ink);
+    box-sizing: border-box;
+  }
+
+  /* Formal Document Letterhead */
+  .tp-doc-letterhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.85rem;
+    border-bottom: 2px solid var(--tp-plum);
+  }
+
+  .tp-doc-org {
+    font-family: var(--tp-font-head);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tp-plum);
+    margin: 0 0 0.25rem 0;
+  }
+
+  .tp-doc-title {
+    font-family: var(--tp-font-head);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.45rem 0;
+    line-height: 1.2;
+  }
+
+  .tp-doc-effective {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+    margin: 0;
+  }
+
+  .tp-doc-print-btn {
+    background-color: #FFFFFF;
+    border: 1px solid var(--tp-plum);
+    color: var(--tp-plum);
+    border-radius: 4px;
+    padding: 0.48rem 0.95rem;
+    font-family: var(--tp-font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tp-doc-print-btn:hover {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+  }
+
+  /* Clauses */
+  .tp-clause {
+    margin-bottom: 1.55rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid #EFE7D8;
+  }
+
+  .tp-clause:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .tp-clause h2 {
+    font-family: var(--tp-font-head);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.55rem 0;
+    line-height: 1.35;
+  }
+
+  .tp-clause p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--tp-plum-ink);
+    margin: 0 0 0.6rem 0;
+    text-align: left;
+  }
+
+  .tp-clause p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tp-clause ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0.7rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .tp-clause ul li {
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--tp-plum-ink);
+    padding-left: 1.15rem;
+    position: relative;
+  }
+
+  .tp-clause ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.56rem;
+    width: 4px;
+    height: 4px;
+    background-color: var(--tp-plum);
+  }
+
+  .tp-step-list {
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .tp-step-list li {
+    padding-left: 0 !important;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--tp-plum-ink);
+  }
+
+  .tp-step-list li::before {
+    display: none;
+  }
+
+  .tp-step-list strong {
+    color: var(--tp-plum);
+    font-family: var(--tp-font-head);
+  }
+
+  .tp-doc-contact a {
+    color: var(--tp-plum);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tp-doc-contact a:hover {
+    color: #00A863;
+  }
+
+  .tp-doc-final {
+    margin-top: 1.85rem;
+    padding-top: 1.45rem;
+    border-top: 2px solid var(--tp-plum);
+  }
+
+  .tp-doc-final h2 {
+    font-family: var(--tp-font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.55rem 0;
+  }
+
+  .tp-doc-final p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--tp-plum-ink);
+    margin: 0 0 0.6rem 0;
+  }
+
+  .tp-doc-signoff {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #EFE7D8;
+    font-family: var(--tp-font-head);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    line-height: 1.45;
+  }
+
+  .tp-doc-signoff span {
+    display: block;
+    font-family: var(--tp-font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+  }
+
+  @media (max-width: 720px) {
+    .tp-doc-stage {
+      margin-top: 1.25rem;
+      padding: 0 0.85rem;
+    }
+
+    .tp-doc-sheet {
+      padding: 1.5rem 1.15rem 1.85rem;
+    }
+
+    .tp-doc-letterhead {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tp-doc-title {
+      font-size: 1.32rem;
+    }
+
+    .tp-clause h2 {
+      font-size: 1.01rem;
+    }
+
+    .tp-clause p,
+    .tp-clause ul li,
+    .tp-step-list li {
+      font-size: 0.88rem;
+    }
+  }
+
+  @page {
+    size: 8.27in 11.69in;
+    margin: 0.79in;
+  }
+
+  @media print {
+    nav.navbar,
+    footer.tp-footer,
+    .tp-terms-banner,
+    .tp-doc-print-btn {
+      display: none !important;
+    }
+
+    body,
+    .tp-terms-page {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .tp-doc-stage {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .tp-doc-sheet {
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .tp-clause {
+      page-break-inside: avoid;
+    }
+
+    .tp-clause h2 {
+      page-break-after: avoid;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tp-terms-page">
+  <header class="tp-terms-banner">
+    <h1>Terms and Conditions</h1>
+  </header>
+
+  <div class="tp-doc-stage">
+    <article class="tp-doc-sheet">
+      <div class="tp-doc-letterhead">
+        <div>
+          <p class="tp-doc-org">TRUST PROTOCOL LTD</p>
+          <h2 class="tp-doc-title">TERMS AND CONDITIONS</h2>
+          <p class="tp-doc-effective">Effective Date: 1 January 2027</p>
+        </div>
+        <button type="button" class="tp-doc-print-btn" onclick="window.print()">Print Document</button>
+      </div>
+
+      <section class="tp-clause">
+        <h2>1. Introduction</h2>
+        <p>Welcome to TRUST Protocol Ltd ("TRUST Protocol", "we", "our", or "us").</p>
+        <p>These Terms and Conditions govern access to and use of our website, platform, mobile applications, communications, reports, verification services, inspection services, property management services, secure payment protection services, diaspora services, and all related offerings.</p>
+        <p>By accessing or using any TRUST Protocol service, you acknowledge that you have read, understood, and agreed to be bound by these Terms and Conditions.</p>
+        <p>If you do not agree with these Terms and Conditions, please discontinue use of our platform and services.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>2. About TRUST Protocol</h2>
+        <p>TRUST Protocol Ltd is a Ugandan property verification, tenant representation, transaction support, inspection, property management, and diaspora services company.</p>
+        <p>Our mission is to assist people in identifying, verifying, protecting, and managing property-related opportunities through transparency, accountability, documentation, and verification.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>3. Applicable Law</h2>
+        <p>These Terms and Conditions shall be governed by and interpreted in accordance with the laws of the Republic of Uganda, including applicable provisions of:</p>
+        <ul>
+          <li>The Constitution of the Republic of Uganda;</li>
+          <li>The Companies Act;</li>
+          <li>The Contracts Act;</li>
+          <li>The Land Act;</li>
+          <li>The Registration of Titles Act;</li>
+          <li>The Data Protection and Privacy Act, 2019;</li>
+          <li>The Electronic Transactions Act;</li>
+          <li>Any other applicable laws and regulations.</li>
+        </ul>
+      </section>
+
+      <section class="tp-clause">
+        <h2>4. Nature of Services</h2>
+        <p>TRUST Protocol provides services including:</p>
+        <ul>
+          <li>Property verification;</li>
+          <li>Tenant representation;</li>
+          <li>Property inspections;</li>
+          <li>Property management;</li>
+          <li>Secure Payment Protection;</li>
+          <li>Diaspora support services;</li>
+          <li>Transaction support services.</li>
+        </ul>
+        <p>Unless expressly stated in a written agreement, TRUST Protocol does not act as:</p>
+        <ul>
+          <li>A law firm;</li>
+          <li>A licensed advocate;</li>
+          <li>A financial institution;</li>
+          <li>An insurer;</li>
+          <li>A surveyor;</li>
+          <li>An engineer;</li>
+          <li>An architect;</li>
+          <li>A government authority.</li>
+        </ul>
+        <p>Clients requiring specialised professional advice should seek the services of appropriately qualified professionals.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>5. Eligibility</h2>
+        <p>To use TRUST Protocol services, you must:</p>
+        <ul>
+          <li>Be at least 18 years of age;</li>
+          <li>Have legal capacity to enter into contracts;</li>
+          <li>Provide accurate and truthful information;</li>
+          <li>Use the platform only for lawful purposes.</li>
+        </ul>
+        <p>TRUST Protocol reserves the right to refuse, suspend, or terminate services where false, misleading, incomplete, or fraudulent information has been provided.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>6. Tenant Services</h2>
+        <p>TRUST Protocol may assist tenants by:</p>
+        <ul>
+          <li>Identifying suitable properties;</li>
+          <li>Matching tenants with landlords;</li>
+          <li>Supporting tenancy processes;</li>
+          <li>Conducting verification activities;</li>
+          <li>Providing transaction support.</li>
+        </ul>
+        <p>While we strive to assist clients effectively, we do not guarantee that a particular property will be identified, secured, or approved.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>7. Property Listings</h2>
+        <p>Property information displayed on the platform may be provided by:</p>
+        <ul>
+          <li>Landlords;</li>
+          <li>Property owners;</li>
+          <li>Developers;</li>
+          <li>Agents;</li>
+          <li>TRUST Protocol representatives.</li>
+        </ul>
+        <p>While reasonable efforts are made to ensure accuracy, TRUST Protocol does not warrant that all listings remain continuously available, complete, current, or unchanged.</p>
+        <p>Property details may change without notice.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>8. Property Verification</h2>
+        <p>Property verification may include:</p>
+        <ul>
+          <li>Ownership verification;</li>
+          <li>Identity verification;</li>
+          <li>Property inspections;</li>
+          <li>Occupancy checks;</li>
+          <li>Documentation review;</li>
+          <li>Existence verification.</li>
+        </ul>
+        <p>Verification is intended to reduce risk and improve decision-making.</p>
+        <p>Verification does not constitute:</p>
+        <ul>
+          <li>A legal opinion;</li>
+          <li>A guarantee of ownership;</li>
+          <li>A guarantee against fraud;</li>
+          <li>A guarantee of future property performance;</li>
+          <li>A guarantee that a transaction is risk-free.</li>
+        </ul>
+        <p>Users remain responsible for their final decisions.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>9. Property Inspections</h2>
+        <p>TRUST Protocol inspections are generally visual and observational in nature.</p>
+        <p>Unless separately contracted, TRUST Protocol does not perform:</p>
+        <ul>
+          <li>Structural engineering assessments;</li>
+          <li>Architectural certifications;</li>
+          <li>Environmental assessments;</li>
+          <li>Quantity surveying services.</li>
+        </ul>
+        <p>Inspection reports should be interpreted within these limitations.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>10. Secure Payment Protection and Escrow Services</h2>
+        <p>TRUST Protocol may offer Secure Payment Protection services through escrow arrangements designed to reduce transactional risk and protect all parties involved.</p>
+        <p>Under an escrow arrangement, funds are deposited into a designated escrow account or approved escrow arrangement and are released only after the agreed conditions have been met and verified.</p>
+        <p>Escrow services may be used for:</p>
+        <ul>
+          <li>Property rentals;</li>
+          <li>Property purchases;</li>
+          <li>Land transactions;</li>
+          <li>Construction projects;</li>
+          <li>Property management services; and</li>
+          <li>Other approved transactions.</li>
+        </ul>
+        <p>TRUST Protocol may inspect properties, verify documents, review evidence, and perform other reasonable checks before releasing funds.</p>
+        <p>TRUST Protocol reserves the right to delay, suspend, or refuse the release of funds where:</p>
+        <ul>
+          <li>Fraud is suspected;</li>
+          <li>Ownership or entitlement is disputed;</li>
+          <li>Required documentation is missing or incomplete;</li>
+          <li>Agreed conditions have not been fulfilled;</li>
+          <li>A dispute exists between the parties;</li>
+          <li>A legal or regulatory concern arises.</li>
+        </ul>
+        <p>Where a dispute arises, funds may remain in escrow until the matter is resolved through agreement, mediation, arbitration, or a decision of a competent court.</p>
+        <p>Applicable escrow fees shall be communicated before commencement of the service.</p>
+        <p>TRUST Protocol acts as a neutral escrow facilitator and shall not be responsible for the underlying performance of the parties, property conditions, market fluctuations, or representations made by third parties.</p>
+        <p>While Secure Payment Protection significantly reduces risk, no escrow arrangement can eliminate all transaction risks.</p>
+        <p><strong>Our principle is simple: your money should not move until the agreed conditions have been met and verified.</strong></p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>11. Property Management Services</h2>
+        <p>Where engaged by a property owner, TRUST Protocol may provide:</p>
+        <ul>
+          <li>Property marketing;</li>
+          <li>Tenant sourcing;</li>
+          <li>Tenant screening;</li>
+          <li>Rent collection support;</li>
+          <li>Inspection services;</li>
+          <li>Maintenance coordination;</li>
+          <li>Reporting services.</li>
+        </ul>
+        <p>The specific scope of work shall be governed by a separate Property Management Agreement.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>12. Diaspora Services</h2>
+        <p>TRUST Protocol may provide services to Ugandans living abroad, including:</p>
+        <ul>
+          <li>Property inspections;</li>
+          <li>Construction supervision;</li>
+          <li>Project monitoring;</li>
+          <li>Progress reporting;</li>
+          <li>Property management;</li>
+          <li>Local representation;</li>
+          <li>Transaction support.</li>
+        </ul>
+        <p>TRUST Protocol acts as an independent monitoring and reporting service and does not assume the responsibilities of contractors, engineers, architects, or public authorities unless specifically agreed in writing.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>13. Fraud Prevention</h2>
+        <p>TRUST Protocol maintains a zero-tolerance approach to fraud.</p>
+        <p>Where fraud, attempted fraud, forgery, identity misrepresentation, suspicious transactions, or unlawful conduct is suspected, TRUST Protocol may:</p>
+        <ul>
+          <li>Suspend services;</li>
+          <li>Refuse transactions;</li>
+          <li>Suspend escrow processes;</li>
+          <li>Terminate services;</li>
+          <li>Report matters to competent authorities.</li>
+        </ul>
+        <p>Such actions may be taken without prior notice.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>14. User Responsibilities</h2>
+        <p>Users agree to:</p>
+        <ul>
+          <li>Provide truthful and accurate information;</li>
+          <li>Cooperate with verification requests;</li>
+          <li>Respect contractual obligations;</li>
+          <li>Use services lawfully;</li>
+          <li>Refrain from fraudulent or misleading conduct.</li>
+        </ul>
+        <p>Users remain responsible for decisions made based on information obtained through the platform.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>15. Fees and Charges</h2>
+        <p>Certain services attract fees.</p>
+        <p>Fees may vary depending on:</p>
+        <ul>
+          <li>Transaction value;</li>
+          <li>Property type;</li>
+          <li>Location;</li>
+          <li>Verification requirements;</li>
+          <li>Inspection requirements;</li>
+          <li>Complexity of the assignment.</li>
+        </ul>
+        <p>Applicable fees shall be communicated before engagement.</p>
+        <p>Where additional charges become necessary, they will be communicated as clearly as possible in advance.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>16. No Legal Advice</h2>
+        <p>Information provided by TRUST Protocol does not constitute legal advice.</p>
+        <p>Clients requiring legal advice should consult an advocate licensed to practise law in Uganda.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>17. Third-Party Services</h2>
+        <p>TRUST Protocol may engage or interact with:</p>
+        <ul>
+          <li>Landlords;</li>
+          <li>Contractors;</li>
+          <li>Property developers;</li>
+          <li>Agents;</li>
+          <li>Financial institutions;</li>
+          <li>Government agencies;</li>
+          <li>Utility providers.</li>
+        </ul>
+        <p>TRUST Protocol is not responsible for the acts, omissions, negligence, conduct, or representations of independent third parties.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>18. Intellectual Property</h2>
+        <p>All content, branding, systems, reports, templates, forms, verification methodologies, software, designs, and workflows associated with TRUST Protocol remain its exclusive property unless otherwise stated.</p>
+        <p>No content may be copied, reproduced, distributed, modified, or commercialised without prior written consent.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>19. Privacy and Data Protection</h2>
+        <p>TRUST Protocol is committed to protecting personal information in accordance with the Data Protection and Privacy Act, 2019.</p>
+        <p>Collection, processing, storage, and disclosure of personal information shall be governed by the TRUST Protocol Information Security and Data Protection Policy.</p>
+        <p>By using our services, users consent to the processing of information necessary for service delivery.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>20. Limitation of Liability</h2>
+        <p>To the fullest extent permitted by law, TRUST Protocol shall not be liable for:</p>
+        <ul>
+          <li>Property defects;</li>
+          <li>Construction defects;</li>
+          <li>Market changes;</li>
+          <li>Delays caused by third parties;</li>
+          <li>Loss of profits;</li>
+          <li>Loss of opportunities;</li>
+          <li>Indirect or consequential losses;</li>
+          <li>Misrepresentations made by third parties.</li>
+        </ul>
+        <p>Except where prohibited by law, TRUST Protocol's total liability shall not exceed the fees paid to TRUST Protocol for the specific service giving rise to the claim.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>21. No Guarantee</h2>
+        <p>TRUST Protocol does not guarantee:</p>
+        <ul>
+          <li>Property availability;</li>
+          <li>Rental approvals;</li>
+          <li>Construction outcomes;</li>
+          <li>Occupancy rates;</li>
+          <li>Investment returns;</li>
+          <li>Financial performance;</li>
+          <li>Transaction success.</li>
+        </ul>
+        <p>Services are provided on a best-efforts basis.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>22. Electronic Communications</h2>
+        <p>Users agree that electronic records, emails, online forms, digital approvals, scanned signatures, and electronic communications may be relied upon as evidence of transactions and instructions, subject to applicable law.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>23. Dispute Resolution</h2>
+        <p>Any dispute arising from the use of TRUST Protocol services shall, where possible, be resolved through:</p>
+        <ol class="tp-step-list">
+          <li><strong>Step 1: Negotiation</strong> — Good-faith discussions between the parties.</li>
+          <li><strong>Step 2: Mediation</strong> — Mediation by a mutually agreed mediator.</li>
+          <li><strong>Step 3: Arbitration</strong> — Arbitration conducted in Kampala, Uganda.</li>
+          <li><strong>Step 4: Courts</strong> — Referral to courts of competent jurisdiction in Uganda where necessary.</li>
+        </ol>
+      </section>
+
+      <section class="tp-clause">
+        <h2>24. Suspension and Termination</h2>
+        <p>TRUST Protocol reserves the right to suspend or terminate access to services where:</p>
+        <ul>
+          <li>These Terms are violated;</li>
+          <li>Fraud is suspected;</li>
+          <li>False information is provided;</li>
+          <li>Platform security is threatened;</li>
+          <li>Unlawful conduct is detected.</li>
+        </ul>
+      </section>
+
+      <section class="tp-clause">
+        <h2>25. Amendments</h2>
+        <p>TRUST Protocol may amend these Terms and Conditions from time to time.</p>
+        <p>Revised versions become effective upon publication on the website unless otherwise stated.</p>
+        <p>Continued use of the platform constitutes acceptance of such revisions.</p>
+      </section>
+
+      <section class="tp-clause tp-doc-contact">
+        <h2>26. Contact Information</h2>
+        <p><strong>TRUST Protocol Ltd</strong></p>
+        <p>Email: <a href="mailto:info@trustrentug.com">info@trustrentug.com</a></p>
+        <p>Website: <a href="http://www.trustrentug.com/" target="_blank" rel="noopener noreferrer">www.trustrentug.com</a></p>
+        <p>Phone: <a href="tel:+256201003666">+256 201 003 666</a></p>
+      </section>
+
+      <section class="tp-doc-final">
+        <h2>Final Statement</h2>
+        <p>TRUST Protocol exists to make property transactions safer, more transparent, and more predictable.</p>
+        <p>While no system can eliminate all risk, our commitment is to replace uncertainty with verification, documentation, accountability, and trust.</p>
+        <div class="tp-doc-signoff">
+          TRUST Protocol
+          <span>Where Every Property Is Verified.</span>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+{% endblock %}

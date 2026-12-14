@@ -2632,6 +2632,12 @@ def legal_standards_view(request):
 def disputes_view(request):
     return render(request, 'disputes.html')
 
+def terms_view(request):
+    return render(request, 'terms.html')
+
+def privacy_view(request):
+    return render(request, 'privacy.html')
+
 
 
 

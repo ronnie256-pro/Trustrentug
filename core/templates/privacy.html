@@ -1,0 +1,671 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy | TRUST Protocol Ltd{% endblock %}
+{% block meta_description %}Official Privacy Policy of TRUST Protocol Ltd explaining how we collect, use, store, disclose, and protect personal information under Uganda's Data Protection and Privacy Act, 2019.{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tp-cream: #FBF5E6;
+    --tp-cream-soft: #FFFDF8;
+    --tp-plum: #2B1129;
+    --tp-plum-ink: #241722;
+    --tp-plum-muted: #5A4257;
+    --tp-spring: #00D67F;
+    --tp-border: #DDD0B8;
+    --tp-font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --tp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--tp-cream) !important;
+    color: var(--tp-plum-ink) !important;
+    font-family: var(--tp-font-body) !important;
+  }
+
+  .tp-terms-page {
+    background-color: var(--tp-cream);
+    width: 100%;
+    overflow-x: hidden;
+    padding-bottom: 3rem;
+  }
+
+  .tp-terms-banner {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    padding: 2rem 1.25rem 1.85rem;
+    text-align: center;
+  }
+
+  .tp-terms-banner h1 {
+    font-family: var(--tp-font-head);
+    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--tp-cream-soft) !important;
+    margin: 0;
+  }
+
+  /* A4 Paper Document Container */
+  .tp-doc-stage {
+    max-width: 840px;
+    margin: 2rem auto 0;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .tp-doc-sheet {
+    background-color: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    padding: 3rem 3.5rem 3.25rem;
+    color: var(--tp-plum-ink);
+    box-sizing: border-box;
+  }
+
+  /* Formal Document Letterhead */
+  .tp-doc-letterhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.85rem;
+    border-bottom: 2px solid var(--tp-plum);
+  }
+
+  .tp-doc-org {
+    font-family: var(--tp-font-head);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tp-plum);
+    margin: 0 0 0.25rem 0;
+  }
+
+  .tp-doc-title {
+    font-family: var(--tp-font-head);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.45rem 0;
+    line-height: 1.2;
+  }
+
+  .tp-doc-effective {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+    margin: 0;
+  }
+
+  .tp-doc-print-btn {
+    background-color: #FFFFFF;
+    border: 1px solid var(--tp-plum);
+    color: var(--tp-plum);
+    border-radius: 4px;
+    padding: 0.48rem 0.95rem;
+    font-family: var(--tp-font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tp-doc-print-btn:hover {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+  }
+
+  /* Clauses */
+  .tp-clause {
+    margin-bottom: 1.55rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid #EFE7D8;
+  }
+
+  .tp-clause:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .tp-clause h2 {
+    font-family: var(--tp-font-head);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.55rem 0;
+    line-height: 1.35;
+  }
+
+  .tp-clause h3 {
+    font-family: var(--tp-font-head);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0.95rem 0 0.35rem 0;
+    line-height: 1.35;
+  }
+
+  .tp-clause p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--tp-plum-ink);
+    margin: 0 0 0.6rem 0;
+    text-align: left;
+  }
+
+  .tp-clause p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tp-clause ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0.7rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .tp-clause ul li {
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--tp-plum-ink);
+    padding-left: 1.15rem;
+    position: relative;
+  }
+
+  .tp-clause ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.56rem;
+    width: 4px;
+    height: 4px;
+    background-color: var(--tp-plum);
+  }
+
+  .tp-doc-contact a {
+    color: var(--tp-plum);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tp-doc-contact a:hover {
+    color: #00A863;
+  }
+
+  .tp-doc-final {
+    margin-top: 1.85rem;
+    padding-top: 1.45rem;
+    border-top: 2px solid var(--tp-plum);
+  }
+
+  .tp-doc-final h2 {
+    font-family: var(--tp-font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.55rem 0;
+  }
+
+  .tp-doc-final p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--tp-plum-ink);
+    margin: 0 0 0.6rem 0;
+  }
+
+  .tp-doc-signoff {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #EFE7D8;
+    font-family: var(--tp-font-head);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--tp-plum);
+    line-height: 1.45;
+  }
+
+  .tp-doc-signoff span {
+    display: block;
+    font-family: var(--tp-font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tp-plum-muted);
+  }
+
+  @media (max-width: 720px) {
+    .tp-doc-stage {
+      margin-top: 1.25rem;
+      padding: 0 0.85rem;
+    }
+
+    .tp-doc-sheet {
+      padding: 1.5rem 1.15rem 1.85rem;
+    }
+
+    .tp-doc-letterhead {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tp-doc-title {
+      font-size: 1.32rem;
+    }
+
+    .tp-clause h2 {
+      font-size: 1.01rem;
+    }
+
+    .tp-clause h3 {
+      font-size: 0.93rem;
+    }
+
+    .tp-clause p,
+    .tp-clause ul li {
+      font-size: 0.88rem;
+    }
+  }
+
+  @page {
+    size: 8.27in 11.69in;
+    margin: 0.79in;
+  }
+
+  @media print {
+    nav.navbar,
+    footer.tp-footer,
+    .tp-terms-banner,
+    .tp-doc-print-btn {
+      display: none !important;
+    }
+
+    body,
+    .tp-terms-page {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .tp-doc-stage {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .tp-doc-sheet {
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .tp-clause {
+      page-break-inside: avoid;
+    }
+
+    .tp-clause h2,
+    .tp-clause h3 {
+      page-break-after: avoid;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tp-terms-page">
+  <header class="tp-terms-banner">
+    <h1>Privacy Policy</h1>
+  </header>
+
+  <div class="tp-doc-stage">
+    <article class="tp-doc-sheet">
+      <div class="tp-doc-letterhead">
+        <div>
+          <p class="tp-doc-org">TRUST PROTOCOL LTD</p>
+          <h2 class="tp-doc-title">PRIVACY POLICY</h2>
+          <p class="tp-doc-effective">Effective Date: 1 January 2027</p>
+        </div>
+        <button type="button" class="tp-doc-print-btn" onclick="window.print()">Print Document</button>
+      </div>
+
+      <section class="tp-clause">
+        <h2>1. Introduction</h2>
+        <p>TRUST Protocol Ltd ("TRUST Protocol", "we", "our", or "us") is committed to protecting the privacy, confidentiality, and security of personal information entrusted to us.</p>
+        <p>This Privacy Policy explains how we collect, use, store, disclose, and protect personal information obtained through our website, mobile applications, communications, inspections, property management services, secure payment protection services, diaspora services, and related activities.</p>
+        <p>By accessing our website or using our services, you consent to the practices described in this Privacy Policy.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>2. Our Privacy Commitment</h2>
+        <p>TRUST Protocol was founded on the principles of verification, accountability, transparency, and trust.</p>
+        <p>Those same principles guide how we handle personal information.</p>
+        <p>We are committed to:</p>
+        <ul>
+          <li>Collecting information lawfully and fairly;</li>
+          <li>Collecting only information necessary for legitimate business purposes;</li>
+          <li>Protecting information through appropriate safeguards;</li>
+          <li>Being transparent about how information is used;</li>
+          <li>Respecting the rights of individuals under applicable law.</li>
+        </ul>
+      </section>
+
+      <section class="tp-clause">
+        <h2>3. Applicable Law</h2>
+        <p>This Privacy Policy is intended to comply with:</p>
+        <ul>
+          <li>The Constitution of the Republic of Uganda;</li>
+          <li>The Data Protection and Privacy Act, 2019;</li>
+          <li>The Data Protection and Privacy Regulations;</li>
+          <li>The Electronic Transactions Act;</li>
+          <li>Other applicable laws and regulations of Uganda.</li>
+        </ul>
+      </section>
+
+      <section class="tp-clause">
+        <h2>4. Information We Collect</h2>
+        <p>Depending on the service requested, we may collect the following categories of information.</p>
+
+        <h3>Personal Information</h3>
+        <ul>
+          <li>Full name</li>
+          <li>National Identification Number (where required)</li>
+          <li>Passport details (where applicable)</li>
+          <li>Telephone number</li>
+          <li>Email address</li>
+          <li>Physical address</li>
+          <li>Date of birth</li>
+          <li>Country of residence</li>
+        </ul>
+
+        <h3>Property Information</h3>
+        <ul>
+          <li>Property addresses</li>
+          <li>Ownership information</li>
+          <li>Property photographs and videos</li>
+          <li>Inspection information</li>
+          <li>Property management records</li>
+        </ul>
+
+        <h3>Housing Requirement Information</h3>
+        <p>Where you ask us to help find a property, we may collect:</p>
+        <ul>
+          <li>Preferred location</li>
+          <li>Budget range</li>
+          <li>Property type</li>
+          <li>Number of bedrooms</li>
+          <li>Move-in date</li>
+          <li>Housing preferences</li>
+          <li>Accessibility requirements</li>
+          <li>Other housing-related needs</li>
+        </ul>
+
+        <h3>Transaction Information</h3>
+        <ul>
+          <li>Rental information</li>
+          <li>Purchase information</li>
+          <li>Escrow instructions</li>
+          <li>Payment confirmations</li>
+          <li>Project-related information</li>
+        </ul>
+
+        <h3>Communication Information</h3>
+        <ul>
+          <li>Emails</li>
+          <li>Website submissions</li>
+          <li>WhatsApp messages</li>
+          <li>Telephone conversations</li>
+          <li>Meeting notes</li>
+          <li>Customer service records</li>
+        </ul>
+
+        <h3>Technical Information</h3>
+        <p>When you visit our website, we may automatically collect:</p>
+        <ul>
+          <li>IP address</li>
+          <li>Browser type</li>
+          <li>Device type</li>
+          <li>Operating system</li>
+          <li>Website usage statistics</li>
+          <li>Cookies and analytics information</li>
+        </ul>
+      </section>
+
+      <section class="tp-clause">
+        <h2>5. Information We Collect for Diaspora Services</h2>
+        <p>For clients residing outside Uganda, we may collect:</p>
+        <ul>
+          <li>Country of residence</li>
+          <li>Property ownership details</li>
+          <li>Construction project information</li>
+          <li>Property management requirements</li>
+          <li>Inspection requirements</li>
+          <li>Local representation requirements</li>
+        </ul>
+        <p>This information helps us provide reporting, supervision, verification, and representation services.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>6. How We Use Information</h2>
+        <p>We use personal information to:</p>
+        <ul>
+          <li>Provide our services;</li>
+          <li>Match tenants with suitable properties;</li>
+          <li>Verify properties and ownership;</li>
+          <li>Verify identities;</li>
+          <li>Conduct inspections;</li>
+          <li>Facilitate transactions;</li>
+          <li>Provide property management services;</li>
+          <li>Support Secure Payment Protection arrangements;</li>
+          <li>Monitor construction projects;</li>
+          <li>Prepare reports and updates;</li>
+          <li>Communicate with clients;</li>
+          <li>Improve our services;</li>
+          <li>Prevent fraud;</li>
+          <li>Comply with legal obligations.</li>
+        </ul>
+        <p>We process personal data only for legitimate and lawful business purposes.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>7. Verification Activities</h2>
+        <p>As part of our services, TRUST Protocol may:</p>
+        <ul>
+          <li>Verify identities;</li>
+          <li>Verify landlords;</li>
+          <li>Verify tenants;</li>
+          <li>Verify ownership documents;</li>
+          <li>Inspect properties;</li>
+          <li>Review documentation;</li>
+          <li>Conduct due diligence checks.</li>
+        </ul>
+        <p>Information collected during verification activities is used solely for legitimate service delivery and risk reduction.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>8. Secure Payment Protection and Escrow Services</h2>
+        <p>Where Secure Payment Protection services are used, TRUST Protocol may process personal and transaction information necessary to:</p>
+        <ul>
+          <li>Verify identities;</li>
+          <li>Verify transaction instructions;</li>
+          <li>Confirm fulfilment of agreed conditions;</li>
+          <li>Prevent fraud;</li>
+          <li>Resolve disputes;</li>
+          <li>Comply with legal obligations.</li>
+        </ul>
+        <p>Information collected during escrow transactions shall be used only for authorised transactional purposes.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>9. Sharing Information</h2>
+        <p>TRUST Protocol does not sell personal information.</p>
+        <p>We may share information where reasonably necessary with:</p>
+        <ul>
+          <li>Property owners;</li>
+          <li>Tenants;</li>
+          <li>Buyers;</li>
+          <li>Sellers;</li>
+          <li>Property developers;</li>
+          <li>Contractors;</li>
+          <li>Financial institutions;</li>
+          <li>Lawyers and professional advisers;</li>
+          <li>Government agencies;</li>
+          <li>Service providers supporting our operations.</li>
+        </ul>
+        <p>Information is shared only where necessary for service delivery, legal compliance, fraud prevention, or protection of legitimate interests.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>10. Photographs, Videos and Inspection Reports</h2>
+        <p>Where inspections, construction supervision, or property management services are provided, TRUST Protocol may:</p>
+        <ul>
+          <li>Take photographs;</li>
+          <li>Record videos;</li>
+          <li>Conduct virtual inspections;</li>
+          <li>Prepare reports;</li>
+          <li>Document project progress.</li>
+        </ul>
+        <p>Such information may be shared with authorised clients and parties involved in the relevant transaction.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>11. Cookies and Analytics</h2>
+        <p>Our website may use cookies and analytics tools to:</p>
+        <ul>
+          <li>Improve user experience;</li>
+          <li>Measure website performance;</li>
+          <li>Enhance platform security;</li>
+          <li>Understand visitor behaviour.</li>
+        </ul>
+        <p>Users may control cookie preferences through their browser settings.</p>
+        <p>Disabling cookies may affect certain website features.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>12. Data Retention</h2>
+        <p>TRUST Protocol retains information only for as long as reasonably necessary to:</p>
+        <ul>
+          <li>Deliver services;</li>
+          <li>Meet legal obligations;</li>
+          <li>Resolve disputes;</li>
+          <li>Enforce agreements;</li>
+          <li>Maintain legitimate business records.</li>
+        </ul>
+        <p>Retention periods may vary according to the type of service provided and applicable legal requirements.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>13. Data Security</h2>
+        <p>TRUST Protocol implements reasonable administrative, technical, and physical safeguards designed to protect information against:</p>
+        <ul>
+          <li>Unauthorised access;</li>
+          <li>Unauthorised disclosure;</li>
+          <li>Alteration;</li>
+          <li>Destruction;</li>
+          <li>Loss;</li>
+          <li>Misuse.</li>
+        </ul>
+        <p>These safeguards may include:</p>
+        <ul>
+          <li>Access controls;</li>
+          <li>Password protection;</li>
+          <li>Role-based permissions;</li>
+          <li>Encrypted storage where appropriate;</li>
+          <li>Secure backups;</li>
+          <li>Staff confidentiality obligations.</li>
+        </ul>
+        <p>While we take reasonable measures to protect information, no system can guarantee absolute security.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>14. Your Rights</h2>
+        <p>Subject to applicable law, you may request:</p>
+        <ul>
+          <li>Access to your personal information;</li>
+          <li>Correction of inaccurate information;</li>
+          <li>Deletion of information where legally permissible;</li>
+          <li>Restriction of processing;</li>
+          <li>Withdrawal of consent where applicable;</li>
+          <li>Information about how your data is being used.</li>
+        </ul>
+        <p>Requests should be submitted through our official contact channels.</p>
+        <p>TRUST Protocol may require identity verification before processing requests.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>15. Fraud Prevention and Legal Compliance</h2>
+        <p>TRUST Protocol may collect, process, retain, and disclose information where reasonably necessary to:</p>
+        <ul>
+          <li>Detect fraud;</li>
+          <li>Investigate suspicious activity;</li>
+          <li>Prevent financial crime;</li>
+          <li>Protect clients;</li>
+          <li>Protect TRUST Protocol's interests;</li>
+          <li>Comply with court orders;</li>
+          <li>Comply with regulatory obligations;</li>
+          <li>Assist lawful investigations.</li>
+        </ul>
+        <p>Information may be disclosed to competent authorities where required by law.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>16. International Data Transfers</h2>
+        <p>Where necessary to provide services to diaspora clients or conduct business operations, information may be transferred, processed, or stored outside Uganda.</p>
+        <p>TRUST Protocol shall take reasonable measures to ensure appropriate safeguards are applied to such transfers in accordance with applicable law.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>17. Third-Party Services</h2>
+        <p>Our website and services may contain links to third-party websites, platforms, payment systems, communication platforms, and service providers.</p>
+        <p>TRUST Protocol is not responsible for the privacy practices of third parties.</p>
+        <p>Users are encouraged to review the privacy policies of those third parties separately.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>18. Children's Privacy</h2>
+        <p>TRUST Protocol services are intended for adults capable of entering legally binding agreements.</p>
+        <p>We do not knowingly collect personal information from individuals under the age of 18 except where authorised by law or by a parent or guardian.</p>
+      </section>
+
+      <section class="tp-clause">
+        <h2>19. Changes to This Privacy Policy</h2>
+        <p>TRUST Protocol may update this Privacy Policy from time to time.</p>
+        <p>Updated versions become effective upon publication on our website unless otherwise stated.</p>
+        <p>Continued use of our services following publication constitutes acceptance of the revised Policy.</p>
+      </section>
+
+      <section class="tp-clause tp-doc-contact">
+        <h2>20. Contact Information</h2>
+        <p>For questions, requests, complaints, or concerns regarding this Privacy Policy, please contact:</p>
+        <p>
+          <strong>TRUST Protocol Ltd</strong><br>
+          Privacy Officer<br>
+          General Enquiries
+        </p>
+        <p>Email: <a href="mailto:info@trustrentug.com">info@trustrentug.com</a></p>
+        <p>Website: <a href="http://www.trustrentug.com/" target="_blank" rel="noopener noreferrer">www.trustrentug.com</a></p>
+        <p>Telephone: <a href="tel:+256201003666">+256 201 003 666</a></p>
+      </section>
+
+      <section class="tp-doc-final">
+        <h2>Final Statement</h2>
+        <p>TRUST Protocol was founded on the belief that trust should not be assumed. It should be verified.</p>
+        <p>The same principle guides how we handle your personal information.</p>
+        <p>We collect only what we need, use it responsibly, protect it diligently, and strive to handle it with the same care and integrity that we bring to every property transaction.</p>
+        <div class="tp-doc-signoff">
+          TRUST Protocol
+          <span>Where Every Property Is Verified.</span>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+{% endblock %}
