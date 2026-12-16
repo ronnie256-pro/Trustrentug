@@ -282,8 +282,8 @@ Protocol escrow.{% endblock %}
     .property-hero-heading h1 {
         margin: 0;
         font-size: 2rem;
-        font-family: 'Playfair Display', Georgia, serif;
-        font-weight: 800;
+        font-family: var(--font-heading);
+        font-weight: 700;
         color: #1e1b18;
         line-height: 1.18;
     }
@@ -1337,7 +1337,7 @@ Protocol escrow.{% endblock %}
                                         style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-body); color: var(--color-emerald-darkest); margin-bottom: 0.2rem;">
                                         UGX</div>
                                     <div
-                                        style="font-family: 'Playfair Display', var(--font-heading), Georgia, serif; font-size: 2.2rem; font-weight: 800; color: var(--color-emerald-darkest); line-height: 1.1;">
+                                        style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; color: var(--color-emerald-darkest); line-height: 1.1;">
                                         {{ property.price|floatformat:0|intcomma }}</div>
                                     {% else %}
                                     Custom Price
@@ -1389,9 +1389,9 @@ Protocol escrow.{% endblock %}
                 {% if not is_office and not property.is_office %}
                 <!-- Directly Below Property Price Card: Tour Property & View on Map Buttons (Houses Only) -->
                 <div class="mosaic-action-buttons">
-                    <a href="{% url 'property_tour' property.id %}" class="mosaic-action-btn-tour">
+                    <button type="button" onclick="openTourComingSoonModal()" class="mosaic-action-btn-tour" style="border: none; cursor: pointer;">
                         Tour Property
-                    </a>
+                    </button>
                     <a href="{% url 'nearby_properties' %}?lat={{ property.latitude|default:'0.3476' }}&lng={{ property.longitude|default:'32.5825' }}&focus={{ property.id }}"
                         class="mosaic-action-btn-map">
                         View on Map
