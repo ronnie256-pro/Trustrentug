@@ -13,6 +13,7 @@ env/
 # Media and Collected Static
 media/
 staticfiles/
+*.log
 __pycache__/
 *.pyc
 *.pyo

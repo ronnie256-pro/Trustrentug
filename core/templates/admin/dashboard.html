@@ -2462,7 +2462,10 @@
         {% for img in slider_images %}
         <div style="position: relative; display: inline-block;">
             <img src="{{ img.image.url }}" style="width: 50px; height: 35px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1;">
-            <a href="{% url 'admin_delete_construction_slider' img.id %}" style="position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900;" title="Delete Image">&times;</a>
+            <form method="POST" action="{% url 'admin_delete_construction_slider' img.id %}" style="margin: 0; position: absolute; top: -6px; right: -6px;">
+                {% csrf_token %}
+                <button type="submit" style="background: #ef4444; color: white; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; font-weight: 900;" title="Delete Image">&times;</button>
+            </form>
         </div>
         {% endfor %}
     </div>
@@ -5318,15 +5321,18 @@ function filterInspectionsTable() {
                                     {% endif %}
                                 </td>
                                 <td style="padding: 1rem 1.5rem; text-align: right;">
-                                    <a href="{% url 'admin_toggle_property_category' cat.id %}"
-                                        style="font-size: 0.82rem; font-weight: 600; text-decoration: none; margin-right: 0.75rem; color: {% if cat.is_active %}#d97706{% else %}#047857{% endif %};">
-                                        {% if cat.is_active %}Disable{% else %}Enable{% endif %}
-                                    </a>
-                                    <a href="{% url 'admin_delete_property_category' cat.id %}"
-                                        onclick="return confirm('Delete this category?');"
-                                        style="font-size: 0.82rem; font-weight: 600; color: #ef4444; text-decoration: none;">
-                                        Delete
-                                    </a>
+                                    <form method="POST" action="{% url 'admin_toggle_property_category' cat.id %}" style="display: inline; margin: 0;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer; font-size: 0.82rem; font-weight: 600; margin-right: 0.75rem; color: {% if cat.is_active %}#d97706{% else %}#047857{% endif %};">
+                                            {% if cat.is_active %}Disable{% else %}Enable{% endif %}
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{% url 'admin_delete_property_category' cat.id %}" onsubmit="return confirm('Delete this category?');" style="display: inline; margin: 0;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: #ef4444;">
+                                            Delete
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                             {% empty %}
@@ -5545,7 +5551,7 @@ function filterInspectionsTable() {
                                     </div>
                                 </td>
                                 <td style="padding: 1rem 1.5rem; font-size: 0.88rem; color: #475569; font-weight: 600;">
-                                    {{ ex.position }}
+                                    {{ ex.role }}
                                 </td>
                                 <td style="padding: 1rem 1.5rem; font-size: 0.82rem; color: #64748b;">
                                     {{ ex.email|default:"N/A" }}

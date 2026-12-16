@@ -1511,9 +1511,12 @@
             <button onclick="closeCancelModal()" class="btn btn-outline" style="border: 1px solid #cbd5e1; color: #475569; padding: 0.6rem 1.2rem; font-size: 0.88rem; cursor: pointer; background: white; border-radius: 6px;">
                 Cancel
             </button>
-            <a id="modal-confirm-link" href="#" class="btn" style="background: #ef4444; color: white; border: none; padding: 0.6rem 1.5rem; font-size: 0.88rem; font-weight: 600; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease;">
-                Proceed
-            </a>
+            <form id="modal-confirm-form" method="POST" action="#" style="margin: 0; display: inline-flex;">
+                {% csrf_token %}
+                <button type="submit" id="modal-confirm-link" class="btn" style="background: #ef4444; color: white; border: none; padding: 0.6rem 1.5rem; font-size: 0.88rem; font-weight: 600; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease;">
+                    Proceed
+                </button>
+            </form>
         </div>
     </div>
 </div>
@@ -1535,7 +1538,7 @@
 function openCancelModal(bookingId, propertyTitle, cancelUrl) {
     const modal = document.getElementById('cancel-booking-modal');
     document.getElementById('modal-property-title').innerText = propertyTitle;
-    document.getElementById('modal-confirm-link').setAttribute('href', cancelUrl);
+    document.getElementById('modal-confirm-form').setAttribute('action', cancelUrl);
     modal.style.display = 'flex';
 }
 

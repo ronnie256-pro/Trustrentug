@@ -462,72 +462,122 @@
   </section>
 
   <!-- SECTION 4: OUR TEAM -->
-  <section class="about-section-padding" style="padding: 5rem 0; background: #fafbfc; width: 100%;">
+  <section class="about-section-padding" style="padding: 4.25rem 0; background: #fafbfc; width: 100%;">
+    <style>
+      .tp-team-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.75rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .tp-team-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 220px;
+      }
+
+      .tp-team-photo {
+        width: 220px;
+        aspect-ratio: 3 / 4;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e2d6c0;
+        margin-bottom: 0.85rem;
+        background: #2b1129;
+        position: relative;
+      }
+
+      .tp-team-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      .tp-team-name {
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #2b1129;
+        margin: 0 0 0.25rem 0;
+        line-height: 1.25;
+      }
+
+      .tp-team-role {
+        font-size: 0.84rem;
+        color: #5a4257;
+        margin: 0;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+
+      @media (max-width: 560px) {
+        .tp-team-grid {
+          gap: 1.25rem 0.9rem;
+        }
+        .tp-team-card {
+          width: calc(50% - 0.5rem);
+          max-width: 190px;
+        }
+        .tp-team-photo {
+          width: 100%;
+        }
+        .tp-team-name {
+          font-size: 0.88rem;
+        }
+        .tp-team-role {
+          font-size: 0.76rem;
+        }
+      }
+    </style>
+
     <div style="max-width: 1550px; margin: 0 auto; padding: 0 1.5rem; width: 100%; box-sizing: border-box;">
       
       <!-- Clean Centered Section Header -->
-      <div style="text-align: center; margin-bottom: 3rem;">
-        <h2 class="about-section-title" style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; color: #0f172a; margin: 0;">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <h2 class="about-section-title" style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 700; color: #2b1129; margin: 0;">
           Our Team
         </h2>
       </div>
 
       <!-- Centered Flex Team Grid -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 1.75rem; max-width: 1200px; margin: 0 auto; text-align: center;">
+      <div class="tp-team-grid">
         
         {% if executives %}
           {% for exec in executives|slice:":12" %}
-          <div style="display: flex; flex-direction: column; align-items: center; width: 140px;">
-            <div style="width: 140px; height: 140px; border-radius: 14px; overflow: hidden; border: 2px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 0.75rem; background: #f8fafc; position: relative;">
+          <div class="tp-team-card">
+            <div class="tp-team-photo">
               {% if exec.image %}
-                <img src="{{ exec.image.url }}" alt="{{ exec.name }}" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;">
+                <img src="{{ exec.image.url }}" alt="{{ exec.name }}">
               {% else %}
                 <div style="width: 100%; height: 100%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 2.5rem;">
                   <i class="fa-solid fa-user"></i>
                 </div>
               {% endif %}
             </div>
-            <h3 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0; line-height: 1.25;">{{ exec.name }}</h3>
-            <p style="font-size: 0.82rem; color: #475569; margin: 0; font-weight: 600; line-height: 1.25;">{{ exec.role }}</p>
+            <h3 class="tp-team-name">{{ exec.name }}</h3>
+            <p class="tp-team-role">{{ exec.role }}</p>
           </div>
           {% endfor %}
         {% else %}
-          <!-- Empty Square Card Shells -->
+          <!-- Empty Portrait Card Shells -->
           {% for i in "123456" %}
-          <div style="display: flex; flex-direction: column; align-items: center; width: 140px;">
-            <div style="width: 140px; height: 140px; border-radius: 14px; overflow: hidden; border: 2px dashed #cbd5e1; background: #f8fafc; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+          <div class="tp-team-card">
+            <div class="tp-team-photo" style="border: 1.5px dashed #cbd5e1; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
               <i class="fa-solid fa-user-tie" style="font-size: 2.2rem; color: #cbd5e1;"></i>
             </div>
-            <h3 style="font-size: 0.95rem; font-weight: 800; color: #64748b; margin: 0 0 0.25rem 0;">Board Member</h3>
-            <p style="font-size: 0.82rem; color: #94a3b8; margin: 0; font-weight: 600;">Executive Position</p>
+            <h3 class="tp-team-name" style="color: #64748b;">Board Member</h3>
+            <p class="tp-team-role" style="color: #94a3b8;">Executive Position</p>
           </div>
           {% endfor %}
         {% endif %}
 
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SECTION: OUR SAFETY GUARANTEES -->
-  <section class="about-section-padding" style="padding: 5rem 0; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); width: 100%;">
-    <div style="max-width: 1550px; margin: 0 auto; padding: 0 1.5rem; width: 100%; box-sizing: border-box;">
-      
-      <!-- Section Header -->
-      <div style="text-align: center; max-width: 720px; margin: 0 auto 3rem auto;">
-        <h2 class="about-section-title" style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; color: #0f172a; margin-bottom: 0;">
-          Our Safety Guarantees
-        </h2>
-      </div>
-
-      <!-- Guarantees Single Row Layout -->
-      <div class="about-guarantees-row">
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No fake landlords</div>
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No fake agents</div>
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No fake properties</div>
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No double‑renting</div>
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No middlemen</div>
-        <div class="about-guarantees-item"><i class="fa-solid fa-circle-xmark"></i> No hidden charges</div>
       </div>
 
     </div>

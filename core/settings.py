@@ -27,6 +27,14 @@ DEBUG = os.environ.get('DEBUG', str(IS_LOCAL)).lower() in ('true', '1', 't')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-only-change-in-production-env')
+if not IS_LOCAL and (not SECRET_KEY or SECRET_KEY.startswith('django-insecure-')):
+    raise RuntimeError("SECRET_KEY environment variable must be set to a strong random value in production.")
+
+# Universal cookie & browser security defaults
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+SECURE_REFERRER_POLICY = 'same-origin'
 
 if IS_LOCAL:
     ALLOWED_HOSTS = ['*']
@@ -45,9 +53,9 @@ else:
 # Password Reset Token Timeout (15 minutes)
 PASSWORD_RESET_TIMEOUT = 900
 
-# File Upload Limits (Max 100MB)
-DATA_UPLOAD_MAX_MEMORY_SIZE = 104857600  # 100 MB
-FILE_UPLOAD_MAX_MEMORY_SIZE = 104857600  # 100 MB
+# File Upload Limits (Max 20MB to protect server memory)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 20971520  # 20 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 20971520  # 20 MB
 
 
 # Application definition
@@ -93,9 +101,9 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 0.5
 AXES_RESET_ON_SUCCESS = True
 
-# ReCAPTCHA Settings (Reads from environment with production defaults)
-RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY', '6LeJ64stAAAAADYbJvZU1lakCejp8Sb8dsdzPU1w')
-RECAPTCHA_PRIVATE_KEY = os.environ.get('RECAPTCHA_PRIVATE_KEY', '6LeJ64stAAAAACyHQ_YaJ2QW7jgsBy7DAKLoHWOy')
+# ReCAPTCHA Settings (Must be supplied via environment/.env — never hardcoded)
+RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY', '')
+RECAPTCHA_PRIVATE_KEY = os.environ.get('RECAPTCHA_PRIVATE_KEY', '')
 SILENCED_SYSTEM_CHECKS = ['django_recaptcha.recaptcha_test_key_error']
 
 # Resend Transactional Email Settings (Read from environment)
@@ -174,7 +182,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
         'OPTIONS': {
-            'min_length': 6,
+            'min_length': 8,
         }
     },
     {

@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import os
 from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
@@ -33,7 +34,6 @@ sitemaps = {
 urlpatterns = [
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', TemplateView.as_view(template_name="robots.txt", content_type="text/plain"), name='robots_txt'),
-    path('admin/', admin.site.urls),
     path('', views.home_view, name='home'),
     path('login/', views.login_view, name='login'),
     path('admin-login-auth/', views.admin_login_api, name='admin_login_api'),
@@ -127,11 +127,19 @@ urlpatterns = [
     path('tenant/maintenance/report/<int:property_id>/', views.tenant_report_maintenance, name='tenant_report_maintenance'),
     path('tenant/agreement/upload/<int:rental_id>/', views.tenant_upload_agreement, name='tenant_upload_agreement'),
     path('tenant/occupants/upload/<int:rental_id>/', views.tenant_upload_occupants, name='tenant_upload_occupants'),
-    path('tenant/payment/process/<int:property_id>/', views.tenant_process_payment, name='tenant_process_payment'),
     path('tenant/booking/cancel/<int:booking_id>/', views.tenant_cancel_booking, name='tenant_cancel_booking'),
     path('tenant/favorite/add/<int:property_id>/', views.tenant_add_favorite, name='tenant_add_favorite'),
     path('tenant/favorite/remove/<int:favorite_id>/', views.tenant_remove_favorite, name='tenant_remove_favorite'),
 ]
+
+# Expose built-in Django admin only locally or via a private DJANGO_ADMIN_URL env path
+_custom_admin_url = os.environ.get('DJANGO_ADMIN_URL', '').strip().lstrip('/')
+if _custom_admin_url:
+    if not _custom_admin_url.endswith('/'):
+        _custom_admin_url += '/'
+    urlpatterns.insert(0, path(_custom_admin_url, admin.site.urls))
+elif settings.IS_LOCAL:
+    urlpatterns.insert(0, path('admin/', admin.site.urls))
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

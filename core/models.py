@@ -454,6 +454,7 @@ class FavoriteProperty(models.Model):
 class CommitteeExecutive(models.Model):
     name = models.CharField(max_length=150)
     role = models.CharField(max_length=150)
+    email = models.EmailField(max_length=254, null=True, blank=True)
     image = models.FileField(upload_to='committee/', null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

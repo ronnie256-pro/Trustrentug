@@ -1082,6 +1082,7 @@
 
         <!-- Form Submission Form -->
         <form id="diasporaApplicationForm" enctype="multipart/form-data">
+            {% csrf_token %}
             <!-- STEP 1: PERSONAL DETAILS -->
             <div class="form-step-panel active" id="stepPanel1">
                 <h3 style="font-size: 1.1rem; color: #1e293b; font-weight: 800; margin-bottom: 1rem;">1. Personal Details</h3>
@@ -1356,6 +1357,7 @@
         </div>
 
         <form id="projectCredForm" autocomplete="off">
+            {% csrf_token %}
             <input type="hidden" id="credProjectId" name="project_id" value="">
             
             <div id="credErrorAlert" class="cred-alert-error" style="display: none;"></div>

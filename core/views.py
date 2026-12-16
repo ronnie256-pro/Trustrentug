@@ -1,13 +1,17 @@
 import json
+import os
+import urllib.request
+import urllib.parse
 from datetime import timedelta
 from django.utils import timezone
 from django.conf import settings
+from django.core.cache import cache
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib import messages
 from django.db.models import Q
 from django.http import JsonResponse, HttpResponse
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User
 from core.models import (
     Property, PropertyCategory, UserProfile, AgentRole, InspectionAgent,
@@ -144,8 +148,56 @@ AMENITY_ICONS = {
 }
 
 
+ALLOWED_IMAGE_EXTS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+ALLOWED_DOC_EXTS = {'.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'}
+
+
+def validate_uploaded_file(uploaded_file, allowed_exts=ALLOWED_DOC_EXTS, max_mb=15):
+    """Validate uploaded file extension and size to block malicious HTML/SVG/script uploads."""
+    if not uploaded_file:
+        return True, None
+    ext = os.path.splitext(uploaded_file.name or '')[1].lower()
+    if ext not in allowed_exts:
+        allowed_str = ', '.join(sorted(allowed_exts))
+        return False, f"Invalid file type '{ext or 'unknown'}'. Allowed formats: {allowed_str}."
+    max_bytes = max_mb * 1024 * 1024
+    if getattr(uploaded_file, 'size', 0) > max_bytes:
+        return False, f"File '{uploaded_file.name}' exceeds the maximum allowed size of {max_mb} MB."
+    return True, None
+
+
+def verify_recaptcha_token(request):
+    """Verify Google reCAPTCHA v2 token server-side when RECAPTCHA_PRIVATE_KEY is configured."""
+    secret_key = (getattr(settings, 'RECAPTCHA_PRIVATE_KEY', '') or '').strip()
+    if not secret_key:
+        return True
+    token = (request.POST.get('g-recaptcha-response') or '').strip()
+    if not token:
+        return False
+    try:
+        payload = urllib.parse.urlencode({
+            'secret': secret_key,
+            'response': token,
+            'remoteip': request.META.get('REMOTE_ADDR', ''),
+        }).encode('utf-8')
+        req = urllib.request.Request(
+            'https://www.google.com/recaptcha/api/siteverify',
+            data=payload,
+            method='POST',
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            result = json.loads(resp.read().decode('utf-8'))
+            return bool(result.get('success'))
+    except Exception:
+        return False
+
+
 def login_view(request):
     if request.method == 'POST':
+        if not verify_recaptcha_token(request):
+            messages.error(request, 'Please complete the security verification (reCAPTCHA) and try again.')
+            return redirect('login')
+
         username = request.POST.get('username')
         password = request.POST.get('password')
         
@@ -359,6 +411,10 @@ def register_view(request):
     }
 
     if request.method == 'POST':
+        if not verify_recaptcha_token(request):
+            messages.error(request, 'Please complete the security verification (reCAPTCHA) and try again.')
+            return render(request, 'auth/register.html', reg_context)
+
         role = request.POST.get('role', 'tenant')
         if role not in ['tenant', 'agent']:
             role = 'tenant'
@@ -373,8 +429,8 @@ def register_view(request):
         last_name = request.POST.get('last_name', '').strip()
         nin = request.POST.get('nin', '').strip()
 
-        if len(password) < 6:
-            messages.error(request, 'Password must be at least 6 characters long.')
+        if len(password) < 8:
+            messages.error(request, 'Password must be at least 8 characters long.')
             return render(request, 'auth/register.html', reg_context)
 
         if password != confirm_password:
@@ -399,6 +455,11 @@ def register_view(request):
 
             if not national_id_doc:
                 messages.error(request, 'Please upload a copy of your National ID.')
+                return render(request, 'auth/register.html', reg_context)
+
+            id_ok, id_err = validate_uploaded_file(national_id_doc, ALLOWED_DOC_EXTS, max_mb=10)
+            if not id_ok:
+                messages.error(request, id_err)
                 return render(request, 'auth/register.html', reg_context)
 
             district_id = request.POST.get('district', '').strip()
@@ -502,7 +563,7 @@ def register_celebration_view(request):
 
     login_url = reverse('login')
     next_url = celebration.get('next', '')
-    if next_url and next_url.startswith('/'):
+    if next_url and next_url.startswith('/') and not next_url.startswith('//'):
         login_url = f"{login_url}?{urlencode({'next': next_url})}"
 
     try:
@@ -882,27 +943,35 @@ def admin_dashboard(request):
                 messages.error(request, "Error deleting proximity item.")
             return redirect('/admin-dashboard/?tab=settings')
 
-        elif action == 'add_committee_executive':
-            exec_name = request.POST.get('name', '').strip()
-            exec_role = request.POST.get('role', '').strip()
-            exec_image = request.FILES.get('image')
-            
+        elif action in ('add_committee_executive', 'add_executive'):
+            exec_name = (request.POST.get('exec_name') or request.POST.get('name') or '').strip()
+            exec_role = (request.POST.get('exec_position') or request.POST.get('role') or '').strip()
+            exec_email = (request.POST.get('exec_email') or request.POST.get('email') or '').strip()
+            exec_image = request.FILES.get('exec_image') or request.FILES.get('image')
+
+            if exec_image:
+                ok, err = validate_uploaded_file(exec_image, ALLOWED_IMAGE_EXTS, max_mb=10)
+                if not ok:
+                    messages.error(request, err)
+                    return redirect('/admin-dashboard/?tab=settings&section=committee')
+
             if exec_name and exec_role:
                 try:
                     CommitteeExecutive.objects.create(
                         name=exec_name,
                         role=exec_role,
+                        email=exec_email or None,
                         image=exec_image
                     )
                     messages.success(request, f"Committee Executive '{exec_name}' has been added successfully!")
                 except Exception as e:
-                    messages.error(request, "Error adding Committee Executive.")
+                    messages.error(request, f"Error adding Committee Executive: {e}")
             else:
-                messages.error(request, "Name and Role are required.")
-            return redirect('/admin-dashboard/?tab=settings')
+                messages.error(request, "Full Name and Role / Title are required.")
+            return redirect('/admin-dashboard/?tab=settings&section=committee')
 
-        elif action == 'delete_committee_executive':
-            exec_id = request.POST.get('executive_id')
+        elif action in ('delete_committee_executive', 'delete_executive'):
+            exec_id = request.POST.get('exec_id') or request.POST.get('executive_id')
             try:
                 executive = CommitteeExecutive.objects.get(id=exec_id)
                 name = executive.name
@@ -910,7 +979,7 @@ def admin_dashboard(request):
                 messages.success(request, f"Committee Executive '{name}' deleted successfully!")
             except Exception as e:
                 messages.error(request, "Error deleting Committee Executive.")
-            return redirect('/admin-dashboard/?tab=settings')
+            return redirect('/admin-dashboard/?tab=settings&section=committee')
 
         elif action == 'add_service_district':
             name = request.POST.get('name', '').strip()
@@ -2102,6 +2171,7 @@ def admin_add_property_category(request):
     return redirect('/admin-dashboard/?tab=settings&section=categories')
 
 
+@require_POST
 def admin_delete_property_category(request, category_id):
     if not request.user.is_authenticated or not is_admin_user(request.user):
         messages.error(request, 'Access denied.')
@@ -2114,6 +2184,7 @@ def admin_delete_property_category(request, category_id):
     return redirect('/admin-dashboard/?tab=settings&section=categories')
 
 
+@require_POST
 def admin_toggle_property_category(request, category_id):
     if not request.user.is_authenticated or not is_admin_user(request.user):
         messages.error(request, 'Access denied.')
@@ -2192,16 +2263,20 @@ def add_property(request):
     if not request.user.is_authenticated:
         messages.error(request, 'Please log in to add a property.')
         return redirect('login')
-        
-    # Block unapproved landlords from adding new properties
-    try:
-        profile = request.user.profile
-        if profile.role == 'landlord' and not profile.is_approved:
+
+    # Restrict property submission strictly to admins or approved agents
+    if not is_admin_user(request.user):
+        try:
+            profile = request.user.profile
+        except UserProfile.DoesNotExist:
+            messages.error(request, 'Access denied.')
+            return redirect('login')
+        if profile.role not in ('agent', 'landlord'):
+            messages.error(request, 'Access denied. Only verified TRUST Protocol agents can submit properties.')
+            return redirect('search')
+        if not profile.is_approved:
             messages.warning(request, 'Your account is currently pending manual vetting. You cannot list properties until approved.')
             return redirect('landlord_dashboard')
-    except UserProfile.DoesNotExist:
-        messages.error(request, 'Profile not found.')
-        return redirect('login')
         
     if request.method == 'POST':
         title = request.POST.get('property_name')
@@ -2995,6 +3070,12 @@ def submit_office_application(request, property_id):
         cert_doc = request.FILES.get('cert_doc')
         company_logo = request.FILES.get('company_logo')
 
+        for f_obj, exts in ((cert_doc, ALLOWED_DOC_EXTS), (company_logo, ALLOWED_IMAGE_EXTS)):
+            ok, err = validate_uploaded_file(f_obj, exts, max_mb=10)
+            if not ok:
+                messages.error(request, err)
+                return redirect('property_detail', property_id=prop.id)
+
         try:
             staff_count = int(number_of_staff)
         except (ValueError, TypeError):
@@ -3708,6 +3789,7 @@ def tenant_create_booking(request, property_id):
     messages.success(request, f"Booking reservation for '{property_obj.title}' has been successfully initiated! Complete the non-refundable booking fee payment below to lock it exclusively.")
     return redirect(f'/tenant/dashboard/?tab=payments&booking_id={booking.id}')
 
+@require_POST
 def tenant_cancel_booking(request, booking_id):
     if not request.user.is_authenticated:
         return redirect('login')
@@ -3731,73 +3813,11 @@ def tenant_cancel_booking(request, booking_id):
             
     return redirect('/tenant/dashboard/?tab=my_property')
 
+@require_POST
 def tenant_process_payment(request, property_id):
-    if not request.user.is_authenticated:
-        return redirect('login')
-        
-    property_obj = get_object_or_404(Property, id=property_id)
-    payment_type = request.POST.get('payment_type') # 'booking', 'booking_sale', 'rent_2', 'rent_3'
-    payment_method = request.POST.get('payment_method') # 'mobile_money', 'card', 'paypal', 'stripe', 'cash'
-    
-    if property_obj.is_for_sale or payment_type in ['booking', 'booking_sale']:
-        # Find reserved booking to activate, or fallback to active
-        booking = TenantBooking.objects.filter(tenant=request.user, property=property_obj, status='reserved').first()
-        if not booking:
-            booking = TenantBooking.objects.filter(tenant=request.user, property=property_obj, status='active').first()
-            
-        if booking:
-            booking.payment_method = payment_method
-            booking.status = 'active'
-            
-            if property_obj.is_for_sale:
-                # 7-day exclusive lock for sale properties
-                booking.expires_at = timezone.now() + timezone.timedelta(days=7)
-                booking.save()
-                property_obj.status = 'under_inspection'
-                property_obj.save()
-                messages.success(request, f"Non-refundable 1% Booking fee of UGX {booking.booking_fee:,.0f} received via {payment_method.replace('_', ' ').title()}. Property locked exclusively for 7 days!")
-            else:
-                # 24-hour exclusive lock for rental properties
-                booking.expires_at = timezone.now() + timezone.timedelta(hours=24)
-                booking.save()
-                property_obj.status = 'under_inspection'
-                property_obj.save()
-                messages.success(request, f"Non-refundable 5% Booking fee of UGX {booking.booking_fee:,.0f} received via {payment_method.replace('_', ' ').title()}. Property locked successfully and your 24-hour exclusive lock timer has started!")
-        else:
-            messages.error(request, "No active booking reservation found for this property.")
-            
-    elif payment_type in ['rent', 'rent_2', 'rent_3']:
-        if property_obj.is_for_sale:
-            messages.error(request, "Properties for sale cannot be purchased through rental payment. You can only pay the 1% 7-day booking fee.")
-            return redirect(f'/tenant/dashboard/?tab=payments&booking_id={property_id}')
-        price = int(round(float(property_obj.price))) if property_obj.price else 0
-        months = 3 if payment_type == 'rent_3' else 2
-        total_escrow = price * months
-
-        # Create active lease rental with recorded payment details
-        rental = TenantRental.objects.create(
-            tenant=request.user,
-            property=property_obj,
-            status='active',
-            payment_type='rent_3' if payment_type == 'rent_3' else 'rent_2',
-            payment_method=payment_method,
-            total_amount=total_escrow
-        )
-        
-        # Finalize any active bookings
-        bookings = TenantBooking.objects.filter(tenant=request.user, property=property_obj, status='active')
-        for b in bookings:
-            b.status = 'paid_rent'
-            b.save()
-            
-        # Update property status to rented
-        property_obj.status = 'rented'
-        property_obj.save()
-        
-        messages.success(request, f"Escrow Enforced Payment of UGX {total_escrow:,.0f} ({months} Months Rent + Escrow Bond) processed successfully via {payment_method.replace('_', ' ').title()}! Funds are locked in the TRUST Escrow Vault.")
-        return redirect('/tenant/dashboard/?tab=my_property&payment_success=1')
-        
-    return redirect('/tenant/dashboard/?tab=payments&payment_success=1')
+    """Disabled legacy direct-payment endpoint: all payments must be verified via Pesapal API v3."""
+    messages.error(request, "Direct unverified payments are disabled. Please complete payment securely through Pesapal.")
+    return redirect('/tenant/dashboard/?tab=payments')
 
 def tenant_request_viewing(request, property_id):
     if not request.user.is_authenticated:
@@ -3855,7 +3875,12 @@ def tenant_upload_agreement(request, rental_id):
         
     rental = get_object_or_404(TenantRental, id=rental_id, tenant=request.user)
     if request.method == 'POST' and 'signed_agreement' in request.FILES:
-        rental.signed_agreement = request.FILES['signed_agreement']
+        doc = request.FILES['signed_agreement']
+        ok, err = validate_uploaded_file(doc, ALLOWED_DOC_EXTS, max_mb=15)
+        if not ok:
+            messages.error(request, err)
+            return redirect('/tenant/dashboard/?tab=move_in')
+        rental.signed_agreement = doc
         rental.save()
         messages.success(request, "Tenancy agreement uploaded successfully! It is now pending verification review by legal advisors.")
     else:
@@ -3869,7 +3894,12 @@ def tenant_upload_occupants(request, rental_id):
         
     rental = get_object_or_404(TenantRental, id=rental_id, tenant=request.user)
     if request.method == 'POST' and 'co_occupants_image' in request.FILES:
-        rental.co_occupants_image = request.FILES['co_occupants_image']
+        img = request.FILES['co_occupants_image']
+        ok, err = validate_uploaded_file(img, ALLOWED_IMAGE_EXTS, max_mb=10)
+        if not ok:
+            messages.error(request, err)
+            return redirect('/tenant/dashboard/?tab=move_in')
+        rental.co_occupants_image = img
         rental.save()
         messages.success(request, "Co-occupants photo successfully recorded in the TRUST property security log.")
     else:
@@ -4922,6 +4952,7 @@ def admin_upload_construction_slider(request):
     return redirect('/admin-dashboard/?tab=construction')
 
 
+@require_POST
 def admin_delete_construction_slider(request, image_id):
     if not request.user.is_authenticated or not request.user.is_superuser:
         messages.error(request, 'Access denied.')
@@ -4976,6 +5007,7 @@ def admin_upload_showcase_slider(request):
     return redirect('/admin-dashboard/?tab=settings&section=branding')
 
 
+@require_POST
 def admin_delete_showcase_slider(request, image_id):
     if not request.user.is_authenticated or not request.user.is_superuser:
         messages.error(request, 'Access denied.')
@@ -5091,9 +5123,7 @@ def project_detail_view(request, project_id):
     return redirect('client_construction_dashboard_detail', app_id=project_id)
 
 
-from django.views.decorators.csrf import csrf_exempt
-
-@csrf_exempt
+@require_POST
 def diaspora_application_submit_view(request):
     """
     Handles form submission from Diaspora clients requesting construction building or supervision.
@@ -5142,6 +5172,16 @@ def diaspora_application_submit_view(request):
             land_proof = request.FILES.get('land_proof')
             building_plans = request.FILES.get('building_plans')
 
+            for f_obj, exts in (
+                (id_document, ALLOWED_DOC_EXTS),
+                (applicant_photo, ALLOWED_IMAGE_EXTS),
+                (land_proof, ALLOWED_DOC_EXTS),
+                (building_plans, ALLOWED_DOC_EXTS),
+            ):
+                ok, err = validate_uploaded_file(f_obj, exts, max_mb=15)
+                if not ok:
+                    return JsonResponse({'success': False, 'error': err}, status=400)
+
             if not full_name or not passport_or_id or not country_of_residence or not email or not phone_number or not district or not next_of_kin_name:
                 return JsonResponse({'success': False, 'error': 'Please fill in all required fields marked with *.'}, status=400)
 
@@ -5186,17 +5226,24 @@ def diaspora_application_submit_view(request):
     return JsonResponse({'success': False, 'error': 'Invalid request method.'}, status=405)
 
 
-@csrf_exempt
+@require_POST
 def verify_project_credentials(request):
     """
     Validates confidential owner credentials (Phone Contact & 6-char Property ID)
     before granting access to the Client Construction Dashboard.
+    Rate-limited per IP to prevent brute-force guessing.
     """
-    if request.method != 'POST':
-        return JsonResponse({'success': False, 'error': 'Invalid request method.'}, status=405)
-
     from core.models import ConstructionProject, DiasporaClientApplication
     import re
+
+    client_ip = (request.META.get('HTTP_X_FORWARDED_FOR') or request.META.get('REMOTE_ADDR') or 'unknown').split(',')[0].strip()
+    rate_key = f"proj_cred_fail:{client_ip}"
+    fail_count = cache.get(rate_key, 0)
+    if fail_count >= 5:
+        return JsonResponse({
+            'success': False,
+            'error': 'Too many failed verification attempts. Please wait 15 minutes before trying again.'
+        }, status=429)
 
     project_id = request.POST.get('project_id') or request.GET.get('project_id')
     phone_input = request.POST.get('phone_contact', '').strip()
@@ -5238,6 +5285,7 @@ def verify_project_credentials(request):
     phone_match = phone_matches(stored_digits, input_digits) or phone_matches(app_digits, input_digits)
 
     if prop_id_match and phone_match:
+        cache.delete(rate_key)
         authorized = request.session.get('authorized_projects', [])
         if project.id not in authorized:
             authorized.append(project.id)
@@ -5251,6 +5299,7 @@ def verify_project_credentials(request):
             'redirect_url': f'/projects/construction-dashboard/{project.id}/'
         })
     else:
+        cache.set(rate_key, fail_count + 1, 900)
         return JsonResponse({
             'success': False,
             'error': 'Access denied: The Phone Contact or Property ID does not match this project.'
