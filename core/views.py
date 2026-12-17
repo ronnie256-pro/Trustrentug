@@ -1106,23 +1106,6 @@ def admin_dashboard(request):
                     settings_obj.about_work_video_image = request.FILES.get('about_work_video_image')
                 if request.FILES.get('about_contact_image'):
                     settings_obj.about_contact_image = request.FILES.get('about_contact_image')
-
-                if request.POST.get('stat_properties'):
-                    settings_obj.stat_properties = int(request.POST.get('stat_properties'))
-                if request.POST.get('stat_tenants'):
-                    settings_obj.stat_tenants = int(request.POST.get('stat_tenants'))
-                if request.POST.get('stat_moved_in'):
-                    settings_obj.stat_moved_in = int(request.POST.get('stat_moved_in'))
-                if request.POST.get('stat_landlords'):
-                    settings_obj.stat_landlords = int(request.POST.get('stat_landlords'))
-                if request.POST.get('stat_districts'):
-                    settings_obj.stat_districts = int(request.POST.get('stat_districts'))
-                if request.POST.get('stat_agents'):
-                    settings_obj.stat_agents = int(request.POST.get('stat_agents'))
-                if request.POST.get('stat_offices'):
-                    settings_obj.stat_offices = int(request.POST.get('stat_offices'))
-                if request.POST.get('stat_projects'):
-                    settings_obj.stat_projects = int(request.POST.get('stat_projects'))
                 
                 if request.POST.get('top_selling_title'):
                     settings_obj.top_selling_title = request.POST.get('top_selling_title').strip()
