@@ -1,0 +1,657 @@
+{% extends "base.html" %}
+
+{% block title %}Move-In Transport Services | TRUST Protocol{% endblock %}
+{% block meta_description %}Reliable Move-In Transport Services by TRUST Protocol — choose your preferred vehicle for safe home or office relocation across Uganda.{% endblock %}
+
+{% block extra_css %}
+<style>
+  :root {
+    --tp-cream: #FBF5E6;
+    --tp-cream-soft: #FFFDF8;
+    --tp-plum: #2B1129;
+    --tp-plum-muted: #5A4257;
+    --tp-spring: #00D67F;
+    --tp-spring-dark: #00A863;
+    --tp-border: #E2D6C0;
+  }
+
+  body {
+    background-color: var(--tp-cream) !important;
+    color: var(--tp-plum) !important;
+    font-family: var(--font-body) !important;
+  }
+
+  .tp-tr-page {
+    background-color: var(--tp-cream);
+    color: var(--tp-plum);
+    width: 100%;
+    overflow-x: hidden;
+    min-height: 70vh;
+    padding-bottom: 3.5rem;
+  }
+
+  .tp-tr-header {
+    background-color: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    padding: 2.1rem 1.25rem 2rem;
+    text-align: center;
+  }
+
+  .tp-tr-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--tp-cream-soft) !important;
+    margin: 0;
+  }
+
+  .tp-tr-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .tp-tr-intro {
+    max-width: 720px;
+    margin: 2rem auto 2rem;
+    text-align: center;
+  }
+
+  .tp-tr-intro h2 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.015em;
+  }
+
+  .tp-tr-intro p {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--tp-plum-muted);
+    margin: 0;
+  }
+
+  /* 3 Cards per Row Grid */
+  .tp-tr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .tp-tr-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+    width: 100%;
+    transition: border-color 0.16s ease;
+  }
+
+  .tp-tr-card:hover,
+  .tp-tr-card.is-selected {
+    border-color: var(--tp-plum);
+  }
+
+  .tp-tr-card.is-selected {
+    outline: 2px solid var(--tp-spring);
+    outline-offset: -2px;
+  }
+
+  .tp-tr-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #F4ECE0;
+    overflow: hidden;
+    border-bottom: 1px solid #EFE7D8;
+  }
+
+  .tp-tr-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tp-tr-body {
+    padding: 1rem 1.15rem 1.1rem;
+  }
+
+  .tp-tr-name {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--tp-plum) !important;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .tp-tr-desc {
+    font-size: 0.84rem;
+    color: var(--tp-plum-muted);
+    margin: 0.3rem 0 0 0;
+    line-height: 1.45;
+  }
+
+  .tp-tr-empty {
+    background: #FFFFFF;
+    border: 1px solid var(--tp-border);
+    border-radius: 8px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--tp-plum-muted);
+    font-size: 0.94rem;
+  }
+
+  /* Transport Request Modal */
+  .tp-tr-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.56);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  .tp-tr-modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .tp-tr-modal {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 10px;
+    border: 1px solid var(--tp-border);
+    overflow: hidden;
+    margin: auto;
+  }
+
+  .tp-tr-modal-head {
+    background: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tp-tr-modal-head-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .tp-tr-modal-thumb {
+    width: 52px;
+    height: 38px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 253, 248, 0.25);
+    background: rgba(255, 253, 248, 0.1);
+    display: none;
+    flex-shrink: 0;
+  }
+
+  .tp-tr-modal-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tp-spring);
+  }
+
+  .tp-tr-modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--tp-cream-soft) !important;
+    margin: 0.1rem 0 0 0;
+    line-height: 1.2;
+  }
+
+  .tp-tr-modal-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 253, 248, 0.8);
+    font-size: 1.45rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .tp-tr-modal-close:hover {
+    color: #FFFFFF;
+  }
+
+  .tp-tr-form {
+    padding: 1.35rem 1.4rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tp-tr-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tp-plum);
+    margin-bottom: 0.35rem;
+  }
+
+  .tp-tr-input,
+  .tp-tr-select {
+    width: 100%;
+    padding: 0.62rem 0.78rem;
+    border: 1px solid #D5C8B0;
+    border-radius: 5px;
+    background: var(--tp-cream-soft);
+    color: var(--tp-plum);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .tp-tr-input:focus,
+  .tp-tr-select:focus {
+    border-color: var(--tp-plum);
+    background: #FFFFFF;
+  }
+
+  .tp-tr-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .tp-tr-departure-row {
+    display: flex;
+    gap: 0.55rem;
+    align-items: stretch;
+  }
+
+  .tp-tr-gps-btn {
+    background: var(--tp-cream);
+    color: var(--tp-plum);
+    border: 1px solid var(--tp-plum);
+    border-radius: 5px;
+    padding: 0 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tp-tr-gps-btn:hover {
+    background: var(--tp-plum);
+    color: var(--tp-cream-soft);
+  }
+
+  .tp-tr-gps-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .tp-tr-gps-status {
+    font-size: 0.76rem;
+    margin-top: 0.3rem;
+    color: var(--tp-plum-muted);
+    display: none;
+  }
+
+  .tp-tr-gps-status.is-ok {
+    color: var(--tp-spring-dark);
+    font-weight: 600;
+  }
+
+  .tp-tr-gps-status.is-err {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  .tp-tr-loc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .tp-tr-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tp-tr-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #EFE7D8;
+  }
+
+  .tp-tr-btn-cancel {
+    padding: 0.62rem 1.15rem;
+    border-radius: 5px;
+    border: 1px solid #D5C8B0;
+    background: #FFFFFF;
+    color: var(--tp-plum-muted);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tp-tr-btn-submit {
+    padding: 0.62rem 1.35rem;
+    border-radius: 5px;
+    border: 1px solid var(--tp-plum);
+    background: var(--tp-plum);
+    color: var(--tp-cream-soft);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tp-tr-btn-submit:hover {
+    background: var(--tp-spring);
+    border-color: var(--tp-spring);
+    color: var(--tp-plum);
+  }
+
+  @media (max-width: 900px) {
+    .tp-tr-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .tp-tr-wrap {
+      padding: 0 1rem;
+    }
+
+    .tp-tr-header {
+      padding: 1.65rem 1rem 1.55rem;
+    }
+
+    .tp-tr-intro {
+      margin: 1.45rem auto 1.45rem;
+    }
+
+    .tp-tr-grid,
+    .tp-tr-loc-grid,
+    .tp-tr-two-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tp-tr-departure-row {
+      flex-direction: column;
+    }
+
+    .tp-tr-gps-btn {
+      padding: 0.58rem 0.85rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tp-tr-page">
+  <header class="tp-tr-header">
+    <h1>Move-In Transport Services</h1>
+  </header>
+
+  <div class="tp-tr-wrap">
+    <div class="tp-tr-intro">
+      <h2>Choose Your Preferred Transport Means</h2>
+      <p>
+        Relocating to your new home or office should be smooth, safe, and dependable. Click the transport means below that fits your move-in load to set your point of departure and destination.
+      </p>
+    </div>
+
+    {% if transport_options %}
+    <div class="tp-tr-grid" id="tpTransportGrid">
+      {% for item in transport_options %}
+      <button type="button" class="tp-tr-card"
+        data-transport-id="{{ item.id }}"
+        data-transport-name="{{ item.name }}"
+        data-transport-img="{% if item.image %}{{ item.image.url }}{% endif %}">
+        <div class="tp-tr-media">
+          {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.name }}">
+          {% endif %}
+        </div>
+        <div class="tp-tr-body">
+          <h3 class="tp-tr-name">{{ item.name }}</h3>
+          {% if item.description %}
+          <p class="tp-tr-desc">{{ item.description }}</p>
+          {% endif %}
+        </div>
+      </button>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="tp-tr-empty">
+      Transport options will appear here once added by the administrator.
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Move-In Transport Booking Modal -->
+<div class="tp-tr-modal-backdrop" id="tpTransportModal" onclick="if (event.target === this) closeTransportModal();">
+  <div class="tp-tr-modal" role="dialog" aria-modal="true" aria-labelledby="tpModalTransportName">
+    <div class="tp-tr-modal-head">
+      <div class="tp-tr-modal-head-left">
+        <img id="tpModalThumb" class="tp-tr-modal-thumb" src="" alt="">
+        <div>
+          <div class="tp-tr-modal-label">Selected Transport Means</div>
+          <h3 class="tp-tr-modal-title" id="tpModalTransportName">Transport</h3>
+        </div>
+      </div>
+      <button type="button" class="tp-tr-modal-close" onclick="closeTransportModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <form method="POST" action="{% url 'transport' %}" class="tp-tr-form" id="tpTransportForm">
+      {% csrf_token %}
+      <input type="hidden" name="transport_option_id" id="tpSelectedTransportId">
+      <input type="hidden" name="transport_name" id="tpSelectedTransportName">
+      <input type="hidden" name="departure_lat" id="tpDepartureLat">
+      <input type="hidden" name="departure_lng" id="tpDepartureLng">
+
+      <!-- Point of Departure (Manual or GPS) -->
+      <div class="tp-tr-field">
+        <label for="tpDepartureAddress">Point of Departure *</label>
+        <div class="tp-tr-departure-row">
+          <input type="text" id="tpDepartureAddress" name="departure_address" class="tp-tr-input" required placeholder="Type pickup location or use GPS">
+          <button type="button" id="tpGpsBtn" class="tp-tr-gps-btn" onclick="detectDepartureGps()">Use GPS</button>
+        </div>
+        <div id="tpGpsStatus" class="tp-tr-gps-status"></div>
+      </div>
+
+      <!-- Destination (System Location Hierarchy: District -> Division -> Village) -->
+      <div class="tp-tr-field">
+        <label>Destination *</label>
+        <div class="tp-tr-loc-grid">
+          <select id="tpDestDistrict" name="destination_district" class="tp-tr-select" required>
+            <option value="">District</option>
+          </select>
+          <select id="tpDestDivision" name="destination_division" class="tp-tr-select" disabled>
+            <option value="">Division</option>
+          </select>
+          <select id="tpDestVillage" name="destination_village" class="tp-tr-select" disabled>
+            <option value="">Village</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tp-tr-field">
+        <label for="tpDestNotes">Destination Landmark / Plot (Optional)</label>
+        <input type="text" id="tpDestNotes" name="destination_notes" class="tp-tr-input" placeholder="e.g. Plot 12, opposite Shell station">
+      </div>
+
+      <!-- Contact Details -->
+      <div class="tp-tr-two-col">
+        <div class="tp-tr-field">
+          <label for="tpFullName">Full Name *</label>
+          <input type="text" id="tpFullName" name="full_name" class="tp-tr-input" required value="{% if request.user.is_authenticated %}{{ request.user.get_full_name|default:request.user.username }}{% endif %}" placeholder="Your full name">
+        </div>
+        <div class="tp-tr-field">
+          <label for="tpPhoneNumber">Phone Number *</label>
+          <input type="tel" id="tpPhoneNumber" name="phone_number" class="tp-tr-input" required value="{% if request.user.is_authenticated and request.user.profile.phone %}{{ request.user.profile.phone }}{% endif %}" placeholder="e.g. 0772 000 000">
+        </div>
+      </div>
+
+      <div class="tp-tr-field">
+        <label for="tpMoveDate">Preferred Move Date</label>
+        <input type="date" id="tpMoveDate" name="move_date" class="tp-tr-input">
+      </div>
+
+      <div class="tp-tr-actions">
+        <button type="button" class="tp-tr-btn-cancel" onclick="closeTransportModal()">Cancel</button>
+        <button type="submit" class="tp-tr-btn-submit">Submit Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function openTransportModal(card) {
+    const modal = document.getElementById('tpTransportModal');
+    const id = card.getAttribute('data-transport-id') || '';
+    const name = card.getAttribute('data-transport-name') || '';
+    const img = card.getAttribute('data-transport-img') || '';
+
+    document.querySelectorAll('.tp-tr-card').forEach(c => c.classList.remove('is-selected'));
+    card.classList.add('is-selected');
+
+    document.getElementById('tpSelectedTransportId').value = id;
+    document.getElementById('tpSelectedTransportName').value = name;
+    document.getElementById('tpModalTransportName').textContent = name;
+
+    const thumb = document.getElementById('tpModalThumb');
+    if (img) {
+      thumb.src = img;
+      thumb.alt = name;
+      thumb.style.display = 'block';
+    } else {
+      thumb.style.display = 'none';
+    }
+
+    if (modal) {
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeTransportModal() {
+    const modal = document.getElementById('tpTransportModal');
+    if (modal) {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function detectDepartureGps() {
+    const btn = document.getElementById('tpGpsBtn');
+    const status = document.getElementById('tpGpsStatus');
+    const addrInput = document.getElementById('tpDepartureAddress');
+    const latInput = document.getElementById('tpDepartureLat');
+    const lngInput = document.getElementById('tpDepartureLng');
+
+    if (!navigator.geolocation) {
+      status.textContent = 'GPS is not supported by your browser. Please type your departure location manually.';
+      status.className = 'tp-tr-gps-status is-err';
+      status.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Locating...';
+    status.textContent = 'Detecting your current GPS location...';
+    status.className = 'tp-tr-gps-status';
+    status.style.display = 'block';
+
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        latInput.value = lat;
+        lngInput.value = lng;
+
+        fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng))
+          .then(res => res.ok ? res.json() : null)
+          .then(data => {
+            if (data && data.display_name) {
+              addrInput.value = data.display_name;
+            } else {
+              addrInput.value = 'GPS: ' + lat + ', ' + lng;
+            }
+            status.textContent = 'GPS location detected (' + lat + ', ' + lng + ').';
+            status.className = 'tp-tr-gps-status is-ok';
+          })
+          .catch(() => {
+            addrInput.value = 'GPS: ' + lat + ', ' + lng;
+            status.textContent = 'GPS coordinates captured (' + lat + ', ' + lng + ').';
+            status.className = 'tp-tr-gps-status is-ok';
+          })
+          .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Use GPS';
+          });
+      },
+      function (err) {
+        btn.disabled = false;
+        btn.textContent = 'Use GPS';
+        status.textContent = 'Unable to access GPS (' + (err.message || 'permission denied') + '). Please type your departure location manually.';
+        status.className = 'tp-tr-gps-status is-err';
+        status.style.display = 'block';
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.tp-tr-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        openTransportModal(card);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeTransportModal();
+    });
+
+    if (typeof initCascadingLocationFilters === 'function') {
+      initCascadingLocationFilters(
+        document.getElementById('tpDestDistrict'),
+        document.getElementById('tpDestDivision'),
+        document.getElementById('tpDestVillage')
+      );
+    }
+  });
+</script>
+{% endblock %}

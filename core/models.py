@@ -1012,5 +1012,53 @@ class PropertyReaction(models.Model):
         return f"{actor} {self.reaction}d {self.property.title}"
 
 
+class TransportOption(models.Model):
+    name = models.CharField(max_length=120)
+    image = models.FileField(upload_to='transport/', null=True, blank=True)
+    description = models.CharField(max_length=255, blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['order', 'created_at']
+
+    def __str__(self):
+        return self.name
+
+
+class TransportBookingRequest(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('confirmed', 'Confirmed'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='transport_requests')
+    transport_option = models.ForeignKey(TransportOption, on_delete=models.SET_NULL, null=True, blank=True, related_name='booking_requests')
+    transport_name = models.CharField(max_length=120)
+    departure_address = models.CharField(max_length=255)
+    departure_lat = models.FloatField(null=True, blank=True)
+    departure_lng = models.FloatField(null=True, blank=True)
+    destination_district = models.CharField(max_length=120)
+    destination_division = models.CharField(max_length=120, blank=True)
+    destination_village = models.CharField(max_length=120, blank=True)
+    destination_notes = models.CharField(max_length=255, blank=True)
+    full_name = models.CharField(max_length=150)
+    phone_number = models.CharField(max_length=40)
+    move_date = models.DateField(null=True, blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.transport_name}: {self.departure_address} -> {self.destination_village or self.destination_district}"
+
+
+
+
 
 

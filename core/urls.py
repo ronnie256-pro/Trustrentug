@@ -83,6 +83,7 @@ urlpatterns = [
     path('disputes/', views.disputes_view, name='disputes'),
     path('terms/', views.terms_view, name='terms'),
     path('privacy/', views.privacy_view, name='privacy'),
+    path('transport/', views.transport_view, name='transport'),
     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('admin-dashboard/payments/pdf/', views.download_payments_pdf, name='download_payments_pdf'),
     path('admin-dashboard/reports/house/<int:property_id>/pdf/', views.download_house_pdf_view, name='download_house_pdf'),

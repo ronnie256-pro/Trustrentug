@@ -21,7 +21,7 @@ from core.models import (
     ServiceDistrict, ServiceDivision, ServiceVillage, PopupLogic,
     SiteSetting, HeroVideo, PropertyPanorama,
     DiasporaClientApplication, ConstructionProject, ConstructionSliderImage,
-    OfficeApplication, ShowcaseSliderImage, LandingPageAsset, HouseLocateRequest, PropertyReaction
+    OfficeApplication, ShowcaseSliderImage, LandingPageAsset, HouseLocateRequest, PropertyReaction, TransportOption, TransportBookingRequest
 )
 from core.emails import (
     send_tenant_welcome_email,
@@ -980,6 +980,55 @@ def admin_dashboard(request):
             except Exception as e:
                 messages.error(request, "Error deleting Committee Executive.")
             return redirect('/admin-dashboard/?tab=settings&section=committee')
+
+        elif action == 'add_transport_option':
+            t_name = request.POST.get('transport_name', '').strip()
+            t_desc = request.POST.get('transport_description', '').strip()
+            t_image = request.FILES.get('transport_image')
+
+            if t_image:
+                ok, err = validate_uploaded_file(t_image, ALLOWED_IMAGE_EXTS, max_mb=10)
+                if not ok:
+                    messages.error(request, err)
+                    return redirect('/admin-dashboard/?tab=settings&section=transport')
+
+            if t_name:
+                try:
+                    TransportOption.objects.create(
+                        name=t_name,
+                        description=t_desc or None,
+                        image=t_image,
+                    )
+                    messages.success(request, f"Transport option '{t_name}' added successfully!")
+                except Exception as e:
+                    messages.error(request, f"Error adding transport option: {e}")
+            else:
+                messages.error(request, "Transport name is required.")
+            return redirect('/admin-dashboard/?tab=settings&section=transport')
+
+        elif action == 'delete_transport_option':
+            t_id = request.POST.get('transport_id')
+            try:
+                item = TransportOption.objects.get(id=t_id)
+                t_name = item.name
+                item.delete()
+                messages.success(request, f"Transport option '{t_name}' removed successfully!")
+            except Exception:
+                messages.error(request, "Error removing transport option.")
+            return redirect('/admin-dashboard/?tab=settings&section=transport')
+
+        elif action == 'update_transport_request_status':
+            req_id = request.POST.get('request_id')
+            new_status = request.POST.get('status', '').strip()
+            if new_status in ('pending', 'confirmed', 'completed', 'cancelled'):
+                try:
+                    req_obj = TransportBookingRequest.objects.get(id=req_id)
+                    req_obj.status = new_status
+                    req_obj.save(update_fields=['status'])
+                    messages.success(request, f"Transport request #{req_obj.id} updated to {new_status.title()}.")
+                except Exception:
+                    messages.error(request, "Could not update transport request status.")
+            return redirect('/admin-dashboard/?tab=settings&section=transport')
 
         elif action == 'add_service_district':
             name = request.POST.get('name', '').strip()
@@ -2095,6 +2144,8 @@ def admin_dashboard(request):
         'proximity_categories': proximity_categories,
         'amenity_categories': amenity_categories,
         'committee_executives': committee_executives,
+        'transport_options': TransportOption.objects.all(),
+        'transport_requests': TransportBookingRequest.objects.select_related('transport_option').all(),
         'service_districts': service_districts,
         'service_divisions': service_divisions,
         'service_villages': service_villages,
@@ -2695,6 +2746,64 @@ def terms_view(request):
 
 def privacy_view(request):
     return render(request, 'privacy.html')
+
+def transport_view(request):
+    transport_options = TransportOption.objects.filter(is_active=True)
+
+    if request.method == 'POST':
+        opt_id = request.POST.get('transport_option_id', '').strip()
+        transport_opt = TransportOption.objects.filter(id=opt_id, is_active=True).first() if opt_id.isdigit() else None
+        transport_name = transport_opt.name if transport_opt else request.POST.get('transport_name', '').strip()
+        departure_address = request.POST.get('departure_address', '').strip()
+        destination_district = request.POST.get('destination_district', '').strip()
+        destination_division = request.POST.get('destination_division', '').strip()
+        destination_village = request.POST.get('destination_village', '').strip()
+        destination_notes = request.POST.get('destination_notes', '').strip()
+        full_name = request.POST.get('full_name', '').strip()
+        phone_number = request.POST.get('phone_number', '').strip()
+        move_date_str = request.POST.get('move_date', '').strip()
+
+        def _parse_float(val):
+            try:
+                return float(val) if val not in (None, '') else None
+            except (ValueError, TypeError):
+                return None
+
+        departure_lat = _parse_float(request.POST.get('departure_lat'))
+        departure_lng = _parse_float(request.POST.get('departure_lng'))
+
+        move_date = None
+        if move_date_str:
+            try:
+                move_date = timezone.datetime.strptime(move_date_str, '%Y-%m-%d').date()
+            except ValueError:
+                move_date = None
+
+        if not transport_name or not departure_address or not destination_district or not full_name or not phone_number:
+            messages.error(request, "Please select a transport means and fill in your departure, destination, name, and phone number.")
+            return redirect('transport')
+
+        TransportBookingRequest.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            transport_option=transport_opt,
+            transport_name=transport_name,
+            departure_address=departure_address,
+            departure_lat=departure_lat,
+            departure_lng=departure_lng,
+            destination_district=destination_district,
+            destination_division=destination_division,
+            destination_village=destination_village,
+            destination_notes=destination_notes,
+            full_name=full_name,
+            phone_number=phone_number,
+            move_date=move_date,
+        )
+        messages.success(request, f"Your {transport_name} move-in transport request has been received! Our dispatch team will contact you shortly.")
+        return redirect('transport')
+
+    return render(request, 'transport.html', {
+        'transport_options': transport_options,
+    })
 
 
 
