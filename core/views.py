@@ -166,6 +166,36 @@ def validate_uploaded_file(uploaded_file, allowed_exts=ALLOWED_DOC_EXTS, max_mb=
     return True, None
 
 
+def _optimize_favicon_upload(uploaded_file):
+    """Trim transparent margins and resize uploaded favicon to a crisp 256x256 square PNG."""
+    try:
+        from io import BytesIO
+        from PIL import Image
+        from django.core.files.base import ContentFile
+
+        uploaded_file.seek(0)
+        img = Image.open(uploaded_file).convert('RGBA')
+        alpha = img.getchannel('A')
+        mask = alpha.point(lambda a: 255 if a > 20 else 0)
+        bbox = mask.getbbox()
+        if bbox:
+            img = img.crop(bbox)
+        w, h = img.size
+        size = 256
+        scale = min(size / max(w, 1), size / max(h, 1))
+        nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
+        resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
+        canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        canvas.alpha_composite(resized, ((size - nw) // 2, (size - nh) // 2))
+        buf = BytesIO()
+        canvas.save(buf, format='PNG', optimize=True)
+        base_name = os.path.splitext(os.path.basename(uploaded_file.name or 'site_icon'))[0]
+        return ContentFile(buf.getvalue(), name=f"{base_name}_256.png")
+    except Exception:
+        uploaded_file.seek(0)
+        return uploaded_file
+
+
 def verify_recaptcha_token(request):
     """Verify Google reCAPTCHA v2 token server-side when RECAPTCHA_PRIVATE_KEY is configured."""
     secret_key = (getattr(settings, 'RECAPTCHA_PRIVATE_KEY', '') or '').strip()
@@ -1133,7 +1163,11 @@ def admin_dashboard(request):
                 if site_name:
                     settings_obj.site_name = site_name
                 if site_icon:
-                    settings_obj.site_icon = site_icon
+                    ok, err = validate_uploaded_file(site_icon, ALLOWED_IMAGE_EXTS, max_mb=10)
+                    if not ok:
+                        messages.error(request, err)
+                        return redirect('/admin-dashboard/?tab=settings')
+                    settings_obj.site_icon = _optimize_favicon_upload(site_icon)
                 if site_logo:
                     settings_obj.site_logo = site_logo
                 if request.FILES.get('pdf_logo'):
